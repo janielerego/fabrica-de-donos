@@ -1,0 +1,85 @@
+.hero {
+  background:
+    linear-gradient(rgba(16,25,35,.72), rgba(16,25,35,.88)),
+    url("assets/foto-irma.jpg") center/cover no-repeat,
+    #26374b;
+}
+
+/* Compatibilidade para as páginas internas (.page) */
+:root {
+  --ink: var(--dark);
+  --ink-soft: var(--muted);
+}
+
+.wrap {
+  width: min(100% - 40px, var(--max));
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 13px 22px;
+  border: 2px solid var(--dark);
+  border-radius: 999px;
+  background: var(--dark);
+  color: var(--white);
+  font-size: .96rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-gold {
+  border-color: var(--gold-light);
+  background: var(--gold-light);
+  color: var(--dark);
+}
+
+.btn-ghost {
+  border-color: var(--dark);
+  background: transparent;
+  color: var(--dark);
+}
+
+.btn-ghost:hover {
+  background: var(--dark);
+  color: var(--white);
+}
+
+.service-card .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Páginas internas dos serviços */
+.page { display: none; padding: 88px 0; background: var(--white); }
+.page.active { display: block; }
+body.page-mode main > section:not(.page) { display: none; }
+body.page-mode main > .page.active { display: block; }
+.page .reveal { opacity: 1; transform: none; }
+.page .section-head { max-width: 850px; margin-bottom: 32px; }
+.page .section-head h1 { font-size: clamp(2.1rem, 5vw, 4rem); }
+.page .section-head h1 em { font-style: normal; color: var(--gold); }
+.page .back { display: inline-block; margin-bottom: 28px; color: var(--gold); font-weight: 700; text-decoration: none; }
+.page-grid { display: grid; grid-template-columns: 1.3fr .9fr; gap: 40px; align-items: start; margin-top: 16px; }
+.page-text h2 { font-size: 1.7rem; margin-top: 8px; }
+.page-text h3 { font-size: 1.15rem; margin-top: 28px; }
+.page-text p, .page-text li { color: var(--ink-soft); }
+.page-text ul { padding-left: 20px; }
+.page-aside { padding: 32px; border-radius: var(--radius); background: var(--ink); color: var(--white); position: sticky; top: 100px; }
+.page-aside h3 { color: var(--gold-light); }
+.page-aside p { color: rgba(255, 255, 255, .82); }
+.page-aside .btn { margin-top: 8px; }
+@media (max-width: 960px) {
+  .page-grid { grid-template-columns: 1fr; }
+  .page-aside { position: static; }
+}
