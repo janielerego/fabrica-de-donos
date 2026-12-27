@@ -1,0 +1,5 @@
+# Quando fabricadedonos.com.br estiver no ar, troque o domínio do Sitemap abaixo.
+User-agent: *
+Allow: /
+
+Sitemap: https://fabricadedonos.pages.dev/sitemap.xml
