@@ -45,6 +45,7 @@
 
   <link rel="stylesheet" href="/assets/visual.css">
   <link rel="stylesheet" href="/assets/movimento.css">
+  <link rel="stylesheet" href="/assets/menu.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -60,7 +61,19 @@
       </a>
       <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
       <nav class="navigation" id="navigation" aria-label="Navegação principal">
-        <a href="index.html#servicos">Serviços</a>
+        <a href="/sites-e-sistemas.html">Criação de sites</a>
+        <div class="menu-servicos">
+          <a href="index.html#servicos" class="menu-abrir">Serviços</a>
+          <ul class="submenu" id="submenuServicos">
+            <li><a href="/sites-e-sistemas.html"><strong>Sites e landing pages</strong><span>Com botão direto para o WhatsApp</span></a></li>
+            <li><a href="/sites-e-sistemas.html#tipo-sistema"><strong>Sistemas web</strong><span>Para a rotina da sua empresa</span></a></li>
+            <li><a href="/#manutencao"><strong>Manutenção do site</strong><span>Site no ar e atualizado todo mês</span></a></li>
+            <li><a href="/#performance-360"><strong>Análise Performance 360</strong><span>Descubra o que corrigir primeiro</span></a></li>
+            <li><a href="/midia-ooh.html"><strong>Mídia OOH</strong><span>Ônibus, outdoor, LED e totens</span></a></li>
+            <li><a href="/negociacao-shoppings.html"><strong>Espaço em shoppings</strong><span>Lojas, quiosques e eventos</span></a></li>
+            <li><a href="/correspondente-fortaleza.html"><strong>Correspondente em Fortaleza</strong><span>Campanha acompanhada de perto</span></a></li>
+          </ul>
+        </div>
         <a href="index.html#como-funciona">Como funciona</a>
         <a href="index.html#duvidas">Dúvidas</a>
         <a href="index.html#contato">Contato</a>
@@ -189,6 +202,7 @@
     })();
   </script>
   <script src="assets/movimento.js" defer></script>
+  <script src="/assets/menu.js" defer></script>
   <script src="assets/cookies.js" defer></script>
 </body>
 </html>
