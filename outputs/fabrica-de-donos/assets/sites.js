@@ -76,8 +76,8 @@
   });
   new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; aplicar(); }).observe(palco);
 
-  /* Profundidade: as janelas sobem em velocidades diferentes */
-  var camadas = [[".janela-grande", -.05], [".janela-pequena", -.14], [".vitrine-selo", -.2]].map(function (c) {
+  /* Profundidade: a janela sobe um pouco mais devagar que a página */
+  var camadas = [[".janela-grande", -.05]].map(function (c) {
     return [palco.querySelector(c[0]), c[1]];
   });
   var pedido = false;
@@ -91,27 +91,6 @@
     if (!pedido) { pedido = true; requestAnimationFrame(mover); }
   }, { passive: true });
 
-  /* Frase grande: uma palavra de cada vez */
-  document.querySelectorAll(".frase-titulo").forEach(function (titulo) {
-    var n = 0;
-    (function dividir(no) {
-      Array.prototype.slice.call(no.childNodes).forEach(function (filho) {
-        if (filho.nodeType === 1) { dividir(filho); return; }
-        if (filho.nodeType !== 3) return;
-        var partes = document.createDocumentFragment();
-        filho.textContent.split(/(\s+)/).forEach(function (parte) {
-          if (!parte.trim()) { partes.appendChild(document.createTextNode(parte)); return; }
-          var palavra = document.createElement("span");
-          palavra.className = "palavra";
-          palavra.style.setProperty("--p", n++);
-          palavra.textContent = parte;
-          partes.appendChild(palavra);
-        });
-        no.replaceChild(partes, filho);
-      });
-    })(titulo);
-  });
-
   /* Blocos que entram ao rolar. Ignora o que o movimento.js já controla. */
   var olho = new IntersectionObserver(function (entradas) {
     entradas.forEach(function (e) {
@@ -120,7 +99,7 @@
       e.target.classList.replace("sites-espera", "sites-entra");
     });
   }, { rootMargin: "0px 0px -8% 0px" });
-  document.querySelectorAll(".frase-titulo, .frase-texto, .frase-lista > div, .valor").forEach(function (el) {
+  document.querySelectorAll(".frase-texto, .frase-lista > div, .valor").forEach(function (el) {
     if (el.classList.contains("rv") || el.getBoundingClientRect().top < window.innerHeight) return;
     var i = Array.prototype.indexOf.call(el.parentNode.children, el);
     el.style.setProperty("--atraso", (i % 4) * 70 + "ms");
@@ -132,6 +111,17 @@
   document.addEventListener("animationend", function (e) {
     if (e.target.classList.contains("sites-entra")) e.target.classList.remove("sites-entra");
   });
+
+  /* Oferta: um brilho passa pela caixa quando ela aparece. Sai junto com a oferta. */
+  var oferta = document.querySelector("#investimento .offer-note");
+  if (oferta) {
+    var brilho = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      brilho.disconnect();
+      oferta.classList.add("brilha");
+    }, { threshold: .8 });
+    brilho.observe(oferta);
+  }
 
   /* O desenho da primeira aba anima quando aparece */
   var tipos = document.querySelector(".tipos");

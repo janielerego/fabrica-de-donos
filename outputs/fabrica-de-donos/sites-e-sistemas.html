@@ -46,6 +46,7 @@
   <link rel="stylesheet" href="/assets/visual.css">
   <link rel="stylesheet" href="/assets/movimento.css">
   <link rel="stylesheet" href="/assets/sites.css">
+  <link rel="stylesheet" href="/assets/capa.css">
   <link rel="stylesheet" href="/assets/menu.css">
 </head>
 <body>
@@ -62,7 +63,6 @@
       </a>
       <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
       <nav class="navigation" id="navigation" aria-label="Navegação principal">
-        <a href="/sites-e-sistemas.html" aria-current="page">Criação de sites</a>
         <div class="menu-servicos">
           <a href="index.html#servicos" class="menu-abrir">Serviços</a>
           <ul class="submenu" id="submenuServicos">
@@ -75,9 +75,10 @@
             <li><a href="/correspondente-fortaleza.html"><strong>Correspondente em Fortaleza</strong><span>Campanha acompanhada de perto</span></a></li>
           </ul>
         </div>
+        <a href="/sites-e-sistemas.html" aria-current="page">Criação de sites</a>
         <a href="index.html#como-funciona">Como funciona</a>
-        <a href="index.html#duvidas">Dúvidas</a>
         <a href="index.html#contato">Contato</a>
+        <a href="index.html#duvidas">Dúvidas</a>
         <a href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20pedir%20uma%20proposta." class="nav-cta" target="_blank" rel="noopener">Pedir proposta</a>
       </nav>
     </div>
@@ -92,28 +93,47 @@
           <p class="lead">Criamos landing pages, sites completos, páginas com vídeo e movimento e sistemas web. Você recebe a proposta por escrito.</p>
           <p class="preco-capa">A partir de <strong>R$ 499,90</strong></p>
           <div class="button-row">
-            <a class="button primary" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20um%20site%20para%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Pedir proposta de site</a>
+            <a class="button sites-forte" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20um%20site%20para%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Pedir proposta de site</a>
             <a class="button sites-contorno" href="#tipos">Ver tipos de site</a>
           </div>
         </div>
         <div class="sites-palco">
-          <div class="sites-vitrine" aria-hidden="true">
-            <div class="janela janela-grande">
-              <div class="janela-barra"><i></i><i></i><i></i><b>Exemplo: site completo</b></div>
-              <div class="janela-tela">
-                <div class="mini">
-                  <div class="mini-bloco"><strong>Sua marca em destaque</strong><span></span><span></span><em>Chamar no WhatsApp</em></div>
-                  <div class="mini-bloco"><strong>Seus serviços</strong><div class="mini-cards"><b></b><b></b><b></b></div><span></span></div>
-                  <div class="mini-bloco"><strong>Contato fácil</strong><span></span><em>Pedir orçamento</em></div>
-                </div>
+          <div class="janela janela-grande" aria-hidden="true">
+            <div class="janela-barra"><i></i><i></i><i></i><b data-previa-nome>Exemplo: landing page</b></div>
+            <div class="previas">
+              <div class="previa ativa" data-previa="landing">
+                <strong>Sua oferta em uma página</strong><span></span><em>Chamar no WhatsApp</em>
+              </div>
+              <div class="previa" data-previa="completo">
+                <strong>Sua empresa inteira</strong><div class="mini-cards"><b></b><b></b><b></b></div>
+              </div>
+              <div class="previa previa-filme" data-previa="cinema">
+                <strong>Sua marca em cenas</strong><i></i><u></u>
+              </div>
+              <div class="previa" data-previa="sistema">
+                <strong>Sua rotina em um painel</strong><div class="previa-barras"><b></b><b></b><b></b><b></b><b></b></div>
               </div>
             </div>
-            <div class="janela janela-pequena">
-              <div class="janela-barra"><i></i><i></i><i></i><b>Exemplo: landing page</b></div>
-              <div class="janela-tela"><strong>Uma oferta. Um botão.</strong><span></span><em>Quero saber mais</em></div>
-            </div>
-            <p class="vitrine-selo">Pronto para o celular</p>
           </div>
+
+          <div class="pedido" id="contratar">
+            <h2>Contrate seu site</h2>
+            <fieldset>
+              <legend>Qual você quer?</legend>
+              <div class="pedido-opcoes">
+                <label><input type="radio" name="pedido-tipo" value="landing" checked><span>Landing page</span></label>
+                <label><input type="radio" name="pedido-tipo" value="completo"><span>Site completo</span></label>
+                <label><input type="radio" name="pedido-tipo" value="cinema"><span>Cinematográfico</span></label>
+                <label><input type="radio" name="pedido-tipo" value="sistema"><span>Sistema web</span></label>
+              </div>
+            </fieldset>
+            <p class="pedido-aviso" aria-live="polite">Já aprovou a proposta? Siga por aqui.</p>
+            <div class="pedido-acoes">
+              <a class="button primary pedido-formulario" href="/formulario">Preencher formulário de contratação</a>
+              <a class="pedido-whats" href="https://wa.me/5585981072080?text=Ol%C3%A1!%20Quero%20um%20site%20para%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Ainda não tenho proposta</a>
+            </div>
+          </div>
+
           <button type="button" class="vitrine-pausa" aria-pressed="false">Pausar movimento</button>
         </div>
       </div>
@@ -235,7 +255,7 @@
           <article class="valor">
             <h3>Site completo</h3>
             <p>Para mostrar todos os seus serviços.</p>
-            <p class="valor-preco"><span>investimento</span>Sob proposta</p>
+            <p class="valor-preco"><span>investimento</span>Sob consulta</p>
             <ul>
               <li>Páginas internas organizadas</li>
               <li>Formulário e contatos testados</li>
@@ -246,7 +266,7 @@
           <article class="valor">
             <h3>Sistemas web para a sua empresa</h3>
             <p>Para tirar uma tarefa do papel ou da planilha.</p>
-            <p class="valor-preco"><span>investimento</span>Sob proposta</p>
+            <p class="valor-preco"><span>investimento</span>Sob consulta</p>
             <ul>
               <li>Funções escolhidas com você</li>
               <li>Abre no navegador</li>
@@ -257,7 +277,7 @@
           <article class="valor valor-destaque">
             <h3>Site cinematográfico</h3>
             <p>Para a marca que precisa causar impacto.</p>
-            <p class="valor-preco"><span>investimento</span>Sob proposta</p>
+            <p class="valor-preco"><span>investimento</span>Sob consulta</p>
             <ul>
               <li>Cenas guiadas pela rolagem</li>
               <li>Imagens e vídeos da sua marca</li>
@@ -286,6 +306,7 @@
           <details><summary>E depois dos 3 meses?</summary><p>Você pode contratar a manutenção mensal, sem fidelidade, e cancelar quando quiser.</p></details>
           <details><summary>O site fica no meu nome?</summary><p>Sim. O domínio é registrado no seu nome. Depois do pagamento total, a página pronta é sua, e você pode levá-la para outro fornecedor.</p></details>
           <details><summary>Vocês atendem fora de Fortaleza?</summary><p>Sim. A criação de sites é feita on-line para todo o Brasil.</p></details>
+          <details><summary>Preencher o formulário fecha negócio?</summary><p>Não. O formulário organiza suas informações e registra as condições. O serviço começa após proposta aprovada e pagamento confirmado.</p></details>
           <details><summary>O site garante vendas ou primeiro lugar no Google?</summary><p>Não. Entregamos uma estrutura profissional para sua empresa ser encontrada, entendida e procurada. O resultado também depende da sua oferta, do atendimento e da divulgação.</p></details>
         </div>
       </div>
@@ -367,6 +388,8 @@
   </script>
   <script src="assets/movimento.js" defer></script>
   <script src="/assets/sites.js" defer></script>
+  <script src="/assets/frase.js" defer></script>
+  <script src="/assets/capa.js" defer></script>
   <script src="/assets/menu.js" defer></script>
   <script src="assets/cookies.js" defer></script>
 </body>

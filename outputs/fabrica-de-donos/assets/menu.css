@@ -10,7 +10,7 @@
 .submenu span { color: rgba(255, 255, 255, .74); font-size: .86rem; font-weight: 400; line-height: 1.4; }
 .navigation .submenu a:hover, .navigation .submenu a:focus-visible { background: rgba(228, 197, 120, .14); color: #e4c578; }
 @media (min-width: 861px) {
-  .submenu { position: absolute; z-index: 5; top: calc(100% + 16px); right: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: min(580px, calc(100vw - 48px)); background: #152130; border: 1px solid rgba(255, 255, 255, .14); border-radius: 20px; box-shadow: 0 24px 60px rgba(2, 6, 12, .6); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s cubic-bezier(.23, 1, .32, 1), visibility .2s; }
+  .submenu { position: absolute; z-index: 5; top: calc(100% + 16px); left: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; width: min(580px, calc(100vw - 48px)); background: #152130; border: 1px solid rgba(255, 255, 255, .14); border-radius: 20px; box-shadow: 0 24px 60px rgba(2, 6, 12, .6); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s ease, transform .2s cubic-bezier(.23, 1, .32, 1), visibility .2s; }
   .submenu::before { content: ""; position: absolute; left: 0; right: 0; top: -28px; height: 28px; }
   .menu-servicos.aberto .submenu { opacity: 1; visibility: visible; transform: none; }
 }
