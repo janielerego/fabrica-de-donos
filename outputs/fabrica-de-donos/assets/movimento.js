@@ -88,17 +88,6 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { slide(tabPill, pressed()); });
   }
 
-  // Luz dourada nos cards
-  if (window.matchMedia("(hover: hover)").matches) {
-    all(".card, .service-card, .step, .contact-links a").forEach(function (card) {
-      card.addEventListener("pointermove", function (event) {
-        var box = card.getBoundingClientRect();
-        card.style.setProperty("--mx", event.clientX - box.left + "px");
-        card.style.setProperty("--my", event.clientY - box.top + "px");
-      });
-    });
-  }
-
   // Revelar ao rolar: só o que ainda está abaixo da tela
   if (hasIO && !calm) {
     var reveal = new IntersectionObserver(function (entries) {
@@ -118,23 +107,6 @@
     document.addEventListener("animationend", function (event) {
       if (event.animationName === "revelar") event.target.classList.remove("rv", "rv-in");
     });
-
-    // Números contando quando aparecem
-    var count = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        count.unobserve(entry.target);
-        var el = entry.target, text = el.textContent, goal = parseInt(text.match(/\d+/)[0], 10), start = null;
-        var tick = function (now) {
-          if (start === null) start = now;
-          var p = Math.min((now - start) / 1100, 1);
-          el.textContent = p === 1 ? text : text.replace(/\d+/, Math.round(goal * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    }, { threshold: .6 });
-    all(".numbers dt").forEach(function (dt) { if (/\d/.test(dt.textContent)) count.observe(dt); });
   }
 
   // Botão do contato: carrega e revela o resultado

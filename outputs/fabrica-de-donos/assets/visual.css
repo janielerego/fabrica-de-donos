@@ -1,0 +1,268 @@
+/* ==========================================================
+   Fábrica de Donos | camada visual única
+   Carregar DEPOIS de todos os outros estilos da página.
+   ========================================================== */
+
+/* 1. Medidas e cores */
+:root {
+  --fundo: #0d1520;
+  --gold: #e4c578;
+  --gold-soft: #f3dca0;
+  --texto: rgba(255, 255, 255, .86);
+  --texto-2: rgba(255, 255, 255, .74);
+  --linha: rgba(255, 255, 255, .11);
+  --linha-campo: rgba(255, 255, 255, .42);
+  --linha-ouro: rgba(228, 197, 120, .42);
+  --superficie: linear-gradient(160deg, #1c2b3d 0%, #152130 100%);
+  --superficie-alta: linear-gradient(160deg, #22344a 0%, #182636 100%);
+  --raio: 22px;
+  --sombra: 0 1px 2px rgba(2, 6, 12, .3), 0 10px 24px -8px rgba(2, 6, 12, .45), 0 32px 56px -24px rgba(2, 6, 12, .6);
+  --sombra-alta: 0 2px 4px rgba(2, 6, 12, .3), 0 18px 36px -10px rgba(2, 6, 12, .5), 0 48px 72px -28px rgba(2, 6, 12, .7);
+  --brilho: inset 0 1px 0 rgba(255, 255, 255, .09);
+  --saida: cubic-bezier(.23, 1, .32, 1);
+  --titulo: "Poppins", system-ui, sans-serif;
+  --corpo: "Inter", system-ui, sans-serif;
+}
+
+/* 2. Base e tipografia */
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--corpo);
+  color: #fff;
+  background-color: var(--fundo);
+  background-image:
+    radial-gradient(760px 620px at 92% 640px, rgba(228, 197, 120, .065), transparent 100%),
+    radial-gradient(860px 760px at 4% 1400px, rgba(76, 116, 168, .28), transparent 100%);
+  background-size: 100% 2200px;
+  background-repeat: repeat-y;
+}
+
+h1, h2, h3, .button, .nav-cta, .brand-title, .numbers dt, .step-number, .price, .error-code {
+  font-family: var(--titulo);
+  font-stretch: normal;
+}
+h1, h2 { font-weight: 700; letter-spacing: -.02em; line-height: 1.12; color: #fff; }
+h3 { font-weight: 600; color: #fff; }
+
+a, button, summary, .chips label { touch-action: manipulation; }
+:focus-visible { outline-color: var(--gold); }
+
+/* 3. Seções transparentes sobre um fundo contínuo */
+#para-quem, #servicos, #como-funciona, #por-que, #contato,
+.performance, .faq-section, .policy, .page-body, .related, .error-page, .hero, .page-hero {
+  background: transparent;
+}
+.section { padding: clamp(64px, 9vw, 112px) 0; }
+.policy { border-top: 1px solid var(--linha); }
+.policy .cookie-prefs-link { color: var(--gold); }
+footer { background: rgba(4, 9, 15, .45); }
+
+/* 4. Superfície flutuante: um único padrão para todos os cards */
+.card, .service-card, .step, .price-box, .faq-list details, .contact-links a,
+#contactForm, .numbers, .related-card, .page-aside, .error-card {
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra), var(--brilho);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.card, .service-card, .step, .related-card, .contact-links a {
+  transition: transform .22s var(--saida), border-color .2s ease, box-shadow .22s ease;
+}
+
+/* 5. Capa */
+.hero-grid > div {
+  padding: 24px 24px 24px 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.7rem); line-height: 1.08; }
+.hero .portrait { grid-column: 8 / 13; }
+.hero .portrait, .hero .brand-frame { background: none; box-shadow: none; overflow: visible; }
+.hero .brand-frame { background: radial-gradient(closest-side, rgba(228, 197, 120, .13), transparent); }
+.hero .brand-frame img { width: min(70%, 280px); filter: drop-shadow(0 26px 34px rgba(2, 6, 12, .6)); }
+.hero figcaption { display: none; }
+.hero-badges { gap: 6px 22px; }
+.hero-badges li { padding: 0; border: 0; color: var(--texto-2); font-size: .94rem; font-weight: 600; }
+.numbers { margin: 0; padding: 28px 32px; }
+.numbers dt { font-weight: 700; letter-spacing: -.01em; }
+
+/* 6. Serviços */
+.service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.service-card { display: flex; flex-direction: column; gap: 18px; padding: 30px; }
+.service-card[hidden] { display: none; }
+.service-head { flex-direction: row; align-items: center; gap: 14px; }
+.service-card h3 { color: var(--gold); font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
+.service-body { display: flex; flex-direction: column; flex: 1; }
+.service-body > ul { grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; }
+.service-body .button-row { margin-top: auto; }
+.terms li, .page-body .terms li { border-color: var(--linha-ouro); color: var(--gold-soft); }
+.service-card .button:not(.primary), .error-card .button.outline {
+  background: transparent;
+  border-color: var(--linha-ouro);
+  color: var(--gold-soft);
+}
+.service-more, .card-link { display: inline-flex; align-items: center; min-height: 44px; }
+.tabs button { min-height: 44px; }
+.offer-note {
+  font-weight: 600;
+  background: rgba(228, 197, 120, .09);
+  border: 1px solid var(--linha-ouro);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.faq-list details { padding: 4px 22px; }
+
+/* 7. Botões e movimento */
+.button { min-height: 50px; border-radius: 14px; font-weight: 600; }
+.button.primary { box-shadow: 0 10px 26px -10px rgba(228, 197, 120, .55); }
+.button, .nav-cta, .navigation .nav-cta, .whatsapp-float {
+  transition: transform .16s var(--saida), background-color .18s ease, border-color .18s ease,
+    color .18s ease, opacity .2s ease, visibility .2s;
+}
+.button:active, .nav-cta:active, .whatsapp-float:active, .tabs button:active { transform: scale(.97); }
+.service-icon, .step-number, .numbers dt, .service-more::after,
+.performance-list > div, .hero-badges li { transition: none; }
+.rv.rv-in { animation-duration: .5s; animation-timing-function: var(--saida); }
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover, .service-card:hover, .step:hover, .contact-links a:hover, .related-card:hover {
+    background: var(--superficie-alta);
+    border-color: var(--linha-ouro);
+    box-shadow: var(--sombra-alta), var(--brilho);
+    transform: translateY(-4px);
+  }
+  .button:hover:not(:active), .nav-cta:hover:not(:active),
+  .price-box .button:hover:not(:active), .whatsapp-float:hover:not(:active) { transform: translateY(-1px); }
+  .service-card .button:not(.primary):hover { background: var(--gold); border-color: var(--gold); color: #101923; }
+  .service-card:hover .service-icon, .step:hover .step-number, .numbers > div:hover dt,
+  .hero-badges li:hover, .performance-list > div:hover { transform: none; background: none; }
+  .service-more:hover::after { transform: none; }
+}
+
+/* 8. Páginas de serviço e 404 */
+.page-hero h1 { max-width: 20ch; }
+.page-hero .button { margin-top: 26px; }
+.page-text h2, .page-text h3, .related h2, .related-card strong { color: #fff; }
+.page-text p, .page-text li, .related-card span, .error-card p { color: var(--texto); }
+.page-text a, .related-card em, .error-code { color: var(--gold); }
+.page-text a:hover, .related-card:hover em { color: var(--gold-soft); }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 10px; }
+
+/* 9. Menu e rodapé */
+.navigation a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer-links a, .footer-links .cookie-prefs-link { min-height: 44px; }
+
+/* 10. WhatsApp */
+.whatsapp-float, .fd-chat-send { color: #073617; }
+.whatsapp-float.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.fd-chat-input { font-size: 16px; }
+.fd-chat-time, .fd-chat-input::placeholder { color: #5b6b72; }
+.fd-chat-close { width: 44px; height: 44px; }
+.fd-chat-quick a { display: inline-flex; align-items: center; min-height: 44px; }
+.fd-chat :focus-visible { outline-color: #0b5f48; }
+.fd-chat-header :focus-visible { outline-color: var(--gold); }
+.fd-chat-avatar::after { display: none; }
+
+/* 11. Formulário de contato da página inicial */
+#contactForm input:not([type=checkbox]), #contactForm select, #contactForm textarea { border-color: var(--linha-campo); }
+#contactForm ::placeholder { color: rgba(255, 255, 255, .64); opacity: 1; }
+#contactForm button[type=submit] { background: var(--gold); border-color: var(--gold); color: #101923; }
+
+/* 12. Formulário de contratação (precisa de class="pg-formulario" no body) */
+.pg-formulario { background-color: var(--fundo); line-height: 1.6; }
+.pg-formulario .wrap { padding-bottom: max(64px, env(safe-area-inset-bottom)); }
+.pg-formulario header img { width: 104px; height: 104px; object-fit: contain; border: 0; border-radius: 0; box-shadow: none; }
+.pg-formulario h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
+.pg-formulario h2 { color: var(--gold); font-size: 1.3rem; font-weight: 600; }
+.pg-formulario .card { display: block; padding: clamp(20px, 4vw, 32px); transform: none; }
+.pg-formulario .q { font-weight: 600; }
+.pg-formulario input:not([type=radio]):not([type=checkbox]), .pg-formulario textarea {
+  min-height: 50px;
+  font: 400 16px/1.5 var(--corpo);
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid var(--linha-campo);
+  border-radius: 12px;
+}
+.pg-formulario ::placeholder { color: rgba(255, 255, 255, .64); opacity: 1; }
+.pg-formulario .chips span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid var(--linha-campo);
+}
+.pg-formulario .chips input:checked + span { color: #101923; background: var(--gold); border-color: var(--gold); }
+.pg-formulario .chips input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 3px; }
+.pg-formulario .hint, .pg-formulario .note { color: var(--texto-2); font-size: .9rem; }
+.pg-formulario .clause {
+  padding: 0 18px;
+  color: var(--texto);
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--linha);
+  border-radius: 14px;
+}
+.pg-formulario .clause summary { padding: 14px 0; color: var(--gold-soft); font-weight: 600; }
+.pg-formulario .accept {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-bottom: 16px;
+  color: #fff;
+  font-weight: 600;
+  background: rgba(228, 197, 120, .1);
+  border: 1px solid var(--linha-ouro);
+}
+.pg-formulario .accept input { width: 20px; height: 20px; flex: none; accent-color: var(--gold); }
+.pg-formulario button {
+  min-height: 54px;
+  font: 600 1.05rem var(--titulo);
+  color: #101923;
+  background: var(--gold);
+  border-radius: 14px;
+}
+
+/* 13. Telas menores */
+@media (max-width: 960px) {
+  .service-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 860px) {
+  .navigation a { display: flex; }
+  .navigation .nav-cta { justify-content: center; }
+}
+@media (max-width: 700px) {
+  .section { padding: 56px 0; }
+  .hero { padding-bottom: 32px; }
+  .hero .portrait { display: none; }
+  .hero-grid > div { margin: 0 0 32px; padding: 16px 0 0; background: none; }
+  .numbers { padding: 22px 20px; }
+  .service-card, .card, .step { padding: 24px 22px; }
+  .service-list { gap: 18px; }
+}
+@media (max-width: 379px) {
+  .brand { gap: 8px; }
+  .brand-title { font-size: .8rem; letter-spacing: .05em; white-space: nowrap; }
+  .brand-subtitle { display: none; }
+}
+
+/* 14. Quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .card, .service-card, .step, .related-card, .contact-links a,
+  .button, .nav-cta, .navigation .nav-cta, .whatsapp-float {
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .card:hover, .service-card:hover, .step:hover, .related-card:hover, .contact-links a:hover,
+  .button:hover:not(:active), .nav-cta:hover:not(:active), .price-box .button:hover:not(:active),
+  .whatsapp-float:hover:not(:active), .button:active, .nav-cta:active, .whatsapp-float:active,
+  .tabs button:active { transform: none; }
+}
