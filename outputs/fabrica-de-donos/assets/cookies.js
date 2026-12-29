@@ -3,7 +3,8 @@
    MODO A (lista vazia, situação atual): o site não mostra aviso e não grava escolha.
    MODO B (lista com itens): o aviso aparece e nada opcional carrega antes do aceite.
 
-   Para ligar uma ferramenta no futuro, acrescente um item em OPCIONAIS:
+   Google Analytics e Pixel já estão prontos: basta preencher os códigos abaixo.
+   Para ligar outra ferramenta no futuro, acrescente um item em OPCIONAIS:
      { id: "medicao",                        nome curto, sem espaço
        nome: "Medição",                      como aparece para a pessoa
        descricao: "Conta visitas às páginas.",
@@ -15,7 +16,49 @@
 (function () {
   "use strict";
 
+  /* CÓDIGOS DE MEDIÇÃO: vazios = tudo desligado e sem aviso.
+     Ao preencher, atualize no mesmo envio os textos de privacidade.html
+     e o resumo de privacidade do index.html, que hoje dizem que não há medição. */
+  var GOOGLE_ANALYTICS = ""; /* formato G-XXXXXXXXXX */
+  var META_PIXEL = "";       /* só números */
+
+  /* No formulário a pessoa digita CPF/CNPJ: nada de medição nessa página */
+  var SEM_MEDICAO = /^\/formulario/.test(window.location.pathname);
+
   var OPCIONAIS = [];
+  if (/^G-[A-Z0-9]+$/.test(GOOGLE_ANALYTICS)) OPCIONAIS.push({
+    id: "medicao",
+    nome: "Medição",
+    descricao: "Google Analytics: conta visitas e mostra quais páginas são mais vistas.",
+    scripts: ["https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_ANALYTICS],
+    iniciar: function () {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", GOOGLE_ANALYTICS, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_expires: 180 * 86400
+      });
+    },
+    cookies: ["_ga"]
+  });
+  if (/^\d{8,20}$/.test(META_PIXEL)) OPCIONAIS.push({
+    id: "marketing",
+    nome: "Marketing",
+    descricao: "Pixel da Meta: mede o resultado de anúncios no Facebook e no Instagram.",
+    scripts: ["https://connect.facebook.net/pt_BR/fbevents.js"],
+    iniciar: function () {
+      var fbq = window.fbq = window._fbq = function () {
+        if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments); else fbq.queue.push(arguments);
+      };
+      fbq.push = fbq; fbq.loaded = true; fbq.version = "2.0"; fbq.queue = [];
+      fbq("set", "autoConfig", false, META_PIXEL); /* não lê botões nem campos */
+      fbq("init", META_PIXEL);
+      fbq("track", "PageView");
+    },
+    cookies: ["_fbp", "_fbc"]
+  });
   var VERSAO = 1;
   var VALIDADE_DIAS = 180;
 
@@ -55,7 +98,7 @@
     var recarregar = false;
     OPCIONAIS.forEach(function (categoria) {
       if (permite(categoria.id)) {
-        if (carregadas[categoria.id]) return;
+        if (SEM_MEDICAO || carregadas[categoria.id]) return;
         carregadas[categoria.id] = true;
         (categoria.scripts || []).forEach(function (endereco) {
           var script = document.createElement("script");
@@ -205,7 +248,7 @@
     window.addEventListener("resize", medir);
 
     if (OPCIONAIS.length) {
-      if (lerEscolha()) aplicar(); else mostrarAviso();
+      if (lerEscolha()) aplicar(); else if (!SEM_MEDICAO) mostrarAviso();
     }
   }
 
