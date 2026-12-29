@@ -13,7 +13,7 @@
     "button[type=submit]::before{content:'';position:absolute;inset:0;z-index:-1;background:#ffe9a8;transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out}" +
     "button[type=submit].segurando::before{transform:scaleX(1);transition:transform " + HOLD + "ms linear}" +
     "button[type=submit]:focus-visible{outline:3px solid #fff;outline-offset:3px}" +
-    "@media(prefers-reduced-motion:no-preference){button[type=submit]{transition:scale .5s cubic-bezier(.34,1.8,.5,1)}button[type=submit].segurando{scale:.975}}";
+    "@media(prefers-reduced-motion:no-preference){button[type=submit]{transition:scale .16s ease-out}button[type=submit].segurando{scale:.97}}";
   document.head.appendChild(css);
 
   function label(text) { button.textContent = text; }

@@ -1,4 +1,4 @@
-/* Movimento da página inicial. Sem este arquivo, todo o conteúdo continua visível. */
+/* Movimento da inicial e das páginas de serviço. Sem este arquivo, todo o conteúdo continua visível. */
 (function () {
   "use strict";
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -97,15 +97,28 @@
         reveal.unobserve(entry.target);
       });
     }, { rootMargin: "0px 0px -8% 0px" });
-    all(".section-header, .offer-note, .card, .service-card, .step, .performance-list > div, .price-box, .faq-list details, .contact-links a, #contactForm").forEach(function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight) return;
-      var index = Array.prototype.indexOf.call(el.parentNode.children, el);
-      if (!el.matches(".service-card, .faq-list details")) el.style.setProperty("--d", (index % 4) * 80 + "ms");
+    var wide = window.matchMedia("(min-width: 961px)").matches;
+    var add = function (el, delay, x) {
+      if (el.classList.contains("rv") || el.getBoundingClientRect().top < window.innerHeight) return;
+      el.style.setProperty("--d", delay + "ms");
+      if (x) { el.style.setProperty("--x", x); el.style.setProperty("--y", "0px"); }
       el.classList.add("rv");
       reveal.observe(el);
+    };
+    // Duas colunas: no computador cada lado entra pela sua lateral
+    all(".performance-grid, .why-layout, .contact-grid, .page-grid").forEach(function (grid) {
+      add(grid.children[0], 0, wide && "-24px");
+      add(grid.children[1], wide ? 70 : 0, wide && "24px");
+    });
+    all(".section-header, .offer-note, .faq-layout > *").forEach(function (el) { add(el, 0); });
+    // Cards do mesmo grupo: 70ms entre eles, no máximo 4 passos
+    all(".card-grid, .service-list, .steps").forEach(function (group) {
+      all(".card, .service-card, .step", group).forEach(function (el, index) { add(el, (index % 4) * 70); });
     });
     document.addEventListener("animationend", function (event) {
-      if (event.animationName === "revelar") event.target.classList.remove("rv", "rv-in");
+      if (event.animationName !== "revelar") return;
+      event.target.classList.remove("rv", "rv-in");
+      ["--d", "--x", "--y"].forEach(function (name) { event.target.style.removeProperty(name); });
     });
   }
 

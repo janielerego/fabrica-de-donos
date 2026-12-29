@@ -1,9 +1,5 @@
-/* Movimento da página inicial. Para desligar tudo, remova as linhas de
-   movimento.css e movimento.js do index.html. */
-:root {
-  --elastico: cubic-bezier(.34, 1.8, .5, 1);
-  --suave: cubic-bezier(.22, .8, .3, 1);
-}
+/* Movimento da inicial e das páginas de serviço. Para desligar tudo,
+   remova as linhas de movimento.css e movimento.js das páginas. */
 
 /* 1. Aba deslizante: menu do topo */
 .nav-pill { display: none; }
@@ -26,8 +22,7 @@
 .tabs {
   position: relative; display: flex; gap: 4px; width: fit-content; max-width: 100%;
   margin: 0 0 24px; padding: 5px; overflow-x: auto; scrollbar-width: none;
-  border: 1px solid rgba(255, 255, 255, .16); border-radius: 16px;
-  background: rgba(255, 255, 255, .06);
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--linha); border-radius: 16px;
 }
 .tabs::-webkit-scrollbar { display: none; }
 .tabs button {
@@ -35,79 +30,39 @@
   border: 0; border-radius: 11px; background: none; color: rgba(255, 255, 255, .88);
   font: inherit; font-weight: 600; cursor: pointer; transition: color .2s;
 }
-.tabs button[aria-pressed="true"] { color: var(--dark); }
+.tabs button[aria-pressed="true"] { color: var(--marinho); }
 .tabs button:focus-visible { outline-offset: -3px; }
-.tabs button[aria-pressed="true"]:focus-visible { outline-color: var(--dark) !important; }
-.tabs-pill { position: absolute; z-index: 0; left: 0; top: 5px; bottom: 5px; border-radius: 11px; background: var(--gold); }
+.tabs button[aria-pressed="true"]:focus-visible { outline-color: var(--marinho); }
+.tabs-pill { position: absolute; z-index: 0; left: 0; top: 5px; bottom: 5px; border-radius: 11px; background: var(--ouro); }
 .service-card[hidden] { display: none; }
-@media (max-width: 520px) { .tabs { gap: 2px; } .tabs button { padding: 8px 10px; font-size: .94rem; } }
+@media (max-width: 520px) { .tabs { gap: 2px; } .tabs button { padding: 8px 10px; } }
 
-/* 3. Botão do contato: carregar e revelar */
+/* 3. Botão do contato: carregar e confirmar */
 .button.is-loading, .button.is-done { pointer-events: none; }
 .button.is-loading::before {
   content: ""; width: 17px; height: 17px; margin-right: 10px; border-radius: 50%;
   border: 2.5px solid currentColor; border-right-color: transparent;
   animation: girar .7s linear infinite;
 }
-.button.is-done { background: var(--gold); border-color: var(--gold); color: var(--dark); }
 @keyframes girar { to { transform: rotate(1turn); } }
+.service-more::after { content: "→"; content: "→" / ""; margin-left: 7px; }
 
-/* 4. Luz dourada que acompanha o mouse nos cards */
-@media (hover: hover) {
-  .card:hover, .service-card:hover, .step:hover, .contact-links a:hover {
-    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(228, 197, 120, .24), transparent 72%), rgba(255, 255, 255, .09);
-  }
-  .hero-badges li:hover { background: rgba(228, 197, 120, .18); }
-  .performance-list > div:hover::before { transform: scaleY(1); }
-}
-.hero-badges li { transition: background-color .2s, transform .45s var(--elastico); }
-.performance-list > div { position: relative; }
-.performance-list > div::before {
-  content: ""; position: absolute; left: -14px; top: 4px; bottom: 4px; width: 3px;
-  border-radius: 3px; background: var(--gold); transform: scaleY(0); transform-origin: top;
-  transition: transform .3s var(--suave);
-}
-.service-more::after { content: "→"; content: "→" / ""; display: inline-block; margin-left: 7px; }
-
-/* 5. Tudo o que se desloca só existe para quem aceita animações */
+/* 4. Entrada ao rolar: só para quem aceita animações.
+   As classes e a direção (--x e --y) são postas pelo movimento.js */
 @media (prefers-reduced-motion: no-preference) {
-  .nav-pill { transition: transform .45s var(--suave), width .45s var(--suave), opacity .2s; }
-  .tabs-pill { transition: transform .5s cubic-bezier(.3, 1.35, .5, 1), width .4s var(--suave); }
+  .nav-pill { transition: transform .3s var(--saida), width .3s var(--saida), opacity .2s; }
+  .tabs-pill { transition: transform .3s var(--saida), width .3s var(--saida); }
 
-  /* Botão elástico */
-  .button, .nav-cta, .navigation .nav-cta, .whatsapp-float {
-    transition: transform .5s var(--elastico), background-color .2s, border-color .2s, color .2s, opacity .2s, visibility .2s;
-  }
-  .button:active, .nav-cta:active, .whatsapp-float:active, .tabs button:active { transform: scale(.94); transition-duration: .1s; }
-
-  .service-icon, .step-number, .numbers dt, .service-more::after, .performance-list > div { transition: transform .5s var(--elastico); }
-  .step-number, .numbers dt { transform-origin: left center; }
-
-  @media (hover: hover) {
-    .button:hover:not(:active), .nav-cta:hover:not(:active) { transform: translateY(-2px) scale(1.045); }
-    .price-box .button:hover:not(:active) { transform: translateY(-2px) scale(1.02); }
-    .whatsapp-float:hover:not(:active) { transform: translateY(-3px) scale(1.09); }
-    .service-card:hover .service-icon { transform: scale(1.18) rotate(-7deg); }
-    .step:hover .step-number { transform: scale(1.22); }
-    .numbers > div:hover dt { transform: scale(1.07); }
-    .hero-badges li:hover { transform: translateY(-3px); }
-    .service-more:hover::after { transform: translateX(6px); }
-    .performance-list > div:hover { transform: translateX(6px); }
-  }
-
-  /* Logo flutuando de leve */
-  .hero .brand-frame img { animation: flutuar 6s ease-in-out infinite alternate; }
-  @keyframes flutuar { from { transform: translateY(6px); } to { transform: translateY(-8px); } }
-
-  /* Revelar ao rolar (as classes são postas pelo movimento.js) */
   .rv { opacity: 0; }
-  .rv.rv-in { animation: revelar .65s var(--suave) both; animation-delay: var(--d, 0ms); }
-  @keyframes revelar { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
+  .rv.rv-in { animation: revelar .5s var(--saida) both; animation-delay: var(--d, 0ms); }
+  @keyframes revelar {
+    from { opacity: 0; transform: translate(var(--x, 0), var(--y, 20px)); }
+    to { opacity: 1; transform: none; }
+  }
 
-  /* Dúvidas abrindo com suavidade, onde o navegador permite */
   @supports (interpolate-size: allow-keywords) {
     .faq-list details { interpolate-size: allow-keywords; }
-    .faq-list details::details-content { height: 0; overflow: clip; transition: height .35s var(--suave), content-visibility .35s allow-discrete; }
+    .faq-list details::details-content { height: 0; overflow: clip; transition: height .3s var(--saida), content-visibility .3s allow-discrete; }
     .faq-list details[open]::details-content { height: auto; }
   }
 }

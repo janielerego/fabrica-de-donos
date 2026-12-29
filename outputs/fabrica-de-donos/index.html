@@ -8,7 +8,7 @@
   <meta name="description" content="Sites, mídia e shoppings para sua empresa vender melhor em Fortaleza. Página profissional, mídia exterior e negociação comercial em um só lugar.">
   <meta name="author" content="Fábrica de Donos">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#101923">
+  <meta name="theme-color" content="#0f172a">
 
   <!-- ENDEREÇO DO SITE: quando fabricadedonos.com.br estiver no ar, troque
        "https://fabricadedonos.pages.dev/" pelo novo domínio neste arquivo inteiro. -->
@@ -59,1025 +59,9 @@
   }
   </script>
 
-  <style>
-    :root {
-      --dark: #101923;
-      --dark-2: #182536;
-      --gold: #e4c578;
-      --gold-soft: #f3dca0;
-      --gold-dark: #8f671c;
-      --gold-hover-border: #c79a3f;
-      --paper: #eef2f7;
-      --muted: #465163;
-      --white: #fff;
-      --glass-dark: rgba(20, 32, 46, .28);
-      --glass-dark-border: rgba(255, 255, 255, .24);
-      --glass-light: rgba(255, 255, 255, .34);
-      --glass-light-border: rgba(255, 255, 255, .95);
-      --shadow-hero: 0 24px 60px rgba(4, 9, 15, .35);
-      --shadow-light: 0 14px 36px rgba(24, 37, 54, .07);
-      --line-light: rgba(16, 25, 35, .14);
-      --line-dark: rgba(255, 255, 255, .16);
-      --green: #25d366;
-      --max: 1160px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 110px; }
-    body {
-      margin: 0;
-      color: var(--dark);
-      background: var(--paper);
-      font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
-    }
-    body.menu-open { overflow: hidden; }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; }
-
-    /* Foco visível por teclado */
-    :focus-visible { outline: 3px solid var(--gold-dark); outline-offset: 3px; }
-    .header :focus-visible,
-    .hero :focus-visible,
-    .navy :focus-visible,
-    footer :focus-visible { outline-color: var(--gold); }
-
-    main > section[id] { scroll-margin-top: 110px; }
-
-    h1, h2, h3 {
-      margin: 0 0 16px;
-      color: var(--dark);
-      text-wrap: balance;
-    }
-    h1, h2 {
-      font-stretch: 112%;
-      font-weight: 800;
-      letter-spacing: -.025em;
-      line-height: 1.02;
-    }
-    h1 { font-size: clamp(2.1rem, 3.9vw, 3.5rem); }
-    h2 { font-size: clamp(1.85rem, 3.2vw, 2.7rem); }
-    h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
-    p { margin: 0 0 16px; max-width: 70ch; }
-    ul { padding-left: 20px; }
-
-    .container { width: min(100% - 40px, var(--max)); margin-inline: auto; }
-    .section { padding: 84px 0; }
-    .section-header { max-width: 740px; margin-bottom: 40px; }
-    .lead { max-width: 66ch; color: var(--muted); font-size: 1.0625rem; line-height: 1.6; }
-
-    .navy { background: var(--dark); color: var(--white); }
-    .navy h1, .navy h2, .navy h3 { color: var(--white); }
-    .navy .lead, .navy p, .navy li { color: rgba(255, 255, 255, .84); }
-
-    /* Links sublinhados (sem setas) */
-    .text-link,
-    .card-link,
-    .service-more,
-    .policy p a,
-    .privacy-check a {
-      display: inline-block;
-      color: var(--gold-dark);
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-thickness: 1.5px;
-      transition: color .18s;
-    }
-    .navy .text-link { color: var(--gold); }
-
-    /* Botões */
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 12px 22px;
-      border: 1.5px solid var(--dark);
-      border-radius: 12px;
-      background: var(--dark);
-      color: var(--white);
-      font: inherit;
-      font-size: .96rem;
-      font-weight: 700;
-      line-height: 1.2;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .button.primary {
-      border-color: var(--gold);
-      background: var(--gold);
-      color: var(--dark);
-    }
-    .button.white-outline {
-      border-color: rgba(255, 255, 255, .65);
-      background: rgba(255, 255, 255, .08);
-      color: var(--white);
-    }
-    .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 10px;
-      z-index: 999;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: var(--gold);
-      color: var(--dark);
-      font-weight: 700;
-    }
-    .skip-link:focus { left: 16px; }
-
-    /* Cabeçalho flutuante */
-    .header {
-      position: sticky;
-      top: 12px;
-      z-index: 50;
-      padding: 0 20px;
-      background: none;
-      border: 0;
-    }
-    .header-inner {
-      position: relative;
-      width: 100%;
-      max-width: var(--max);
-      min-height: 70px;
-      margin-inline: auto;
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-radius: 18px;
-      background: rgba(16, 25, 35, .38);
-      -webkit-backdrop-filter: blur(18px);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, .14);
-      box-shadow: 0 12px 32px rgba(8, 14, 22, .22);
-      color: var(--white);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand img { width: 45px; height: 45px; object-fit: contain; flex: none; }
-    .brand-title { display: block; font-size: .92rem; font-weight: 800; letter-spacing: .09em; line-height: 1.25; }
-    .brand-subtitle { display: block; color: var(--gold); font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-    .navigation { display: flex; align-items: center; gap: 22px; }
-    .navigation a { color: rgba(255, 255, 255, .9); font-size: .92rem; font-weight: 600; text-decoration: none; }
-    .navigation .nav-cta {
-      padding: 10px 16px;
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      color: var(--gold);
-    }
-    .menu-button {
-      display: none;
-      min-height: 44px;
-      padding: 9px 15px;
-      border: 1px solid rgba(255, 255, 255, .38);
-      border-radius: 12px;
-      background: transparent;
-      color: var(--white);
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Hero: sobe por trás do cabeçalho */
-    .hero {
-      position: relative;
-      margin-top: -86px;
-      padding: 112px 0 64px;
-      color: var(--white);
-      background:
-        radial-gradient(50% 60% at 12% 18%, rgba(228, 197, 120, .2), transparent 70%),
-        radial-gradient(45% 60% at 60% 95%, rgba(76, 116, 168, .35), transparent 70%),
-        #101923;
-    }
-    .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0; align-items: stretch; }
-    .hero-grid > div {
-      grid-column: 1 / 8;
-      grid-row: 1;
-      z-index: 2;
-      align-self: center;
-      margin: 26px 0 72px;
-      padding: 34px 36px;
-      color: var(--white);
-      background: var(--glass-dark);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--glass-dark-border);
-      border-radius: 26px;
-      box-shadow: var(--shadow-hero);
-    }
-    .hero h1 { color: var(--white); margin-bottom: 18px; }
-    .hero .lead { color: rgba(255, 255, 255, .9); font-size: 1.0625rem; max-width: 58ch; margin-bottom: 26px; }
-    .hero .portrait {
-      grid-column: 7 / 13;
-      grid-row: 1;
-      position: relative;
-      width: 100%;
-      max-width: none;
-      min-height: 490px;
-      margin: 0;
-      border-radius: 26px;
-      overflow: hidden;
-      background: var(--dark);
-      box-shadow: var(--shadow-hero);
-    }
-    .hero .portrait-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; }
-    .hero .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 20%; }
-    .hero .brand-frame { display: grid; place-items: center; background: radial-gradient(60% 60% at 50% 38%, rgba(228, 197, 120, .22), transparent 70%), #101923; }
-    .hero .brand-frame img { width: min(62%, 340px); height: auto; object-fit: contain; }
-    .hero figcaption {
-      position: absolute;
-      inset: auto 0 0;
-      padding: 80px 24px 74px 24%;
-      text-align: left;
-      background: linear-gradient(transparent, rgba(16, 25, 35, .86));
-      color: var(--white);
-    }
-    .hero figcaption strong { display: block; font-size: 1.08rem; font-weight: 800; }
-    .hero figcaption span { display: block; color: rgba(255, 255, 255, .84); font-size: .9rem; }
-
-    /* Faixa de números flutuando sobre a base da foto */
-    .numbers {
-      position: relative;
-      z-index: 3;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      margin: -56px 24px 0;
-      padding: 24px 28px;
-      background: rgba(32, 47, 65, .45);
-      border: 1px solid rgba(255, 255, 255, .22);
-      border-radius: 20px;
-      box-shadow: 0 18px 44px rgba(4, 9, 15, .35);
-    }
-    .numbers dt {
-      color: var(--gold);
-      font-size: clamp(1.55rem, 2.3vw, 2.05rem);
-      font-stretch: 86%;
-      font-weight: 800;
-      letter-spacing: -.02em;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-    .numbers dd {
-      margin: 6px 0 0;
-      color: rgba(255, 255, 255, .86);
-      font-size: .9rem;
-      line-height: 1.45;
-    }
-    .numbers-note {
-      margin: 18px 24px 0;
-      max-width: none;
-      color: rgba(255, 255, 255, .74);
-      font-size: .88rem;
-    }
-
-    /* Seções claras com luz suave em CSS */
-    #servicos, #para-quem, #como-funciona, #por-que, #contato {
-      background:
-        radial-gradient(42% 38% at 88% 50%, rgba(228, 197, 120, .36), transparent 100%),
-        radial-gradient(42% 38% at 10% 55%, rgba(120, 160, 210, .34), transparent 100%),
-        #eef2f7;
-    }
-    .service-card, .card, .step {
-      background: var(--glass-light);
-      border: 1px solid var(--glass-light-border);
-      border-radius: 22px;
-      box-shadow: var(--shadow-light);
-      padding: 32px;
-    }
-
-    /* Serviços: um painel em largura total por serviço */
-    .service-list { display: grid; gap: 20px; }
-    .service-card {
-      display: grid;
-      grid-template-columns: minmax(220px, .38fr) 1fr;
-      gap: 24px 40px;
-      align-items: start;
-    }
-    .service-head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-    .service-icon {
-      width: 44px;
-      height: 44px;
-      color: var(--gold-dark);
-      flex: none;
-    }
-    .service-card h3 {
-      margin: 0;
-      font-size: 1.9rem;
-      font-stretch: 108%;
-      font-weight: 800;
-      letter-spacing: -.02em;
-      line-height: 1.08;
-    }
-    .service-body p { color: var(--muted); font-size: 1.02rem; margin-bottom: 18px; }
-    .service-body ul {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 28px;
-      margin: 0 0 26px;
-      padding-left: 18px;
-    }
-    .service-body li { color: var(--dark); font-size: .96rem; line-height: 1.5; }
-
-    /* Para quem trabalhamos e Como funciona */
-    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .hero-badges { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; padding:0; list-style:none; }
-    .hero-badges li { padding:7px 12px; border:1px solid rgba(228,197,120,.55); border-radius:999px; color:#f3dca0; font-size:.86rem; font-weight:700; }
-    .terms { margin:0 0 26px; }
-    .terms ul { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; padding:0; list-style:none; }
-    .terms li { padding:7px 12px; border:1px solid rgba(228,197,120,.55); border-radius:999px; color:#f3dca0; font-size:.88rem; font-weight:700; }
-    .service-body .terms p { margin:0; color:rgba(255,255,255,.8); font-size:.9rem; }
-    .form-hint { color:rgba(255,255,255,.82); font-size:.92rem; }
-    .offer-note { margin:0 0 34px; padding:18px 22px; border:1.5px solid var(--gold); border-radius:18px; background:rgba(228,197,120,.18); color:var(--dark); font-weight:700; }
-    .why-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
-    @media (max-width:700px){ .why-grid{grid-template-columns:1fr;} }
-    .card { display: flex; flex-direction: column; }
-    .card h3 { font-size: 1.35rem; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 1rem; margin-bottom: 20px; }
-    .card-link { margin-top: auto; align-self: flex-start; }
-
-    .step-number {
-      display: block;
-      margin-bottom: 14px;
-      color: var(--gold-dark);
-      font-size: 2.35rem;
-      font-stretch: 86%;
-      font-weight: 800;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .step h3 { font-size: 1.25rem; margin-bottom: 10px; }
-    .step p { margin: 0; color: var(--muted); font-size: .98rem; }
-
-    /* Performance 360 */
-    .performance {
-      background:
-        radial-gradient(45% 60% at 85% 60%, rgba(228, 197, 120, .2), transparent 70%),
-        #182536;
-    }
-    .performance-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 44px; align-items: start; }
-    .performance-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px 32px; }
-    .performance-list strong { display: block; margin-bottom: 4px; color: var(--gold); font-size: 1.05rem; font-weight: 700; }
-    .performance-list span { color: rgba(255, 255, 255, .86); font-size: .98rem; line-height: 1.5; }
-    .scope-note {
-      margin: 34px 0 0;
-      padding-top: 22px;
-      border-top: 1px solid var(--line-dark);
-      color: rgba(255, 255, 255, .84);
-      font-size: .95rem;
-      line-height: 1.55;
-    }
-    .price-box {
-      padding: 34px 30px;
-      color: #e6ecf3;
-      background: rgba(255, 255, 255, .05);
-      border: 1px solid rgba(255, 255, 255, .2);
-      border-radius: 24px;
-      box-shadow: 0 24px 60px rgba(4, 9, 15, .3);
-    }
-    .price {
-      margin: 0 0 4px;
-      color: var(--gold);
-      font-size: 2.75rem;
-      font-stretch: 86%;
-      font-weight: 800;
-      letter-spacing: -.025em;
-      line-height: 1.05;
-      white-space: nowrap;
-    }
-    .price-box > p:not(.price) { color: #e6ecf3; font-weight: 600; margin-bottom: 16px; }
-    .price-box > p.price-offer { padding: 10px 14px; border: 1px solid var(--gold); border-radius: 12px; background: rgba(228, 197, 120, .14); color: var(--gold-soft); font-size: .94rem; }
-    .price-box ul { margin: 0 0 24px; padding-left: 18px; }
-    .price-box li { color: rgba(255, 255, 255, .86); font-size: .95rem; margin-bottom: 8px; }
-    .price-box .button { width: 100%; }
-
-    /* Painel da marca na capa */
-
-    /* Dúvidas */
-    .faq-section { background: var(--white); }
-    .faq-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 48px; align-items: start; }
-    .faq-list { border-top: 1px solid var(--line-light); }
-    details {
-      border-bottom: 1px solid var(--line-light);
-      transition: border-color .18s;
-    }
-    summary {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      padding: 20px 0;
-      color: var(--dark);
-      font-size: 1.04rem;
-      font-weight: 700;
-      list-style: none;
-      cursor: pointer;
-      transition: color .18s;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+";
-      color: var(--gold-dark);
-      font-size: 1.5rem;
-      font-weight: 400;
-      line-height: 1;
-      flex: none;
-      transition: color .18s;
-    }
-    details[open] summary::after { content: "–"; }
-    details p { max-width: 68ch; margin: 0 0 20px; color: var(--muted); font-size: .98rem; }
-
-    /* Contato */
-    .contact-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 44px; align-items: start; }
-    .contact-links { display: grid; gap: 14px; margin-top: 28px; }
-    .contact-links a {
-      display: block;
-      padding: 18px 20px;
-      border: 1px solid var(--glass-light-border);
-      border-radius: 22px;
-      background: var(--glass-light);
-      box-shadow: var(--shadow-light);
-      color: var(--dark);
-      font-weight: 700;
-      text-decoration: none;
-      overflow-wrap: anywhere;
-      transition: transform .18s, border-color .18s, background-color .18s, color .18s;
-    }
-    .contact-links small { display: block; color: var(--muted); font-size: .84rem; font-weight: 600; margin-bottom: 2px; }
-    .contact-links strong { font-size: 1.02rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(143, 103, 28, .45); }
-
-    form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      padding: 32px;
-      border: 1px solid var(--glass-light-border);
-      border-radius: 22px;
-      background: rgba(255, 255, 255, .4);
-      box-shadow: var(--shadow-light);
-    }
-    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .full { grid-column: 1 / -1; }
-    .field label { font-size: .92rem; font-weight: 700; color: var(--dark); }
-    input, select, textarea {
-      width: 100%;
-      border: 1px solid rgba(16, 25, 35, .24);
-      border-radius: 12px;
-      background: #fff;
-      color: var(--dark);
-      font: inherit;
-      font-size: 1rem;
-      transition: border-color .18s;
-    }
-    input, select { height: 48px; padding: 0 14px; }
-    textarea { min-height: 120px; padding: 12px 14px; resize: vertical; }
-    input:focus-visible, select:focus-visible, textarea:focus-visible {
-      border-color: var(--gold-dark);
-      outline: 3px solid var(--gold-dark);
-      outline-offset: 2px;
-    }
-    .privacy-check {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      color: var(--muted);
-      font-size: .92rem;
-      line-height: 1.5;
-      cursor: pointer;
-    }
-    .privacy-check input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--dark); }
-    .form-note { margin: 0; color: var(--muted); font-size: .88rem; }
-    .form-status { display: none; margin: 0; padding: 13px 16px; border-radius: 12px; font-size: .94rem; font-weight: 600; }
-    .form-status.success { display: block; background: #e3f5e8; color: #164f23; }
-    .form-status.error { display: block; background: #fbeaea; color: #7a2222; }
-    .honeypot { position: absolute; left: -9999px; height: 0; overflow: hidden; }
-
-    /* Privacidade e rodapé */
-    .policy {
-      padding: 40px 0;
-      background: var(--white);
-      border-top: 1px solid var(--line-light);
-    }
-    .policy h2 { font-size: 1.45rem; margin-bottom: 14px; }
-    .policy p { max-width: 78ch; color: var(--muted); font-size: .9375rem; line-height: 1.6; margin-bottom: 12px; }
-    .policy p:last-child { margin-bottom: 0; }
-    .policy code { font-size: .9em; background: var(--paper); padding: 1px 6px; border-radius: 6px; color: var(--dark); }
-
-    footer {
-      padding: 36px 0 42px;
-      background: var(--dark);
-      color: rgba(255, 255, 255, .82);
-      font-size: .9375rem;
-    }
-    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 22px 30px; }
-    .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-    .footer-links a,
-    .footer-links .cookie-prefs-link {
-      display: inline-flex;
-      align-items: center;
-      background: none;
-      border: 0;
-      padding: 0;
-      margin: 0;
-      color: rgba(255, 255, 255, .86);
-      font: inherit;
-      font-size: .9375rem;
-      line-height: 1.4;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      text-decoration-color: rgba(255, 255, 255, .3);
-      cursor: pointer;
-      transition: color .18s, text-decoration-color .18s;
-    }
-    .copyright {
-      margin: 24px 0 0;
-      padding-top: 18px;
-      border-top: 1px solid var(--line-dark);
-      color: rgba(255, 255, 255, .74);
-      font-size: .88rem;
-      max-width: none;
-    }
-
-    /* Botão flutuante do WhatsApp */
-    .whatsapp-float {
-      position: fixed;
-      right: max(18px, env(safe-area-inset-right));
-      bottom: max(18px, env(safe-area-inset-bottom));
-      z-index: 96;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 56px;
-      padding: 0;
-      border: 0;
-      border-radius: 50%;
-      background: var(--green);
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, .28);
-      transition: transform .18s, background-color .18s;
-    }
-    .whatsapp-float svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
-
-    /* Caixinha de conversa estilo WhatsApp */
-    .fd-chat {
-      position: fixed;
-      right: max(18px, env(safe-area-inset-right));
-      bottom: calc(max(18px, env(safe-area-inset-bottom)) + 68px);
-      z-index: 95;
-      display: flex;
-      flex-direction: column;
-      width: min(360px, calc(100vw - 24px));
-      max-height: min(560px, calc(100dvh - 110px));
-      border-radius: 18px;
-      overflow: hidden;
-      background: #ece5dd;
-      box-shadow: 0 24px 60px rgba(4, 9, 15, .38);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(14px) scale(.97);
-      transform-origin: bottom right;
-      transition: opacity .22s ease, transform .22s ease, visibility .22s;
-    }
-    .fd-chat.open { opacity: 1; visibility: visible; transform: none; }
-    .fd-chat[hidden] { display: none; }
-    .fd-chat-header {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 13px 16px;
-      background: var(--dark);
-      color: #fff;
-      flex: none;
-    }
-    .fd-chat-avatar { position: relative; flex: none; }
-    .fd-chat-avatar img {
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: var(--dark-2);
-    }
-    .fd-chat-avatar::after {
-      content: "";
-      position: absolute;
-      right: 0; bottom: 1px;
-      width: 11px; height: 11px;
-      border: 2px solid var(--dark);
-      border-radius: 50%;
-      background: var(--green);
-    }
-    .fd-chat-title { flex: 1; min-width: 0; line-height: 1.25; }
-    .fd-chat-title strong { display: block; font-size: 1rem; font-weight: 800; }
-    .fd-chat-title span { display: block; font-size: .82rem; color: rgba(255, 255, 255, .78); }
-    .fd-chat-close {
-      flex: none;
-      width: 36px; height: 36px;
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 0; border-radius: 50%;
-      background: transparent; color: #fff;
-      font-size: 1.35rem; line-height: 1;
-      cursor: pointer;
-    }
-    .fd-chat-close:hover { background: rgba(255, 255, 255, .14); }
-    .fd-chat-header :focus-visible { outline-color: var(--gold); }
-    .fd-chat-body {
-      padding: 16px 14px 6px;
-      overflow-y: auto;
-    }
-    .fd-chat-msg {
-      max-width: 88%;
-      margin: 0 0 10px;
-      padding: 9px 12px 6px;
-      border-radius: 10px;
-      border-top-left-radius: 2px;
-      background: #fff;
-      color: #1c2b33;
-      font-size: .94rem;
-      line-height: 1.45;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, .13);
-    }
-    .fd-chat-msg p { margin: 0; }
-    .fd-chat-time {
-      display: block;
-      margin-top: 3px;
-      text-align: right;
-      font-size: .72rem;
-      color: #7a8a91;
-    }
-    .fd-chat-quick {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 4px 14px 14px;
-      flex: none;
-    }
-    .fd-chat-quick a {
-      padding: 7px 14px;
-      border: 1.5px solid #0b7a5c;
-      border-radius: 999px;
-      background: #fff;
-      color: #0b7a5c;
-      font-size: .88rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background-color .15s, color .15s;
-    }
-    .fd-chat-quick a:hover { background: #0b7a5c; color: #fff; }
-    .fd-chat-form {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0 12px 10px;
-      flex: none;
-    }
-    .fd-chat-sr {
-      position: absolute;
-      width: 1px; height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-    .fd-chat-input {
-      flex: 1;
-      min-width: 0;
-      height: 46px;
-      padding: 0 16px;
-      border: 0;
-      border-radius: 999px;
-      background: #fff;
-      color: #1c2b33;
-      font: inherit;
-      font-size: .94rem;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, .13);
-    }
-    .fd-chat-input::placeholder { color: #7a8a91; }
-    .fd-chat-send {
-      flex: none;
-      width: 46px; height: 46px;
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 0; border-radius: 50%;
-      background: var(--green);
-      color: #fff;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .22);
-      transition: background-color .15s, transform .15s;
-    }
-    .fd-chat-send:hover { background: #1eb856; transform: translateY(-1px); }
-    .fd-chat-send svg { width: 20px; height: 20px; fill: currentColor; }
-    .fd-chat-footer {
-      flex: none;
-      padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
-      background: #fff;
-      text-align: center;
-    }
-    .fd-chat-footer a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #0b7a5c;
-      font-weight: 800;
-      font-size: .96rem;
-      text-decoration: none;
-    }
-    .fd-chat-footer a:hover { text-decoration: underline; }
-    .fd-chat-footer svg { width: 19px; height: 19px; fill: currentColor; }
-    @media (max-width: 480px) {
-      .fd-chat {
-        right: 12px;
-        bottom: calc(max(14px, env(safe-area-inset-bottom)) + 64px);
-        width: calc(100vw - 24px);
-        max-height: calc(100dvh - 100px);
-      }
-    }
-
-    /* Hover dourado */
-    .service-card, .card, .step, .price-box, .numbers, .button, .nav-cta, .navigation a {
-      transition: transform .18s, border-color .18s, background-color .18s, color .18s;
-    }
-    @media (hover: hover) {
-      .service-card:hover, .card:hover, .step:hover, .contact-links a:hover {
-        border-color: var(--gold-hover-border);
-        background: rgba(228, 197, 120, .2);
-        transform: translateY(-3px);
-      }
-      .price-box:hover, .numbers:hover { border-color: var(--gold); }
-
-      .button:hover, .nav-cta:hover, .hero .button.white-outline:hover {
-        background: var(--gold);
-        color: var(--dark);
-        border-color: var(--gold);
-      }
-      .hero .button.primary:hover, .price-box .button:hover {
-        background: var(--gold-soft);
-        border-color: var(--gold-soft);
-        color: var(--dark);
-      }
-      .navigation a:not(.nav-cta):hover { color: var(--gold); }
-      .card-link:hover, .service-more:hover, .policy p a:hover, .privacy-check a:hover { color: var(--dark); }
-      .navy .text-link:hover { color: var(--white); }
-      details:hover { border-bottom-color: var(--gold-hover-border); }
-      summary:hover, summary:hover::after { color: var(--gold-dark); }
-      .footer-links a:hover, .footer-links .cookie-prefs-link:hover {
-        color: var(--gold);
-        text-decoration-color: var(--gold);
-      }
-      .whatsapp-float:hover { transform: translateY(-3px); background: #2ce070; }
-    }
-
-    /* Foco por teclado com mesmas cores do hover dourado */
-    .button:focus-visible, .nav-cta:focus-visible, .hero .button.white-outline:focus-visible {
-      background: var(--gold);
-      color: var(--dark);
-      border-color: var(--gold);
-    }
-    .navigation a:not(.nav-cta):focus-visible,
-    .footer-links a:focus-visible,
-    .footer-links .cookie-prefs-link:focus-visible { color: var(--gold); }
-
-    /* Fallbacks para navegadores sem suporte e preferência de transparência */
-    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .hero-grid > div { background: rgba(20, 32, 46, .92); }
-      .header-inner { background: #101923; }
-    }
-    @media (prefers-reduced-transparency: reduce) {
-      .hero-grid > div, .header-inner {
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-        background: #101923;
-      }
-      .service-card, .card, .step, .contact-links a, form { background: #fff; }
-      .numbers, .price-box { background: #182536; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .service-card:hover, .card:hover, .step:hover, .contact-links a:hover, .whatsapp-float:hover { transform: none; }
-      .service-card, .card, .step, .price-box, .numbers, .button, .nav-cta, .navigation a, .whatsapp-float, .fd-chat, details, summary, summary::after, .contact-links a, .footer-links a, .footer-links .cookie-prefs-link {
-        transition: none;
-      }
-    }
-
-    /* Responsivo */
-    @media (max-width: 1024px) {
-      .service-card { grid-template-columns: 1fr; gap: 20px; }
-      .whatsapp-float {
-        right: max(14px, env(safe-area-inset-right));
-        bottom: max(14px, env(safe-area-inset-bottom));
-      }
-    }
-
-    @media (max-width: 960px) {
-      .card-grid, .steps { grid-template-columns: 1fr; }
-      .performance-grid, .about-grid, .faq-layout, .contact-grid { grid-template-columns: 1fr; }
-      .about-grid .portrait { position: static; }
-      .numbers { grid-template-columns: repeat(2, 1fr); margin: -40px 12px 0; }
-      .numbers-note { margin-inline: 12px; }
-      .hero-grid > div { padding: 30px 26px; }
-    }
-
-    @media (max-width: 860px) {
-      .menu-button { display: inline-flex; align-items: center; }
-      .navigation {
-        position: absolute;
-        top: calc(100% + 10px);
-        left: 0;
-        right: 0;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        padding: 12px 20px 20px;
-        border-radius: 18px;
-        border: 1px solid rgba(255, 255, 255, .16);
-        background: rgba(16, 25, 35, .97);
-        box-shadow: 0 18px 40px rgba(4, 9, 15, .4);
-      }
-      .navigation.open { display: flex; }
-      .navigation a { padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-      .navigation .nav-cta { margin-top: 12px; text-align: center; border-bottom: 1.5px solid var(--gold); }
-    }
-
-    @media (max-width: 700px) {
-      .section { padding: 60px 0; }
-      .header { padding: 0 12px; top: 8px; }
-      .header-inner { padding: 0 14px; min-height: 64px; }
-      .container { width: min(100% - 28px, var(--max)); }
-
-      /* Hero mobile: foto primeiro (via order), painel sobe 48px sobre a base dela */
-      .hero { margin-top: -76px; padding: 92px 0 48px; }
-      .hero-grid { display: flex; flex-direction: column; }
-      .hero .portrait {
-        order: -1;
-        min-height: 0;
-        height: 340px;
-        border-radius: 26px;
-      }
-      .hero .portrait-frame img { object-position: center 20%; }
-      .hero figcaption { display: none; }
-      .hero-grid > div {
-        margin: -48px 0 0;
-        padding: 26px 22px;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-        background: rgba(16, 25, 35, .92);
-      }
-      .hero .button-row { flex-direction: column; align-items: stretch; }
-      .hero .button { width: 100%; }
-
-      /* Números em grade 2x2 no celular */
-      .numbers {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px 14px;
-        margin: 18px 0 0;
-        padding: 20px 18px;
-      }
-      .numbers dt { font-size: clamp(1.25rem, 5.4vw, 1.55rem); }
-      .numbers dd { font-size: .86rem; }
-      .numbers-note { margin: 14px 0 0; }
-
-      .service-card, .card, .step, .price-box, form { padding: 24px 20px; }
-      .service-body ul, .performance-list { grid-template-columns: 1fr; }
-      .service-card .button-row { flex-direction: column; align-items: flex-start; }
-      .service-card .button { width: 100%; }
-      .about-photo { width: min(100%, 260px); }
-      form { grid-template-columns: 1fr; }
-    }
-
-    /* ===== Tema vidro flutuante =====
-       Cards translúcidos sobre fundo escuro, títulos dourados,
-       fonte moderna arredondada (Poppins + Inter). */
-    :root { color-scheme: dark; }
-    body { background: #0d1520; }
-    h1, h2, h3, .brand-title, .button, summary, .numbers dt, .price, .step-number {
-      font-family: "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      font-stretch: normal;
-    }
-    h1, h2 { font-weight: 700; letter-spacing: -.01em; }
-    h3 { font-weight: 600; }
-
-    /* Fundo escuro com luz suave nas seções de cards */
-    #para-quem, #servicos, #como-funciona, #por-que, #contato, .faq-section, .policy {
-      background:
-        radial-gradient(42% 38% at 88% 12%, rgba(228, 197, 120, .16), transparent 100%),
-        radial-gradient(46% 42% at 8% 70%, rgba(76, 116, 168, .28), transparent 100%),
-        linear-gradient(180deg, #101923 0%, #0d1520 100%);
-      color: var(--white);
-    }
-    .policy { border-top: 1px solid rgba(255, 255, 255, .1); }
-    #para-quem h2, #servicos h2, #como-funciona h2, #por-que h2,
-    #contato h2, .faq-section h2, .policy h2 { color: var(--white); }
-    #para-quem .lead, #servicos .lead, #como-funciona .lead, #por-que .lead,
-    #contato .lead, .faq-section .lead { color: rgba(255, 255, 255, .86); }
-
-    /* Cards de vidro */
-    .card, .service-card, .step, .faq-list details,
-    .contact-links a, form {
-      background: rgba(255, 255, 255, .07);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      backdrop-filter: blur(14px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, .14);
-      border-radius: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .12);
-    }
-    .card, .service-card, .step {
-      transition: transform .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
-    }
-    @media (hover: hover) {
-      .card:hover, .service-card:hover, .step:hover, .contact-links a:hover {
-        background: rgba(255, 255, 255, .10);
-        border-color: rgba(228, 197, 120, .45);
-        box-shadow: 0 24px 48px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .16);
-        transform: translateY(-4px);
-      }
-    }
-
-    /* Títulos dourados e texto claro legível */
-    .card h3, .service-card h3, .step h3 { color: var(--gold); }
-    .card p, .service-body p, .step p { color: rgba(255, 255, 255, .88); }
-    .service-body li { color: rgba(255, 255, 255, .92); }
-    .service-icon { color: var(--gold); }
-    .step-number { color: var(--gold); }
-    .card-link, .service-more, .text-link { color: var(--gold); }
-    @media (hover: hover) {
-      .card-link:hover, .service-more:hover { color: var(--gold-soft); }
-    }
-    .offer-note {
-      background: rgba(228, 197, 120, .12);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      color: var(--gold-soft);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, .25);
-    }
-
-    /* FAQ em cards de vidro */
-    .faq-list { display: grid; gap: 14px; border-top: 0; }
-    .faq-list details { padding: 6px 22px; }
-    .faq-list summary { color: var(--gold-soft); font-weight: 600; padding: 16px 0; }
-    .faq-list summary::after { color: var(--gold); }
-    .faq-list details p { color: rgba(255, 255, 255, .88); margin-bottom: 18px; }
-    @media (hover: hover) {
-      .faq-list details:hover { border-color: rgba(228, 197, 120, .45); }
-      .faq-list summary:hover, .faq-list summary:hover::after { color: var(--gold); }
-    }
-
-    /* Contato e formulário no mesmo vidro */
-    .contact-links a { color: var(--white); }
-    .contact-links small { color: rgba(255, 255, 255, .75); }
-    .contact-links strong { text-decoration-color: rgba(228, 197, 120, .55); }
-    .field label { color: var(--white); }
-    input, select, textarea {
-      background: rgba(255, 255, 255, .08);
-      border-color: rgba(255, 255, 255, .22);
-      color: var(--white);
-    }
-    /* Lista aberta do "Serviço de interesse": fundo escuro com letra clara */
-    select option { background-color: #182536; color: #fff; }
-    select option:disabled { color: rgba(255, 255, 255, .6); }
-    input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, .55); }
-    input:focus-visible, select:focus-visible, textarea:focus-visible {
-      border-color: var(--gold);
-      outline-color: var(--gold);
-    }
-    .privacy-check, .form-note { color: rgba(255, 255, 255, .82); }
-    .privacy-check a { color: var(--gold); }
-    .policy p { color: rgba(255, 255, 255, .84); }
-    .policy p a { color: var(--gold); }
-    .policy code { background: rgba(255, 255, 255, .1); color: var(--gold-soft); }
-    #para-quem :focus-visible, #servicos :focus-visible, #como-funciona :focus-visible,
-    #por-que :focus-visible, #contato :focus-visible, .faq-section :focus-visible,
-    .policy :focus-visible { outline-color: var(--gold); }
-
-    /* Fallback sem backdrop-filter: fundo mais opaco */
-    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .card, .service-card, .step, .faq-list details, .contact-links a, form, .offer-note {
-        background: rgba(32, 47, 65, .94);
-      }
-    }
-    @media (prefers-reduced-transparency: reduce) {
-      .card, .service-card, .step, .faq-list details, .contact-links a, form, .offer-note {
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-        background: #182536;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .card, .service-card, .step { transition: none; }
-      .card:hover, .service-card:hover, .step:hover { transform: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/visual.css">
   <link rel="stylesheet" href="assets/movimento.css">
   <script src="/assets/inicio.js" defer></script>
-  <link rel="stylesheet" href="/assets/visual.css">
 </head>
 
 <body>
@@ -1107,7 +91,7 @@
 
   <main id="conteudo">
 
-    <section class="hero" id="inicio">
+    <section class="hero tema-escuro" id="inicio">
       <div class="container">
         <div class="hero-grid">
           <div>
@@ -1122,14 +106,8 @@
               <li>Proposta por escrito</li>
             </ul>
           </div>
-          <figure class="portrait brand-panel">
-            <div class="portrait-frame brand-frame">
-              <picture><source media="(max-width: 700px)" srcset="assets/logo.png"><img src="assets/logo-560.webp" alt="Logotipo da Fábrica de Donos" width="560" height="529"></picture>
-            </div>
-            <figcaption>
-              <strong>Fábrica de Donos</strong>
-              <span>Digital e rua juntos, vender mais</span>
-            </figcaption>
+          <figure class="hero-logo">
+            <picture><source media="(max-width: 700px)" srcset="assets/logo.png"><img src="assets/logo-560.webp" alt="Logotipo da Fábrica de Donos" width="560" height="529"></picture>
           </figure>
         </div>
         <dl class="numbers">
@@ -1141,12 +119,12 @@
       </div>
     </section>
 
-    <section class="section" id="para-quem">
+    <section class="section tema-claro" id="para-quem">
       <div class="container">
         <div class="section-header">
           <h2>Feito para quem precisa ser encontrado, lembrado e procurado.</h2>
         </div>
-        <div class="card-grid">
+        <div class="card-grid com-luz">
           <article class="card"><h3>Empresários</h3><p>Você tem um bom serviço, mas o cliente não encontra sua empresa, não entende sua oferta ou não sabe como chamar. Nós organizamos sua página e sua divulgação para transformar visita em conversa.</p></article>
           <article class="card"><h3>Agências</h3><p>Você precisa de mídia OOH, apoio local e acompanhamento de campanha em Fortaleza, com registro do que foi executado e retorno organizado.</p></article>
           <article class="card"><h3>Marcas de fora</h3><p>Você quer entrar em Fortaleza, negociar com shoppings, encontrar pontos de mídia e parceiros locais sem precisar montar equipe na cidade.</p></article>
@@ -1154,7 +132,7 @@
       </div>
     </section>
 
-    <section class="section" id="servicos">
+    <section class="section tema-escuro" id="servicos">
       <div class="container">
         <div class="section-header">
           <h2>O que a Fábrica de Donos faz por você</h2>
@@ -1263,7 +241,7 @@
       </div>
     </section>
 
-    <section class="section navy performance" id="performance-360">
+    <section class="section tema-claro" id="performance-360">
       <div class="container">
         <div class="section-header">
           <h2>Não sabe por onde começar? Comece pela análise.</h2>
@@ -1283,9 +261,9 @@
             <p class="scope-note">Serviço digital de análise e orientação, separado de mídia OOH, shoppings e correspondente; não inclui execução das alterações. Na oferta de fim de ano, fechando até 31/12/2026, a Análise Performance 360 é gratuita.</p>
           </div>
 
-          <div class="price-box">
+          <div class="price-box tema-escuro">
             <p class="price">R$ 200</p>
-            <p>Investimento na análise completa</p>
+            <p class="price-label">Investimento na análise completa</p>
             <p class="price-offer">Oferta de fim de ano: gratuita, fechando até 31/12/2026</p>
             <ul>
               <li>Entrega em texto, com áudios explicativos nos assuntos mais complexos</li>
@@ -1315,7 +293,7 @@
     </section>
     </template>
 
-    <section class="section" id="como-funciona">
+    <section class="section tema-escuro" id="como-funciona">
       <div class="container">
         <div class="section-header">
           <h2>Simples, com escopo e prazo por escrito.</h2>
@@ -1326,20 +304,20 @@
           <article class="step"><span class="step-number">3</span><h3>Você aprova e paga</h3><p>Pagamento antecipado via Pix. O projeto entra na fila após o pagamento e o envio completo das informações.</p></article>
           <article class="step"><span class="step-number">4</span><h3>Entregamos o combinado</h3><p>Cada serviço segue o prazo da proposta. Em sites e landing pages: entrega em até 10 dias úteis e ajustes simples incluídos por até 3 meses: texto, foto, preço, link, WhatsApp e horário.</p></article>
         </div>
-        <div class="button-row" style="margin-top:28px">
+        <div class="button-row">
           <a class="button primary" href="/formulario">Preencher formulário de contratação</a>
           <span class="form-hint">Só para quem já aprovou a proposta de site ou landing page.</span>
         </div>
       </div>
     </section>
 
-    <section class="section" id="por-que">
-      <div class="container">
+    <section class="section tema-claro" id="por-que">
+      <div class="container why-layout">
         <div class="section-header">
           <h2>Comercial e tecnologia trabalhando juntos.</h2>
           <p class="lead">De um lado, estratégia comercial, mídia e negociação. Do outro, sites, sistemas e inteligência artificial aplicados à entrega. Você fala com um canal só e recebe escopo, prazo e condições por escrito antes de começar.</p>
         </div>
-        <div class="why-grid">
+        <div class="why-grid com-luz">
           <article class="card"><h3>Um canal só</h3><p>WhatsApp da empresa, sem ficar perdido entre fornecedores.</p></article>
           <article class="card"><h3>Escopo por escrito</h3><p>O que entra, o que não entra e quanto custa, antes do pagamento.</p></article>
           <article class="card"><h3>Página pronta para o celular</h3><p>Botão visível, oferta clara e contato em um toque.</p></article>
@@ -1348,7 +326,7 @@
       </div>
     </section>
 
-    <section class="section faq-section" id="duvidas">
+    <section class="section tema-escuro" id="duvidas">
       <div class="container faq-layout">
         <div><h2>Dúvidas frequentes</h2></div>
         <div class="faq-list">
@@ -1365,13 +343,13 @@
       </div>
     </section>
 
-    <section class="section" id="contato">
+    <section class="section tema-claro" id="contato">
       <div class="container contact-grid">
-        <div>
+        <div class="contact-info">
           <h2>Pronto para sua empresa ser encontrada e procurada?</h2>
           <p class="lead">Conte o que você precisa. Respondemos com o caminho mais adequado, escopo e valor por escrito.</p>
-          <div class="button-row" style="margin-top:24px">
-            <a class="button primary" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20pedir%20uma%20proposta." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+          <div class="button-row">
+            <a class="button" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20pedir%20uma%20proposta." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
           </div>
           <div class="contact-links">
             <a href="https://wa.me/5585981072080?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
@@ -1386,6 +364,7 @@
           </div>
         </div>
 
+        <div class="com-luz">
         <form id="contactForm" novalidate>
           <div class="field">
             <label for="name">Nome *</label>
@@ -1426,18 +405,19 @@
             <span>Autorizo o uso dos dados informados para que a Fábrica de Donos responda ao meu contato, conforme a <a href="#politica">Política de Privacidade</a>. *</span>
           </label>
           <p class="form-status full" id="formStatus" role="status" aria-live="polite"></p>
-          <div class="full"><button class="button" type="submit">Enviar pelo WhatsApp</button></div>
+          <div class="full"><button class="button primary" type="submit">Enviar pelo WhatsApp</button></div>
           <p class="form-note full">O envio não fecha negócio. Proposta, prazo e condições serão apresentados antes da contratação.</p>
         </form>
+        </div>
       </div>
     </section>
 
-    <section class="policy" id="politica">
+    <section class="policy tema-escuro" id="politica">
       <div class="container">
         <h2>Privacidade e condições comerciais</h2>
         <p>Os dados enviados pelo formulário são utilizados para responder ao contato, entender o projeto e preparar uma proposta quando necessário. Não vendemos nem alugamos informações pessoais. Para solicitar correção ou exclusão dos dados, escreva para <a href="mailto:fabricadedonos.oficial@gmail.com">fabricadedonos.oficial@gmail.com</a>.</p>
         <p><strong>Formulário de contratação:</strong> os dados e arquivos enviados pelo formulário de contratação, como CPF ou CNPJ, contatos, logomarca e fotos, ficam guardados no Google Drive da empresa e são usados só para contratação, execução e entrega do serviço.</p>
-        <p><strong>Cookies:</strong> utilizamos cookies essenciais (como <code>fd_cookie_consent</code>) para registrar sua escolha de privacidade e manter o bom funcionamento do site. Cookies opcionais de medição ou marketing só serão ativados com a sua autorização. Você pode alterar sua escolha a qualquer momento clicando em <button type="button" class="cookie-prefs-link" data-cookie-settings style="background:none;border:0;padding:0;font:inherit;color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;">Preferências de cookies</button>.</p>
+        <p><strong>Cookies:</strong> utilizamos cookies essenciais (como <code>fd_cookie_consent</code>) para registrar sua escolha de privacidade e manter o bom funcionamento do site. Cookies opcionais de medição ou marketing só serão ativados com a sua autorização. Você pode alterar sua escolha a qualquer momento clicando em <button type="button" class="cookie-prefs-link" data-cookie-settings>Preferências de cookies</button>.</p>
         <p>Esta página apresenta informações gerais. O escopo definitivo, prazos, valores, responsabilidades e condições serão definidos na proposta e no contrato de cada projeto.</p>
       </div>
     </section>
@@ -1467,7 +447,7 @@
     </div>
   </footer>
 
-  <!-- Conversa estilo WhatsApp: abre sozinha ao carregar, uma vez por sessão -->
+  <!-- Conversa do WhatsApp: abre sozinha uma vez por sessão, depois da capa. No celular aparece só um balão -->
   <section class="fd-chat" id="fdChat" role="dialog" aria-label="Conversa no WhatsApp com a Fábrica de Donos" hidden>
     <div class="fd-chat-header">
       <span class="fd-chat-avatar"><img src="assets/logo.png" alt="" width="42" height="42"></span>
@@ -1511,6 +491,10 @@
   <button type="button" class="whatsapp-float" id="whatsappFloat" aria-label="Abrir conversa no WhatsApp" aria-expanded="false" aria-controls="fdChat">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.23-.38a9.88 9.88 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
   </button>
+  <div class="fd-balao" id="fdBalao" hidden>
+    <button type="button" class="fd-balao-abrir" id="fdBalaoAbrir" aria-controls="fdChat">Posso ajudar? Fale com a gente.</button>
+    <button type="button" class="fd-balao-fechar" id="fdBalaoFechar" aria-label="Fechar aviso">&times;</button>
+  </div>
 
   <script>
     (function () {
@@ -1656,12 +640,17 @@
       var chatInput = document.getElementById("fdChatInput");
       if (!chat || !floatButton) return;
 
-      var STORAGE_KEY = "fdChatFechado";
-      function wasClosed() {
+      var balloon = document.getElementById("fdBalao");
+      var hero = document.getElementById("inicio");
+      var contact = document.getElementById("contato");
+
+      // Aparece sozinha uma única vez por sessão, em qualquer aparelho
+      var STORAGE_KEY = "fdChatMostrado";
+      function wasShown() {
         try { return sessionStorage.getItem(STORAGE_KEY) === "1"; }
         catch (e) { return false; }
       }
-      function rememberClosed() {
+      function rememberShown() {
         try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
       }
 
@@ -1675,6 +664,8 @@
       function isOpen() { return chat.classList.contains("open"); }
 
       function openChat(focusInside) {
+        rememberShown();
+        balloon.hidden = true;
         chat.hidden = false;
         // força o navegador a registrar o estado fechado antes de animar
         void chat.offsetWidth;
@@ -1684,12 +675,10 @@
         if (focusInside && closeButton) closeButton.focus();
       }
 
-      function closeChat(returnFocus, keepAutomatic) {
-        autoOpened = false;
+      function closeChat(returnFocus) {
         chat.classList.remove("open");
         floatButton.setAttribute("aria-expanded", "false");
         floatButton.setAttribute("aria-label", "Abrir conversa no WhatsApp");
-        if (!keepAutomatic) rememberClosed();
         window.setTimeout(function () {
           if (!isOpen()) chat.hidden = true;
         }, 240);
@@ -1698,26 +687,32 @@
         if (returnFocus && target) target.focus({ preventScroll: true });
       }
 
-      // Abre sozinha só no início da página e depois da escolha de cookies.
-      // Ao rolar, se recolhe; se a pessoa fechar ou usar, não mexe mais.
-      var autoOpened = false;
-      var ready = false;
-      // No celular (em pé ou deitado) só abre pelo toque no botão do WhatsApp
+      // Depois da capa, com a rolagem parada, sem campo em uso, menu ou aviso de cookies
       var phone = window.matchMedia("(max-width: 700px), (max-height: 500px) and (pointer: coarse)");
-      function autoChat() {
-        if (!ready) return;
-        if (autoOpened && window.scrollY > 200) { closeChat(false, true); return; }
-        if (phone.matches || wasClosed() || isOpen() || window.scrollY > 40) return;
-        if (document.body.classList.contains("cookie-banner-open") || document.body.classList.contains("menu-open")) return;
-        openChat(false);
-        autoOpened = true;
+      var waiting;
+      function autoShow() {
+        if (wasShown() || isOpen()) return;
+        var body = document.body.classList;
+        var active = document.activeElement;
+        if (body.contains("cookie-banner-open") || body.contains("menu-open")) return;
+        if (active && active.matches("input, select, textarea")) return;
+        if (hero.getBoundingClientRect().bottom > 100) return;
+        var box = contact.getBoundingClientRect();
+        if (box.top < window.innerHeight && box.bottom > 0) return; // não cobre o formulário
+        if (phone.matches) { rememberShown(); balloon.hidden = false; }
+        else openChat(false);
       }
-      window.setTimeout(function () { ready = true; autoChat(); }, 1500);
-      window.addEventListener("scroll", autoChat, { passive: true });
-      window.addEventListener("fd:cookie-consent", function () { window.setTimeout(autoChat, 600); });
-      ["pointerdown", "focusin"].forEach(function (name) {
-        chat.addEventListener(name, function () { autoOpened = false; });
+      function scheduleShow() {
+        window.clearTimeout(waiting);
+        if (!wasShown()) waiting = window.setTimeout(autoShow, 500);
+      }
+      window.addEventListener("scroll", scheduleShow, { passive: true });
+      window.addEventListener("fd:cookie-consent", scheduleShow);
+      document.addEventListener("focusin", function (event) {
+        if (event.target.matches("input, select, textarea")) balloon.hidden = true;
       });
+      document.getElementById("fdBalaoAbrir").addEventListener("click", function () { openChat(true); });
+      document.getElementById("fdBalaoFechar").addEventListener("click", function () { balloon.hidden = true; floatButton.focus({ preventScroll: true }); });
 
       floatButton.addEventListener("click", function () {
         if (isOpen()) closeChat(false);
@@ -1729,7 +724,10 @@
       }
 
       document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && isOpen()) closeChat(true);
+        if (event.key !== "Escape") return;
+        balloon.hidden = true;
+        // O foco só volta ao botão se estava dentro da caixa
+        if (isOpen()) closeChat(chat.contains(document.activeElement));
       });
 
       // Campo de pergunta: abre o WhatsApp com o texto digitado

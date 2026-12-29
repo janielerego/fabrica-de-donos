@@ -44,7 +44,7 @@
     var style = document.createElement("style");
     style.id = "fdCookieStyles";
     style.textContent = [
-      ".fd-cookie-banner{position:fixed;z-index:90;left:16px;right:16px;bottom:16px;max-width:780px;margin:0 auto;padding:20px 22px;border:1px solid rgba(228,197,120,.4);border-radius:22px;background:#101923;color:#fff;box-shadow:0 24px 60px rgba(4,9,15,.38);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 22px;font-family:'Archivo',Arial,Helvetica,sans-serif;line-height:1.5;}",
+      ".fd-cookie-banner{position:fixed;z-index:90;left:16px;right:16px;bottom:16px;max-width:780px;margin:0 auto;padding:20px 22px;border:1px solid rgba(228,197,120,.4);border-radius:22px;background:#0f172a;color:#fff;box-shadow:0 24px 60px rgba(4,9,15,.38);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 22px;font-family:'Inter',system-ui,sans-serif;line-height:1.5;}",
       ".fd-cookie-banner[hidden]{display:none;}",
       ".fd-cookie-copy{flex:1 1 320px;font-size:.9375rem;color:rgba(255,255,255,.88);}",
       ".fd-cookie-copy strong{display:block;margin-bottom:4px;color:#e4c578;font-size:1rem;font-weight:700;}",
@@ -54,8 +54,8 @@
       ".fd-cookie-btn{min-height:44px;padding:10px 18px;border-radius:12px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;transition:background-color .18s,color .18s,border-color .18s,transform .18s;}",
       ".fd-cookie-btn:hover{transform:translateY(-2px);border-color:#e4c578;color:#e4c578;}",
       ".fd-cookie-btn:focus-visible{outline:3px solid #e4c578;outline-offset:3px;}",
-      ".fd-cookie-btn.is-primary{border-color:#e4c578;background:#e4c578;color:#101923;}",
-      ".fd-cookie-btn.is-primary:hover{background:#f3dca0;border-color:#f3dca0;color:#101923;}",
+      ".fd-cookie-btn.is-primary{border-color:#e4c578;background:#e4c578;color:#0f172a;}",
+      ".fd-cookie-btn.is-primary:hover{background:#f3dca0;border-color:#f3dca0;color:#0f172a;}",
       "body.cookie-banner-open .whatsapp-float{opacity:0;visibility:hidden;pointer-events:none;}",
       ".cookie-prefs-link{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:none;transition:color .18s;}",
       ".cookie-prefs-link:hover{color:#e4c578;}",
