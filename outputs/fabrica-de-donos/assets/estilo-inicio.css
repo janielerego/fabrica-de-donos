@@ -37,7 +37,7 @@ section.section,section.hero,section.policy{background:transparent!important}
 .price-box{background:#0f172a!important}
 .section .price-box :is(p,li){color:#fff!important}
 .section .price-box .price{color:#e4c578!important}
-.section .price-box .price-offer{color:#f3dca0!important}
+
 #contactForm :is(label,span,p,small){color:#0f172a!important}
 .hero-logo{width:100%!important;max-width:560px!important}
 .fd-palco{position:relative;width:100%;aspect-ratio:1/.95}
@@ -55,3 +55,15 @@ section.section,section.hero,section.policy{background:transparent!important}
 @media(max-width:1000px){.fd-p4{display:none}}
 /* Ajuste de encaixe com o site atual */
 #contactForm{background:#fff}
+/* Cartão da Performance 360: inclina, levanta e acende como os outros */
+.price-box{position:relative;overflow:hidden;border-radius:22px;transition:rotate .6s cubic-bezier(.22,1,.36,1),translate .6s cubic-bezier(.22,1,.36,1),box-shadow .6s}
+.price-box::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(228,197,120,.26) 50%,transparent 65%);translate:110% 0;transition:translate 1.3s ease-in-out .4s}
+.price-box.rv:not(.rv-in)::after{translate:-110% 0;transition:none}
+.price-box .price-offer{padding:16px 18px;border:1px solid rgba(228,197,120,.45);border-radius:16px;background:rgba(228,197,120,.12);font-weight:500}
+.section .price-box .price-offer strong{display:block;margin-bottom:4px;color:#f3dca0!important;font:700 1.2rem/1.25 Poppins,sans-serif}
+.section .price-box .price-offer{color:#fff!important}
+.price-box>:is(p,ul){transition:opacity .6s,translate .6s cubic-bezier(.22,1,.36,1)}
+.price-box>:nth-child(2){transition-delay:.12s}.price-box>:nth-child(3){transition-delay:.22s}.price-box>:nth-child(4){transition-delay:.32s}
+.price-box.rv:not(.rv-in)>:is(p,ul){opacity:0;translate:0 18px}
+@media(min-width:861px){.price-box{rotate:1.4deg}}
+@media(hover:hover){.price-box:hover{rotate:0deg;translate:0 -6px;box-shadow:0 36px 56px -34px #000}}
