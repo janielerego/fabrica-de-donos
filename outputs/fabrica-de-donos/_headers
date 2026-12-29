@@ -1,0 +1,11 @@
+# Cabeçalhos de segurança (Cloudflare Pages). Valem para todas as páginas.
+# Na linha Content-Security-Policy, formsubmit.co só existe porque o formulario.html
+# ainda envia por lá. Quando o envio passar para o Apps Script, apague
+# "https://formsubmit.co" dessa linha.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self' https://fabricadedonos.pages.dev https://script.google.com https://formsubmit.co; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'

@@ -215,9 +215,9 @@
       justify-content: space-between;
       gap: 20px;
       border-radius: 18px;
-      background: rgba(16, 25, 35, .76);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
+      background: rgba(16, 25, 35, .38);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, .14);
       box-shadow: 0 12px 32px rgba(8, 14, 22, .22);
       color: var(--white);
@@ -1035,6 +1035,9 @@
       border-color: rgba(255, 255, 255, .22);
       color: var(--white);
     }
+    /* Lista aberta do "Serviço de interesse": fundo escuro com letra clara */
+    select option { background-color: #182536; color: #fff; }
+    select option:disabled { color: rgba(255, 255, 255, .6); }
     input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, .55); }
     input:focus-visible, select:focus-visible, textarea:focus-visible {
       border-color: var(--gold);
@@ -1067,6 +1070,7 @@
       .card:hover, .service-card:hover, .step:hover { transform: none; }
     }
   </style>
+  <link rel="stylesheet" href="assets/movimento.css">
 </head>
 
 <body>
@@ -1152,7 +1156,7 @@
         </div>
         <p class="offer-note">Oferta de fim de ano — Fechando até 31/12/2026: domínio de 1 ano incluído, Análise Performance 360 gratuita e entrega até 10/01/2027.</p>
         <div class="service-list">
-          <article class="service-card">
+          <article class="service-card" data-grupo="sites">
             <div class="service-head">
               <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="4"/><line x1="4" y1="17" x2="44" y2="17"/><line x1="12" y1="25" x2="28" y2="25"/><line x1="12" y1="31" x2="36" y2="31"/></svg>
               <h3>Landing Page</h3>
@@ -1166,7 +1170,7 @@
               </div>
             </div>
           </article>
-          <article class="service-card">
+          <article class="service-card" data-grupo="sites">
             <div class="service-head">
               <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="4"/><line x1="4" y1="17" x2="44" y2="17"/><line x1="12" y1="25" x2="36" y2="25"/><line x1="12" y1="31" x2="28" y2="31"/></svg>
               <h3>Site Completo</h3>
@@ -1180,7 +1184,7 @@
               </div>
             </div>
           </article>
-          <article class="service-card">
+          <article class="service-card" data-grupo="sites">
             <div class="service-head">
               <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24a16 16 0 1 1-4.7-11.3"/><polyline points="40 4 40 14 30 14"/></svg>
               <h3>Manutenção da página</h3>
@@ -1194,7 +1198,7 @@
               </div>
             </div>
           </article>
-          <article class="service-card">
+          <article class="service-card" data-grupo="rua">
             <div class="service-head">
               <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="40" height="21" rx="4"/><line x1="4" y1="22" x2="44" y2="22"/><circle cx="13" cy="36" r="3"/><circle cx="35" cy="36" r="3"/></svg>
               <h3>Mídia OOH</h3>
@@ -1208,7 +1212,7 @@
               </div>
             </div>
           </article>
-          <article class="service-card">
+          <article class="service-card" data-grupo="rua">
             <div class="service-head">
               <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L9 9h30l3 10"/><path d="M9 23v17h30V23"/><path d="M19 40V29h10v11"/></svg>
               <h3>Negociação com shoppings</h3>
@@ -1222,7 +1226,7 @@
               </div>
             </div>
           </article>
-          <article class="service-card">
+          <article class="service-card" data-grupo="apoio">
             <div class="service-head">
               <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43s13-11.5 13-22a13 13 0 1 0-26 0c0 10.5 13 22 13 22z"/><circle cx="24" cy="21" r="4.5"/></svg>
               <h3>Correspondente em Fortaleza</h3>
@@ -1301,6 +1305,9 @@
           <article class="step"><span class="step-number">2</span><h3>Você recebe a proposta</h3><p>Indicamos o serviço mais adequado, com escopo, valor e condições claras, sem surpresa depois.</p></article>
           <article class="step"><span class="step-number">3</span><h3>Você aprova e paga</h3><p>Pagamento antecipado via Pix. O projeto entra na fila após o pagamento e o envio completo das informações.</p></article>
           <article class="step"><span class="step-number">4</span><h3>Entregamos e ajustamos</h3><p>Entrega em até 10 dias úteis e ajustes simples incluídos por até 3 meses: texto, foto, preço, link, WhatsApp e horário.</p></article>
+        </div>
+        <div class="button-row" style="margin-top:28px">
+          <a class="button primary" href="/formulario">Preencher formulário de contratação</a>
         </div>
       </div>
     </section>
@@ -1409,6 +1416,7 @@
       <div class="container">
         <h2>Privacidade e condições comerciais</h2>
         <p>Os dados enviados pelo formulário são utilizados para responder ao contato, entender o projeto e preparar uma proposta quando necessário. Não vendemos nem alugamos informações pessoais. Para solicitar correção ou exclusão dos dados, escreva para <a href="mailto:fabricadedonos.oficial@gmail.com">fabricadedonos.oficial@gmail.com</a>.</p>
+        <p><strong>Formulário de contratação:</strong> os dados e arquivos enviados pelo formulário de contratação, como CPF ou CNPJ, contatos, logomarca e fotos, ficam guardados no Google Drive da empresa e são usados só para contratação, execução e entrega do serviço.</p>
         <p><strong>Cookies:</strong> utilizamos cookies essenciais (como <code>fd_cookie_consent</code>) para registrar sua escolha de privacidade e manter o bom funcionamento do site. Cookies opcionais de medição ou marketing só serão ativados com a sua autorização. Você pode alterar sua escolha a qualquer momento clicando em <button type="button" class="cookie-prefs-link" data-cookie-settings style="background:none;border:0;padding:0;font:inherit;color:var(--gold-dark);font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;">Preferências de cookies</button>.</p>
         <p>Esta página apresenta informações gerais. O escopo definitivo, prazos, valores, responsabilidades e condições serão definidos na proposta e no contrato de cada projeto.</p>
       </div>
@@ -1614,6 +1622,7 @@
         var opened = window.open(url, "_blank", "noopener,noreferrer");
         if (!opened) window.location.href = url;
         showStatus("success", "Abrimos o WhatsApp com sua mensagem pronta. Toque em enviar por lá para concluir.");
+        form.dispatchEvent(new CustomEvent("fd:enviado"));
       });
     })();
   </script>
@@ -1702,6 +1711,7 @@
       }
     })();
   </script>
+  <script src="assets/movimento.js" defer></script>
   <script src="assets/cookies.js" defer></script>
 </body>
 </html>

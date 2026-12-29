@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fábrica de Donos — Formulário de contratação</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#fff;background:linear-gradient(165deg,#04101f,#0a2242 58%,#071a33);min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+header{text-align:center;margin-bottom:20px}
+header img{width:118px;height:118px;object-fit:cover;border-radius:24px;border:2px solid #c9a227;box-shadow:0 12px 32px #000a}
+h1{font-size:29px;margin:16px 0 8px}
+header p,.intro{color:#d8e2ef;line-height:1.55}
+.card{background:#0d2a4dcc;border:1px solid #c9a22755;border-radius:18px;padding:22px;margin:18px 0}
+h2{color:#e7c65a;font-size:20px;margin:0 0 18px}
+.field{margin:0 0 20px}
+.q{display:block;font-weight:700;margin-bottom:10px;line-height:1.4}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:14px;border:1px solid #c9a22766;border-radius:10px;background:#f4f6fa;color:#0a2242;font-size:16px}
+input[type=file]{width:100%;padding:13px;border-radius:10px;background:#f4f6fa;color:#0a2242}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:inline-block;padding:11px 15px;border-radius:999px;background:#f4f6fa;color:#0a2242;font-weight:600;border:2px solid transparent}
+.chips input:checked+span{background:#c9a227;color:#071a33;border-color:#ffe9a8}
+.hint{color:#c8d6e8;font-size:13px;line-height:1.5;margin:8px 2px 0}
+.clause{background:#f4f6fa;color:#0a2242;border-radius:12px;padding:14px 16px;margin:10px 0}
+.clause summary{font-weight:800;cursor:pointer}
+.clause p{line-height:1.55}
+.accept{display:block;background:#fff3cf;border:1px solid #c9a227;border-radius:10px;padding:12px;font-weight:700;cursor:pointer;color:#0a2242}
+.accept.final{line-height:1.5}
+.accept-row{display:flex;flex-wrap:wrap;gap:9px}
+.accept-row .accept{flex:1 1 180px}
+.accept.alt{background:#eef3fa}
+button{width:100%;padding:17px;border:0;border-radius:12px;background:#c9a227;color:#071a33;font-size:18px;font-weight:900;cursor:pointer}
+.note{font-size:13px;color:#d8e2ef;text-align:center;line-height:1.55}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <!-- Troque pelo caminho da logo no site, se esta página ficar fora da pasta principal -->
+  <img src="/assets/logo.png" alt="Fábrica de Donos">
+  <h1>Formulário de contratação</h1>
+  <p>Site e landing page com estrutura de contrato.<br>Quase tudo é só clicar nas caixinhas. Escreva apenas o essencial.</p>
+</header>
+
+<!-- Envio para o Gmail da empresa via FormSubmit.
+     No primeiro envio, chega um e-mail de ativação em fabricadedonos.oficial@gmail.com:
+     é preciso clicar no link uma única vez para liberar os próximos envios. -->
+<form action="https://formsubmit.co/fabricadedonos.oficial@gmail.com" method="POST" enctype="multipart/form-data">
+  <input type="hidden" name="_subject" value="Novo formulário de contratação — Fábrica de Donos">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="true">
+  <input type="hidden" name="_next" value="https://fabricadedonos.pages.dev/?enviado=1">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+  <section class="card">
+    <h2>1. Empresa</h2>
+    <div class="field"><label class="q">Razão social *</label><input type="text" name="razao_social" placeholder="Nome da empresa no CNPJ" required></div>
+    <div class="field"><label class="q">CNPJ ou CPF *</label><input type="text" name="cnpj" placeholder="Somente números, se preferir" required></div>
+    <div class="field"><label class="q">Cidade e região atendida *</label><input type="text" name="cidade" placeholder="Ex.: Fortaleza e região metropolitana" required></div>
+    <div class="field"><label class="q">Endereço para mostrar na página</label><input type="text" name="endereco" placeholder="Opcional — rua, bairro, cidade"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Representante legal</h2>
+    <div class="field"><label class="q">Nome completo *</label><input type="text" name="rep_nome" placeholder="Responsável pela contratação" required></div>
+    <div class="field"><label class="q">CPF *</label><input type="text" name="rep_cpf" placeholder="Para identificação" required></div>
+    <div class="field"><label class="q">WhatsApp do representante *</label><input type="tel" name="rep_tel" placeholder="Com DDD" required></div>
+    <div class="field"><label class="q">E-mail do representante *</label><input type="email" name="rep_email" placeholder="email@email.com" required></div>
+    <div class="field"><label class="q">Você é</label>
+      <div class="chips">
+        <label><input type="radio" name="rep_cargo" value="Sócio(a)"><span>Sócio(a)</span></label>
+        <label><input type="radio" name="rep_cargo" value="Administrador(a)"><span>Administrador(a)</span></label>
+        <label><input type="radio" name="rep_cargo" value="Gerente"><span>Gerente</span></label>
+        <label><input type="radio" name="rep_cargo" value="Autorizado(a) pela empresa"><span>Autorizado(a) pela empresa</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Serviço contratado</h2>
+    <div class="field"><label class="q">O que você está contratando? *</label>
+      <div class="chips">
+        <label><input type="radio" name="servico" value="Landing Page — página única" required><span>Landing Page — página única</span></label>
+        <label><input type="radio" name="servico" value="Site Completo — com abas"><span>Site Completo — com abas</span></label>
+      </div>
+      <p class="hint">Landing Page: uma página para uma oferta e um botão principal. Site Completo: início, sobre, serviços, portfólio, contatos e loja digital se estiver no orçamento.</p>
+    </div>
+    <div class="field"><label class="q">Valor aprovado em orçamento *</label><input type="text" name="valor" placeholder="Ex.: R$ 1.000" required></div>
+    <div class="field"><label class="q">Domínio</label>
+      <div class="chips">
+        <label><input type="radio" name="dominio" value="Já tenho"><span>Já tenho</span></label>
+        <label><input type="radio" name="dominio" value="Quero registrar +R$ 60/ano"><span>Quero registrar +R$ 60/ano</span></label>
+        <label><input type="radio" name="dominio" value="Preciso de orientação"><span>Preciso de orientação</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="q">Nome do domínio, se já tiver ou quiser um específico</label><input type="text" name="dominio_nome" placeholder="suaempresa.com.br"></div>
+    <div class="field"><label class="q">Manutenção depois dos 3 meses</label>
+      <div class="chips">
+        <label><input type="radio" name="manutencao" value="Quero orçamento"><span>Quero orçamento</span></label>
+        <label><input type="radio" name="manutencao" value="Me lembrem perto do fim"><span>Me lembrem perto do fim</span></label>
+        <label><input type="radio" name="manutencao" value="Não quero agora"><span>Não quero agora</span></label>
+      </div>
+      <p class="hint">Landing Page: Essencial R$ 99/mês ou Completo R$ 179/mês, sem fidelidade. Site: orçamento conforme tamanho.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Cláusulas e acordo</h2>
+    <p class="intro">Toque em cada cláusula para ler e marque “Li e concordo”. É só clicar.</p>
+
+    <details class="clause"><summary>Entrega</summary>
+      <p>Entrega em até 10 dias úteis após pagamento confirmado e envio completo das informações. Se faltar material, o prazo começa quando estiver completo.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="Entrega" required> Li e concordo</label>
+    </details>
+    <details class="clause"><summary>Ajustes por 3 meses</summary>
+      <p>Ajustes simples incluídos por até 3 meses: texto, foto, preço, link, WhatsApp e horário. Página/seção nova, layout novo ou função nova são orçamento à parte.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="Ajustes por 3 meses" required> Li e concordo</label>
+    </details>
+    <details class="clause"><summary>Direitos autorais e aprovação</summary>
+      <p>Textos, fotos, vídeos, logo e depoimentos enviados são responsabilidade do contratante. A página só vai para o ar após aprovação do representante legal ou de quem ele designar por escrito.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="Direitos autorais e aprovação" required> Li e concordo</label>
+    </details>
+    <details class="clause"><summary>LGPD</summary>
+      <p>Os dados coletados pelo site e canais da empresa são responsabilidade da marca contratante. A Fábrica usa os dados deste formulário só para contratação, execução e entrega.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="LGPD" required> Li e concordo</label>
+    </details>
+    <details class="clause"><summary>Pagamento</summary>
+      <p>Pagamento antecipado via Pix, no valor aprovado em orçamento. O projeto entra na fila após pagamento e informações completas.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="Pagamento" required> Li e concordo</label>
+    </details>
+    <details class="clause"><summary>Aceite e correções</summary>
+      <p>Cliente confere e aprova ou pede correções em até 5 dias úteis. Erros de funcionamento da entrega são corrigidos sem custo nos 3 meses, se não forem causados por alteração do cliente/terceiros.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="Aceite e correções" required> Li e concordo</label>
+    </details>
+    <details class="clause"><summary>Domínio e acessos</summary>
+      <p>Domínio no nome do cliente, renovação por conta dele. A Fábrica não responde por vencimento, falta de pagamento ou perda de acesso do cliente/fornecedor.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="Domínio e acessos" required> Li e concordo</label>
+    </details>
+    <details class="clause"><summary>Propriedade e portfólio</summary>
+      <p>Depois do pagamento total, a página pronta é sua: nome, logo, textos e fotos da sua empresa pertencem a você, e você pode levá-la para outro fornecedor se quiser. O que continua da Fábrica de Donos é o nosso método de trabalho — a estrutura, os modelos e as ferramentas que usamos para construir páginas — e podemos reutilizar essa estrutura em outros projetos, sempre com conteúdo diferente. Também podemos mostrar a sua página pronta no nosso portfólio e nas nossas redes sociais como exemplo de trabalho. Se você não quiser que ela seja mostrada, basta pedir sigilo por escrito antes da entrega.</p>
+      <div class="accept-row">
+        <label class="accept"><input type="checkbox" name="aceite" value="Propriedade e portfólio" required> Li e concordo</label>
+        <label class="accept alt"><input type="radio" name="divulgacao_portfolio" value="Autorizo a divulgação no portfólio" required> Pode divulgar</label>
+        <label class="accept alt"><input type="radio" name="divulgacao_portfolio" value="Não autorizo a divulgação no portfólio"> Não autorizo divulgação</label>
+      </div>
+    </details>
+    <details class="clause"><summary>Cancelamento</summary>
+      <p>Antes de começar: devolução descontando custos já assumidos. Durante: retenção proporcional ao executado. Após entrega aceita: sem devolução do serviço executado.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="Cancelamento" required> Li e concordo</label>
+    </details>
+    <details class="clause"><summary>Escopo e resultado</summary>
+      <p>Só está incluído o escopo aprovado. Pedido fora do escopo só com orçamento aprovado por escrito. Não há garantia de vendas, visitas ou contatos.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="Escopo e resultado" required> Li e concordo</label>
+    </details>
+    <details class="clause"><summary>Canais oficiais e foro</summary>
+      <p>O WhatsApp e o e-mail informados aqui serão os canais oficiais para avisos, aprovações e aceite da entrega. Fica acordado entre as partes que qualquer intercorrência, divergência ou disputa relacionada a este serviço será resolvida preferencialmente por conversa direta e, se necessário, no foro de Fortaleza/CE.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="Canais oficiais e foro" required> Li e concordo</label>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>5. Sua empresa na página</h2>
+    <div class="field"><label class="q">Nome como deve aparecer *</label><input type="text" name="nome_pagina" placeholder="Nome da marca" required></div>
+    <div class="field"><label class="q">Logomarca</label><input type="file" name="attachment" accept="image/*,.pdf"><p class="hint">Se não conseguir anexar, envie pelo WhatsApp depois.</p></div>
+    <div class="field"><label class="q">O que quer mostrar na página?</label>
+      <div class="chips">
+        <label><input type="checkbox" name="secoes" value="História da empresa"><span>História da empresa</span></label>
+        <label><input type="checkbox" name="secoes" value="Serviços"><span>Serviços</span></label>
+        <label><input type="checkbox" name="secoes" value="Portfólio"><span>Portfólio</span></label>
+        <label><input type="checkbox" name="secoes" value="Depoimentos"><span>Depoimentos</span></label>
+        <label><input type="checkbox" name="secoes" value="Antes e depois"><span>Antes e depois</span></label>
+        <label><input type="checkbox" name="secoes" value="Preços"><span>Preços</span></label>
+        <label><input type="checkbox" name="secoes" value="Perguntas frequentes"><span>Perguntas frequentes</span></label>
+        <label><input type="checkbox" name="secoes" value="Mapa/localização"><span>Mapa/localização</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="q">Serviços ou produtos principais *</label><textarea name="servicos" rows="3" placeholder="Liste os principais. Preço só se quiser mostrar. Se marcou história, conte em poucas linhas aqui também." required></textarea></div>
+    <div class="field"><label class="q">Horário de atendimento</label><input type="text" name="horario" placeholder="Ex.: seg a sex, 8h às 18h"></div>
+  </section>
+
+  <section class="card">
+    <h2>6. Contatos e redes sociais</h2>
+    <div class="field"><label class="q">WhatsApp que recebe clientes *</label><input type="tel" name="whats_pagina" placeholder="Com DDD — pode ser o mesmo do representante" required></div>
+    <div class="field"><label class="q">Redes sociais e e-mail para divulgar</label><textarea name="redes" rows="3" placeholder="Cole @ ou links: Instagram, TikTok, LinkedIn, Google, Facebook, YouTube e e-mail público, se quiser mostrar"></textarea></div>
+  </section>
+
+  <section class="card">
+    <h2>7. Oferta e diferenciais — só clicar</h2>
+    <div class="field"><label class="q">Seus diferenciais e benefícios</label>
+      <div class="chips">
+        <label><input type="checkbox" name="diferenciais" value="Experiência"><span>Experiência</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Tradição"><span>Tradição</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Parte técnica"><span>Parte técnica</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Atendimento personalizado"><span>Atendimento personalizado</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Rapidez"><span>Rapidez</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Preço justo"><span>Preço justo</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Garantia"><span>Garantia</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Localização"><span>Localização</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Equipe especializada"><span>Equipe especializada</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Atendimento on-line"><span>Atendimento on-line</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Economiza tempo"><span>Economiza tempo</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Mais segurança"><span>Mais segurança</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Mais praticidade"><span>Mais praticidade</span></label>
+        <label><input type="checkbox" name="diferenciais" value="Facilidade de pagamento"><span>Facilidade de pagamento</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="q">Promessa principal em uma frase</label><input type="text" name="headline" placeholder="Ex.: Atendimento rápido e orçamento sem compromisso"></div>
+    <div class="field"><label class="q">Mostrar preço na página?</label>
+      <div class="chips">
+        <label><input type="radio" name="preco" value="Sim, preço fechado"><span>Sim, preço fechado</span></label>
+        <label><input type="radio" name="preco" value="Sim, a partir de"><span>Sim, a partir de</span></label>
+        <label><input type="radio" name="preco" value="Não mostrar preço"><span>Não mostrar preço</span></label>
+        <label><input type="radio" name="preco" value="Mostrar parcelamento"><span>Mostrar parcelamento</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="q">Preços e condições, se for mostrar</label><textarea name="precos" rows="2" placeholder="Só se marcou mostrar preço."></textarea></div>
+  </section>
+
+  <section class="card">
+    <h2>8. Visual da página</h2>
+    <div class="field"><label class="q">Fotos e vídeo</label><input type="file" name="attachment" multiple accept="image/*,video/*"><p class="hint">Foto do serviço, fachada, equipe ou vídeo curto. Pode enviar pelo WhatsApp depois, se preferir.</p></div>
+    <div class="field"><label class="q">Estilo desejado</label>
+      <div class="chips">
+        <label><input type="radio" name="estilo" value="Minimalista"><span>Minimalista</span></label>
+        <label><input type="radio" name="estilo" value="Elegante/premium"><span>Elegante/premium</span></label>
+        <label><input type="radio" name="estilo" value="Moderno e colorido"><span>Moderno e colorido</span></label>
+        <label><input type="radio" name="estilo" value="Clássico"><span>Clássico</span></label>
+        <label><input type="radio" name="estilo" value="Jovem e descontraído"><span>Jovem e descontraído</span></label>
+        <label><input type="radio" name="estilo" value="Podem sugerir"><span>Podem sugerir</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="q">Cores da marca e referências</label><textarea name="cores_referencias" rows="2" placeholder="Ex.: azul escuro e dourado. Links de páginas que você gostou e o que não quer de jeito nenhum."></textarea></div>
+  </section>
+
+  <section class="card">
+    <h2>9. Confiança e dúvidas</h2>
+    <div class="field"><label class="q">Provas que você tem</label>
+      <div class="chips">
+        <label><input type="checkbox" name="provas" value="Depoimentos"><span>Depoimentos</span></label>
+        <label><input type="checkbox" name="provas" value="Avaliações no Google"><span>Avaliações no Google</span></label>
+        <label><input type="checkbox" name="provas" value="Anos de experiência"><span>Anos de experiência</span></label>
+        <label><input type="checkbox" name="provas" value="Muitos clientes atendidos"><span>Muitos clientes atendidos</span></label>
+        <label><input type="checkbox" name="provas" value="Certificações"><span>Certificações</span></label>
+        <label><input type="checkbox" name="provas" value="Registro profissional"><span>Registro profissional</span></label>
+        <label><input type="checkbox" name="provas" value="Antes e depois"><span>Antes e depois</span></label>
+      </div>
+    </div>
+    <div class="field"><label class="q">Depoimentos e números</label><textarea name="depoimentos" rows="3" placeholder="Cole depoimentos ou números, se tiver."></textarea></div>
+    <div class="field"><label class="q">Dúvidas mais comuns dos clientes</label>
+      <div class="chips">
+        <label><input type="checkbox" name="faq" value="Preço"><span>Preço</span></label>
+        <label><input type="checkbox" name="faq" value="Prazo"><span>Prazo</span></label>
+        <label><input type="checkbox" name="faq" value="Forma de pagamento"><span>Forma de pagamento</span></label>
+        <label><input type="checkbox" name="faq" value="Atendimento"><span>Atendimento</span></label>
+        <label><input type="checkbox" name="faq" value="Garantia"><span>Garantia</span></label>
+        <label><input type="checkbox" name="faq" value="Localização"><span>Localização</span></label>
+        <label><input type="checkbox" name="faq" value="Como contratar"><span>Como contratar</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>10. Botão principal e confirmação</h2>
+    <div class="field"><label class="q">Ação principal da página *</label>
+      <div class="chips">
+        <label><input type="radio" name="cta" value="Pedir orçamento no WhatsApp" required><span>Pedir orçamento no WhatsApp</span></label>
+        <label><input type="radio" name="cta" value="Comprar"><span>Comprar</span></label>
+        <label><input type="radio" name="cta" value="Agendar horário"><span>Agendar horário</span></label>
+        <label><input type="radio" name="cta" value="Ligar agora"><span>Ligar agora</span></label>
+        <label><input type="radio" name="cta" value="Preencher formulário"><span>Preencher formulário</span></label>
+      </div>
+      <p class="hint">A página já sai com formulário curto de contato, medição de visitas e cliques, e política de privacidade com cookies. Se não quiser algum desses, conte nas observações.</p>
+    </div>
+    <div class="field"><label class="q">Observações finais</label><textarea name="obs" rows="2" placeholder="Algo importante que não foi perguntado?"></textarea></div>
+    <label class="accept final"><input type="checkbox" name="declaracao" value="sim" required> Declaro que as informações são verdadeiras, tenho autorização para usar os materiais enviados e concordo com as cláusulas. Sei que a página só vai para o ar após minha aprovação.</label>
+  </section>
+
+  <button type="submit">Enviar formulário</button>
+  <p class="note">Ao enviar, suas respostas chegam no e-mail da Fábrica de Donos e a equipe entra em contato pelo WhatsApp informado.</p>
+</form>
+</main>
+<script src="assets/segurar.js" defer></script>
+</body>
+</html>
