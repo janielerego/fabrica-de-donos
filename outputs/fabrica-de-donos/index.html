@@ -1113,7 +1113,7 @@
             <p class="lead">Sua empresa encontrada no Google, lembrada nas ruas e pronta para receber cliente no WhatsApp. A Fábrica de Donos reúne página profissional, mídia exterior e negociação comercial em um só lugar, para empresários, agências e marcas que querem crescer em Fortaleza e no Brasil.</p>
             <div class="button-row">
               <a class="button primary" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20pedir%20uma%20proposta." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
-              <a class="button white-outline" href="https://docs.google.com/forms/d/e/1FAIpQLScmfSJ2cVmwHOlhwlA5t1tB_fNEpqVIYJ-orARgcfTruMc4nQ/viewform" target="_blank" rel="noopener">Preencher formulário</a>
+              <a class="button white-outline" href="#contactForm">Preencher formulário</a>
             </div>
             <ul class="hero-badges">
               <li>Digital e rua juntos</li>
@@ -1158,7 +1158,7 @@
         <div class="section-header">
           <h2>O que a Fábrica de Donos faz por você</h2>
         </div>
-        <p class="offer-note">Oferta de fim de ano, fechando até 31/12/2026 — Site e landing page: domínio de 1 ano incluído e entrega até 10/01/2027. Análise Performance 360: de R$ 200 por gratuita.</p>
+        <p class="offer-note">Oferta de fim de ano, fechando até 31/12/2026 — Site e landing page: domínio de 1 ano incluído e entrega até 10/01/2027 para pedidos fechados em 2026. Análise Performance 360: de R$ 200 por gratuita.</p>
         <div class="service-list">
           <article class="service-card" data-grupo="sites">
             <div class="service-head">
@@ -1320,7 +1320,7 @@
           <h2>Simples, com escopo e prazo por escrito.</h2>
         </div>
         <div class="steps">
-          <article class="step"><span class="step-number">1</span><h3>Você conta o que precisa</h3><p>Preenche o formulário ou chama no WhatsApp. Quase tudo é só clicar nas caixinhas; você escreve apenas o essencial.</p></article>
+          <article class="step"><span class="step-number">1</span><h3>Você conta o que precisa</h3><p>Preenche o formulário ou chama no WhatsApp.</p></article>
           <article class="step"><span class="step-number">2</span><h3>Você recebe a proposta</h3><p>Indicamos o serviço mais adequado, com escopo, valor e condições claras, sem surpresa depois.</p></article>
           <article class="step"><span class="step-number">3</span><h3>Você aprova e paga</h3><p>Pagamento antecipado via Pix. O projeto entra na fila após o pagamento e o envio completo das informações.</p></article>
           <article class="step"><span class="step-number">4</span><h3>Entregamos o combinado</h3><p>Cada serviço segue o prazo da proposta. Em sites e landing pages: entrega em até 10 dias úteis e ajustes simples incluídos por até 3 meses: texto, foto, preço, link, WhatsApp e horário.</p></article>
@@ -1351,7 +1351,7 @@
       <div class="container faq-layout">
         <div><h2>Dúvidas frequentes</h2></div>
         <div class="faq-list">
-          <details><summary>Qual é o prazo para criar meu site ou landing page?</summary><p>Até 10 dias úteis, contados após a confirmação do pagamento e o envio completo das informações e materiais. Se faltar material, o prazo começa quando estiver completo. Na oferta de fim de ano, fechando até 31/12/2026, a entrega é até 10/01/2027.</p></details>
+          <details><summary>Qual é o prazo para criar meu site ou landing page?</summary><p>Pedidos fechados em 2026: entrega até 10/01/2027. Pedidos fechados a partir de 2027: até 10 dias úteis, contados após a confirmação do pagamento e o envio completo das informações e materiais. Se faltar material, o prazo começa quando estiver completo.</p></details>
           <details><summary>O que preciso enviar para criar minha página?</summary><p>Logomarca, serviços, contatos, redes sociais e fotos, se tiver. No formulário, quase tudo é só clicar; você escreve apenas o essencial.</p></details>
           <details><summary>Os ajustes do site estão incluídos?</summary><p>Sim, em sites e landing pages. Ajustes simples por até 3 meses após a entrega: texto, foto, preço, link, WhatsApp e horário. Página nova, seção nova, mudança completa de layout ou função nova são orçados à parte.</p></details>
           <details><summary>E depois dos 3 meses de ajustes do site?</summary><p>Você pode contratar a manutenção mensal da página, sem fidelidade, e cancelar quando quiser. Também pode contratar a qualquer tempo, mesmo depois.</p></details>
@@ -1371,7 +1371,6 @@
           <p class="lead">Conte o que você precisa. Respondemos com o caminho mais adequado, escopo e valor por escrito.</p>
           <div class="button-row" style="margin-top:24px">
             <a class="button primary" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20pedir%20uma%20proposta." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
-            <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLScmfSJ2cVmwHOlhwlA5t1tB_fNEpqVIYJ-orARgcfTruMc4nQ/viewform" target="_blank" rel="noopener">Preencher formulário</a>
           </div>
           <div class="contact-links">
             <a href="https://wa.me/5585981072080?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
@@ -1684,23 +1683,38 @@
         if (focusInside && closeButton) closeButton.focus();
       }
 
-      function closeChat(returnFocus) {
+      function closeChat(returnFocus, keepAutomatic) {
+        autoOpened = false;
         chat.classList.remove("open");
         floatButton.setAttribute("aria-expanded", "false");
         floatButton.setAttribute("aria-label", "Abrir conversa no WhatsApp");
-        rememberClosed();
+        if (!keepAutomatic) rememberClosed();
         window.setTimeout(function () {
           if (!isOpen()) chat.hidden = true;
         }, 240);
         if (returnFocus) floatButton.focus();
       }
 
-      // Abre sozinha ~1,5s após carregar, uma vez por sessão
-      if (!wasClosed()) {
-        window.setTimeout(function () {
-          if (!wasClosed() && !isOpen()) openChat(false);
-        }, 1500);
+      // Abre sozinha só no início da página e depois da escolha de cookies.
+      // Ao rolar, se recolhe; se a pessoa fechar ou usar, não mexe mais.
+      var autoOpened = false;
+      var ready = false;
+      // No celular (em pé ou deitado) só abre pelo toque no botão do WhatsApp
+      var phone = window.matchMedia("(max-width: 700px), (max-height: 500px) and (pointer: coarse)");
+      function autoChat() {
+        if (!ready) return;
+        if (autoOpened && window.scrollY > 200) { closeChat(false, true); return; }
+        if (phone.matches || wasClosed() || isOpen() || window.scrollY > 40) return;
+        if (document.body.classList.contains("cookie-banner-open") || document.body.classList.contains("menu-open")) return;
+        openChat(false);
+        autoOpened = true;
       }
+      window.setTimeout(function () { ready = true; autoChat(); }, 1500);
+      window.addEventListener("scroll", autoChat, { passive: true });
+      window.addEventListener("fd:cookie-consent", function () { window.setTimeout(autoChat, 600); });
+      ["pointerdown", "focusin"].forEach(function (name) {
+        chat.addEventListener(name, function () { autoOpened = false; });
+      });
 
       floatButton.addEventListener("click", function () {
         if (isOpen()) closeChat(false);
