@@ -25,7 +25,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap">
 
   <script type="application/ld+json">
   {
@@ -88,7 +88,7 @@
       margin: 0;
       color: var(--dark);
       background: var(--paper);
-      font-family: "Archivo", Arial, Helvetica, sans-serif;
+      font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
       font-size: 16px;
       font-weight: 400;
       line-height: 1.6;
@@ -608,24 +608,193 @@
       position: fixed;
       right: max(18px, env(safe-area-inset-right));
       bottom: max(18px, env(safe-area-inset-bottom));
-      z-index: 40;
+      z-index: 96;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 12px 18px;
-      border-radius: 12px;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
       background: var(--green);
-      color: #073617;
-      font-size: .94rem;
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, .24);
-      transition: opacity .2s, visibility .2s, transform .18s, background-color .18s;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .28);
+      transition: transform .18s, background-color .18s;
     }
-    .whatsapp-float svg { width: 22px; height: 22px; flex: none; fill: currentColor; }
-    .whatsapp-float.hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(10px); }
+    .whatsapp-float svg { width: 28px; height: 28px; flex: none; fill: currentColor; }
+
+    /* Caixinha de conversa estilo WhatsApp */
+    .fd-chat {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: calc(max(18px, env(safe-area-inset-bottom)) + 68px);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      width: min(360px, calc(100vw - 24px));
+      max-height: min(560px, calc(100dvh - 110px));
+      border-radius: 18px;
+      overflow: hidden;
+      background: #ece5dd;
+      box-shadow: 0 24px 60px rgba(4, 9, 15, .38);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px) scale(.97);
+      transform-origin: bottom right;
+      transition: opacity .22s ease, transform .22s ease, visibility .22s;
+    }
+    .fd-chat.open { opacity: 1; visibility: visible; transform: none; }
+    .fd-chat[hidden] { display: none; }
+    .fd-chat-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 16px;
+      background: var(--dark);
+      color: #fff;
+      flex: none;
+    }
+    .fd-chat-avatar { position: relative; flex: none; }
+    .fd-chat-avatar img {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--dark-2);
+    }
+    .fd-chat-avatar::after {
+      content: "";
+      position: absolute;
+      right: 0; bottom: 1px;
+      width: 11px; height: 11px;
+      border: 2px solid var(--dark);
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .fd-chat-title { flex: 1; min-width: 0; line-height: 1.25; }
+    .fd-chat-title strong { display: block; font-size: 1rem; font-weight: 800; }
+    .fd-chat-title span { display: block; font-size: .82rem; color: rgba(255, 255, 255, .78); }
+    .fd-chat-close {
+      flex: none;
+      width: 36px; height: 36px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 0; border-radius: 50%;
+      background: transparent; color: #fff;
+      font-size: 1.35rem; line-height: 1;
+      cursor: pointer;
+    }
+    .fd-chat-close:hover { background: rgba(255, 255, 255, .14); }
+    .fd-chat-header :focus-visible { outline-color: var(--gold); }
+    .fd-chat-body {
+      padding: 16px 14px 6px;
+      overflow-y: auto;
+    }
+    .fd-chat-msg {
+      max-width: 88%;
+      margin: 0 0 10px;
+      padding: 9px 12px 6px;
+      border-radius: 10px;
+      border-top-left-radius: 2px;
+      background: #fff;
+      color: #1c2b33;
+      font-size: .94rem;
+      line-height: 1.45;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .13);
+    }
+    .fd-chat-msg p { margin: 0; }
+    .fd-chat-time {
+      display: block;
+      margin-top: 3px;
+      text-align: right;
+      font-size: .72rem;
+      color: #7a8a91;
+    }
+    .fd-chat-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 4px 14px 14px;
+      flex: none;
+    }
+    .fd-chat-quick a {
+      padding: 7px 14px;
+      border: 1.5px solid #0b7a5c;
+      border-radius: 999px;
+      background: #fff;
+      color: #0b7a5c;
+      font-size: .88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color .15s, color .15s;
+    }
+    .fd-chat-quick a:hover { background: #0b7a5c; color: #fff; }
+    .fd-chat-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px 10px;
+      flex: none;
+    }
+    .fd-chat-sr {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .fd-chat-input {
+      flex: 1;
+      min-width: 0;
+      height: 46px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      background: #fff;
+      color: #1c2b33;
+      font: inherit;
+      font-size: .94rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .13);
+    }
+    .fd-chat-input::placeholder { color: #7a8a91; }
+    .fd-chat-send {
+      flex: none;
+      width: 46px; height: 46px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 0; border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .22);
+      transition: background-color .15s, transform .15s;
+    }
+    .fd-chat-send:hover { background: #1eb856; transform: translateY(-1px); }
+    .fd-chat-send svg { width: 20px; height: 20px; fill: currentColor; }
+    .fd-chat-footer {
+      flex: none;
+      padding: 11px 16px calc(11px + env(safe-area-inset-bottom));
+      background: #fff;
+      text-align: center;
+    }
+    .fd-chat-footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #0b7a5c;
+      font-weight: 800;
+      font-size: .96rem;
+      text-decoration: none;
+    }
+    .fd-chat-footer a:hover { text-decoration: underline; }
+    .fd-chat-footer svg { width: 19px; height: 19px; fill: currentColor; }
+    @media (max-width: 480px) {
+      .fd-chat {
+        right: 12px;
+        bottom: calc(max(14px, env(safe-area-inset-bottom)) + 64px);
+        width: calc(100vw - 24px);
+        max-height: calc(100dvh - 100px);
+      }
+    }
 
     /* Hover dourado */
     .service-card, .card, .step, .price-box, .numbers, .button, .nav-cta, .navigation a {
@@ -688,7 +857,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .service-card:hover, .card:hover, .step:hover, .contact-links a:hover, .whatsapp-float:hover { transform: none; }
-      .service-card, .card, .step, .price-box, .numbers, .button, .nav-cta, .navigation a, .whatsapp-float, details, summary, summary::after, .contact-links a, .footer-links a, .footer-links .cookie-prefs-link {
+      .service-card, .card, .step, .price-box, .numbers, .button, .nav-cta, .navigation a, .whatsapp-float, .fd-chat, details, summary, summary::after, .contact-links a, .footer-links a, .footer-links .cookie-prefs-link {
         transition: none;
       }
     }
@@ -697,16 +866,9 @@
     @media (max-width: 1024px) {
       .service-card { grid-template-columns: 1fr; gap: 20px; }
       .whatsapp-float {
-        width: 52px;
-        height: 52px;
-        min-height: 52px;
-        padding: 0;
-        border-radius: 50%;
         right: max(14px, env(safe-area-inset-right));
         bottom: max(14px, env(safe-area-inset-bottom));
       }
-      .whatsapp-float svg { width: 26px; height: 26px; }
-      .whatsapp-float span { display: none; }
     }
 
     @media (max-width: 960px) {
@@ -784,6 +946,125 @@
       .service-card .button { width: 100%; }
       .about-photo { width: min(100%, 260px); }
       form { grid-template-columns: 1fr; }
+    }
+
+    /* ===== Tema vidro flutuante (referência da Janiele) =====
+       Cards translúcidos sobre fundo escuro, títulos dourados,
+       fonte moderna arredondada (Poppins + Inter). */
+    :root { color-scheme: dark; }
+    body { background: #0d1520; }
+    h1, h2, h3, .brand-title, .button, summary, .numbers dt, .price, .step-number {
+      font-family: "Poppins", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-stretch: normal;
+    }
+    h1, h2 { font-weight: 700; letter-spacing: -.01em; }
+    h3 { font-weight: 600; }
+
+    /* Fundo escuro com luz suave nas seções de cards */
+    #para-quem, #servicos, #como-funciona, #por-que, #contato, .faq-section, .policy {
+      background:
+        radial-gradient(42% 38% at 88% 12%, rgba(228, 197, 120, .16), transparent 100%),
+        radial-gradient(46% 42% at 8% 70%, rgba(76, 116, 168, .28), transparent 100%),
+        linear-gradient(180deg, #101923 0%, #0d1520 100%);
+      color: var(--white);
+    }
+    .policy { border-top: 1px solid rgba(255, 255, 255, .1); }
+    #para-quem h2, #servicos h2, #como-funciona h2, #por-que h2,
+    #contato h2, .faq-section h2, .policy h2 { color: var(--white); }
+    #para-quem .lead, #servicos .lead, #como-funciona .lead, #por-que .lead,
+    #contato .lead, .faq-section .lead { color: rgba(255, 255, 255, .86); }
+
+    /* Cards de vidro */
+    .card, .service-card, .step, .faq-list details,
+    .contact-links a, form {
+      background: rgba(255, 255, 255, .07);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .12);
+    }
+    .card, .service-card, .step {
+      transition: transform .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    @media (hover: hover) {
+      .card:hover, .service-card:hover, .step:hover, .contact-links a:hover {
+        background: rgba(255, 255, 255, .10);
+        border-color: rgba(228, 197, 120, .45);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255, 255, 255, .16);
+        transform: translateY(-4px);
+      }
+    }
+
+    /* Títulos dourados e texto claro legível */
+    .card h3, .service-card h3, .step h3 { color: var(--gold); }
+    .card p, .service-body p, .step p { color: rgba(255, 255, 255, .88); }
+    .service-body li { color: rgba(255, 255, 255, .92); }
+    .service-icon { color: var(--gold); }
+    .step-number { color: var(--gold); }
+    .card-link, .service-more, .text-link { color: var(--gold); }
+    @media (hover: hover) {
+      .card-link:hover, .service-more:hover { color: var(--gold-soft); }
+    }
+    .offer-note {
+      background: rgba(228, 197, 120, .12);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      color: var(--gold-soft);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .25);
+    }
+
+    /* FAQ em cards de vidro */
+    .faq-list { display: grid; gap: 14px; border-top: 0; }
+    .faq-list details { padding: 6px 22px; }
+    .faq-list summary { color: var(--gold-soft); font-weight: 600; padding: 16px 0; }
+    .faq-list summary::after { color: var(--gold); }
+    .faq-list details p { color: rgba(255, 255, 255, .88); margin-bottom: 18px; }
+    @media (hover: hover) {
+      .faq-list details:hover { border-color: rgba(228, 197, 120, .45); }
+      .faq-list summary:hover, .faq-list summary:hover::after { color: var(--gold); }
+    }
+
+    /* Contato e formulário no mesmo vidro */
+    .contact-links a { color: var(--white); }
+    .contact-links small { color: rgba(255, 255, 255, .75); }
+    .contact-links strong { text-decoration-color: rgba(228, 197, 120, .55); }
+    .field label { color: var(--white); }
+    input, select, textarea {
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(255, 255, 255, .22);
+      color: var(--white);
+    }
+    input::placeholder, textarea::placeholder { color: rgba(255, 255, 255, .55); }
+    input:focus-visible, select:focus-visible, textarea:focus-visible {
+      border-color: var(--gold);
+      outline-color: var(--gold);
+    }
+    .privacy-check, .form-note { color: rgba(255, 255, 255, .82); }
+    .privacy-check a { color: var(--gold); }
+    .policy p { color: rgba(255, 255, 255, .84); }
+    .policy p a { color: var(--gold); }
+    .policy code { background: rgba(255, 255, 255, .1); color: var(--gold-soft); }
+    #para-quem :focus-visible, #servicos :focus-visible, #como-funciona :focus-visible,
+    #por-que :focus-visible, #contato :focus-visible, .faq-section :focus-visible,
+    .policy :focus-visible { outline-color: var(--gold); }
+
+    /* Fallback sem backdrop-filter: fundo mais opaco */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .card, .service-card, .step, .faq-list details, .contact-links a, form, .offer-note {
+        background: rgba(32, 47, 65, .94);
+      }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .card, .service-card, .step, .faq-list details, .contact-links a, form, .offer-note {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: #182536;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .service-card, .step { transition: none; }
+      .card:hover, .service-card:hover, .step:hover { transform: none; }
     }
   </style>
 </head>
@@ -1158,10 +1439,50 @@
     </div>
   </footer>
 
-  <a class="whatsapp-float hidden" id="whatsappFloat" href="https://wa.me/5585981072080?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <!-- Conversa estilo WhatsApp: abre sozinha ao carregar, uma vez por sessão -->
+  <section class="fd-chat" id="fdChat" role="dialog" aria-label="Conversa no WhatsApp com a Fábrica de Donos" hidden>
+    <div class="fd-chat-header">
+      <span class="fd-chat-avatar"><img src="assets/logo.png" alt="" width="42" height="42"></span>
+      <span class="fd-chat-title">
+        <strong>Fábrica de Donos</strong>
+        <span>online agora</span>
+      </span>
+      <button type="button" class="fd-chat-close" id="fdChatClose" aria-label="Fechar conversa">&times;</button>
+    </div>
+    <div class="fd-chat-body">
+      <div class="fd-chat-msg">
+        <p>Olá! Seja bem-vindo(a) à Fábrica de Donos</p>
+        <span class="fd-chat-time" data-chat-time></span>
+      </div>
+      <div class="fd-chat-msg">
+        <p>Posso te ajudar com site, mídia ou shoppings. É só tocar em uma opção ou escrever sua pergunta.</p>
+        <span class="fd-chat-time" data-chat-time></span>
+      </div>
+    </div>
+    <nav class="fd-chat-quick" aria-label="Opções rápidas de conversa">
+      <a href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20um%20site%20para%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Quero um site</a>
+      <a href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20divulgar%20minha%20marca%20com%20m%C3%ADdia%20OOH.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Mídia OOH</a>
+      <a href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20falar%20sobre%20negocia%C3%A7%C3%A3o%20com%20shoppings%20para%20minha%20marca." target="_blank" rel="noopener">Shoppings</a>
+      <a href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20a%20An%C3%A1lise%20Performance%20360%20da%20minha%20empresa." target="_blank" rel="noopener">Performance 360</a>
+    </nav>
+    <form class="fd-chat-form" id="fdChatForm">
+      <label class="fd-chat-sr" for="fdChatInput">Escreva sua pergunta</label>
+      <input class="fd-chat-input" id="fdChatInput" type="text" placeholder="Escreva sua pergunta..." autocomplete="off" maxlength="500">
+      <button type="submit" class="fd-chat-send" aria-label="Enviar pergunta pelo WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21.85 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
+      </button>
+    </form>
+    <div class="fd-chat-footer">
+      <a href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.23-.38a9.88 9.88 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <button type="button" class="whatsapp-float" id="whatsappFloat" aria-label="Abrir conversa no WhatsApp" aria-expanded="false" aria-controls="fdChat">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.88 11.88 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.23-.38a9.88 9.88 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9zm5.43-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
-    <span>WhatsApp</span>
-  </a>
+  </button>
 
   <script>
     (function () {
@@ -1245,57 +1566,6 @@
         });
       }
 
-      // Botão flutuante: aparece só após o hero sair da tela e some enquanto #contato ou rodapé estiverem visíveis
-      var floatButton = document.getElementById("whatsappFloat");
-      var heroEl = document.getElementById("inicio");
-      var contatoEl = document.getElementById("contato");
-      var footerEl = document.querySelector("footer");
-      var contactFormEl = document.getElementById("contactForm");
-      var heroVisible = true;
-      var contactVisible = false;
-      var footerVisible = false;
-      var formFocused = false;
-
-      function updateFloatButton() {
-        if (!floatButton) return;
-        var shouldHide = heroVisible || contactVisible || footerVisible || formFocused;
-        floatButton.classList.toggle("hidden", shouldHide);
-      }
-
-      if (contactFormEl) {
-        contactFormEl.addEventListener("focusin", function () {
-          formFocused = true;
-          updateFloatButton();
-        });
-        contactFormEl.addEventListener("focusout", function () {
-          setTimeout(function () {
-            formFocused = contactFormEl.contains(document.activeElement);
-            updateFloatButton();
-          }, 0);
-        });
-      }
-
-      if ("IntersectionObserver" in window && floatButton) {
-        new IntersectionObserver(function (entries) {
-          heroVisible = entries[0].isIntersecting;
-          updateFloatButton();
-        }, { threshold: 0.05 }).observe(heroEl);
-
-        if (contatoEl) {
-          new IntersectionObserver(function (entries) {
-            contactVisible = entries[0].isIntersecting;
-            updateFloatButton();
-          }, { threshold: 0.05 }).observe(contatoEl);
-        }
-
-        if (footerEl) {
-          new IntersectionObserver(function (entries) {
-            footerVisible = entries[0].isIntersecting;
-            updateFloatButton();
-          }, { threshold: 0.05 }).observe(footerEl);
-        }
-      }
-
       // Formulário: valida campos, monta a mensagem e abre o WhatsApp
       var form = document.getElementById("contactForm");
       var status = document.getElementById("formStatus");
@@ -1345,6 +1615,91 @@
         if (!opened) window.location.href = url;
         showStatus("success", "Abrimos o WhatsApp com sua mensagem pronta. Toque em enviar por lá para concluir.");
       });
+    })();
+  </script>
+  <script>
+    // Caixinha de conversa estilo WhatsApp
+    (function () {
+      var chat = document.getElementById("fdChat");
+      var floatButton = document.getElementById("whatsappFloat");
+      var closeButton = document.getElementById("fdChatClose");
+      var chatForm = document.getElementById("fdChatForm");
+      var chatInput = document.getElementById("fdChatInput");
+      if (!chat || !floatButton) return;
+
+      var STORAGE_KEY = "fdChatFechado";
+      function wasClosed() {
+        try { return sessionStorage.getItem(STORAGE_KEY) === "1"; }
+        catch (e) { return false; }
+      }
+      function rememberClosed() {
+        try { sessionStorage.setItem(STORAGE_KEY, "1"); } catch (e) {}
+      }
+
+      // Horário atual nas mensagens, como na conversa de verdade
+      var now = new Date();
+      var time = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
+      chat.querySelectorAll("[data-chat-time]").forEach(function (el) {
+        el.textContent = time;
+      });
+
+      function isOpen() { return chat.classList.contains("open"); }
+
+      function openChat(focusInside) {
+        chat.hidden = false;
+        // força o navegador a registrar o estado fechado antes de animar
+        void chat.offsetWidth;
+        chat.classList.add("open");
+        floatButton.setAttribute("aria-expanded", "true");
+        floatButton.setAttribute("aria-label", "Fechar conversa no WhatsApp");
+        if (focusInside && closeButton) closeButton.focus();
+      }
+
+      function closeChat(returnFocus) {
+        chat.classList.remove("open");
+        floatButton.setAttribute("aria-expanded", "false");
+        floatButton.setAttribute("aria-label", "Abrir conversa no WhatsApp");
+        rememberClosed();
+        window.setTimeout(function () {
+          if (!isOpen()) chat.hidden = true;
+        }, 240);
+        if (returnFocus) floatButton.focus();
+      }
+
+      // Abre sozinha ~1,5s após carregar, uma vez por sessão
+      if (!wasClosed()) {
+        window.setTimeout(function () {
+          if (!wasClosed() && !isOpen()) openChat(false);
+        }, 1500);
+      }
+
+      floatButton.addEventListener("click", function () {
+        if (isOpen()) closeChat(false);
+        else openChat(true);
+      });
+
+      if (closeButton) {
+        closeButton.addEventListener("click", function () { closeChat(true); });
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && isOpen()) closeChat(true);
+      });
+
+      // Campo de pergunta: abre o WhatsApp com o texto digitado
+      if (chatForm && chatInput) {
+        chatForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var text = chatInput.value.trim();
+          if (!text) {
+            chatInput.focus();
+            return;
+          }
+          var url = "https://wa.me/5585981072080?text=" + encodeURIComponent(text);
+          var opened = window.open(url, "_blank", "noopener,noreferrer");
+          if (!opened) window.location.href = url;
+        });
+      }
     })();
   </script>
   <script src="assets/cookies.js" defer></script>
