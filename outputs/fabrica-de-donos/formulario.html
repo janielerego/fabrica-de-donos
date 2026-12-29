@@ -8,9 +8,6 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f172a">
 <link rel="icon" href="/assets/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap">
 <link rel="stylesheet" href="/assets/visual.css">
 </head>
 <body class="pg-formulario tema-escuro">
@@ -30,17 +27,17 @@
   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
   <section class="card tema-claro">
-    <h2>1. Empresa</h2>
-    <div class="field"><label class="q" for="campo-1">Razão social *</label><input id="campo-1" autocomplete="organization" type="text" name="razao_social" placeholder="Nome da empresa no CNPJ" required></div>
-    <div class="field"><label class="q" for="campo-2">CNPJ ou CPF *</label><input id="campo-2" type="text" name="cnpj" placeholder="Somente números, se preferir" required></div>
+    <h2>1. Quem está contratando</h2>
+    <p class="aviso-dados"><strong>Seus dados:</strong> usamos CPF ou CNPJ só para identificar quem contrata, preparar o contrato e emitir a nota. Eles ficam no Google Drive da conta da empresa. <a href="/privacidade.html" target="_blank" rel="noopener">Ver a Política de Privacidade</a></p>
+    <div class="field"><label class="q" for="campo-1">Razão social ou nome completo *</label><input id="campo-1" autocomplete="organization" type="text" name="razao_social" placeholder="Nome no CNPJ ou no CPF" required></div>
+    <div class="field"><label class="q" for="campo-2">CNPJ ou CPF *</label><input id="campo-2" type="text" name="cnpj" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="18" placeholder="Com ou sem pontos" aria-describedby="erro-doc" required><p class="erro-campo" id="erro-doc" role="alert" hidden></p></div>
     <div class="field"><label class="q" for="campo-3">Cidade e região atendida *</label><input id="campo-3" type="text" name="cidade" placeholder="Ex.: Fortaleza e região metropolitana" required></div>
     <div class="field"><label class="q" for="campo-4">Endereço para mostrar na página</label><input id="campo-4" type="text" name="endereco" placeholder="Opcional — rua, bairro, cidade"></div>
   </section>
 
   <section class="card tema-claro">
-    <h2>2. Representante legal</h2>
+    <h2>2. Responsável pela contratação</h2>
     <div class="field"><label class="q" for="campo-5">Nome completo *</label><input id="campo-5" autocomplete="name" type="text" name="rep_nome" placeholder="Responsável pela contratação" required></div>
-    <div class="field"><label class="q" for="campo-6">CPF *</label><input id="campo-6" inputmode="numeric" type="text" name="rep_cpf" placeholder="Para identificação" required></div>
     <div class="field"><label class="q" for="campo-7">WhatsApp do representante *</label><input id="campo-7" autocomplete="tel" type="tel" name="rep_tel" placeholder="Com DDD" required></div>
     <div class="field"><label class="q" for="campo-8">E-mail do representante *</label><input id="campo-8" autocomplete="email" type="email" name="rep_email" placeholder="email@email.com" required></div>
     <div class="field"><span class="q" id="rotulo-9">Você é</span>
@@ -83,7 +80,7 @@
 
   <section class="card tema-claro">
     <h2>4. Cláusulas e acordo</h2>
-    <p class="intro">Toque em cada cláusula para ler e marque “Li e concordo”. É só clicar.</p>
+    <p class="intro">Toque em cada cláusula para ler e marque a caixa. As mesmas regras estão nos <a href="/termos.html" target="_blank" rel="noopener">Termos e Condições Comerciais</a>.</p>
 
     <details class="clause"><summary>Entrega</summary>
       <p>Pedidos fechados em 2026: entrega até 10/01/2027. Pedidos fechados a partir de 2027: entrega em até 10 dias úteis após pagamento confirmado e envio completo das informações. Se faltar material, o prazo começa quando estiver completo.</p>
@@ -98,15 +95,15 @@
       <label class="accept"><input type="checkbox" name="aceite" value="Direitos autorais e aprovação" required> Li e concordo</label>
     </details>
     <details class="clause"><summary>LGPD</summary>
-      <p>Os dados coletados pelo site e canais da empresa são responsabilidade da marca contratante. A Fábrica usa os dados deste formulário só para contratação, execução e entrega.</p>
-      <label class="accept"><input type="checkbox" name="aceite" value="LGPD" required> Li e concordo</label>
+      <p>Os dados coletados pelo site e canais da empresa são responsabilidade da marca contratante. A Fábrica usa os dados deste formulário só para contratação, execução e entrega. Os detalhes estão na <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+      <label class="accept"><input type="checkbox" name="aceite" value="LGPD" required> Li e estou ciente</label>
     </details>
     <details class="clause"><summary>Pagamento</summary>
-      <p>Pagamento antecipado via Pix, no valor aprovado em orçamento. O projeto entra na fila após pagamento e informações completas.</p>
+      <p>Pagamento antecipado via Pix, no valor aprovado em orçamento. O projeto entra na fila após pagamento e informações completas. Emitimos nota quando solicitado, com o valor já considerando os impostos.</p>
       <label class="accept"><input type="checkbox" name="aceite" value="Pagamento" required> Li e concordo</label>
     </details>
     <details class="clause"><summary>Aceite e correções</summary>
-      <p>Cliente confere e aprova ou pede correções em até 5 dias úteis. Erros de funcionamento da entrega são corrigidos sem custo nos 3 meses, se não forem causados por alteração do cliente/terceiros.</p>
+      <p>Cliente confere e aprova ou pede correções em até 5 dias úteis. Sem resposta nesse prazo, o projeto fica pausado e a página não é publicada; o material fica guardado por 6 meses e o silêncio não vale como aprovação. Erros de funcionamento da entrega são corrigidos sem custo nos 3 meses, se não forem causados por alteração do cliente/terceiros.</p>
       <label class="accept"><input type="checkbox" name="aceite" value="Aceite e correções" required> Li e concordo</label>
     </details>
     <details class="clause"><summary>Domínio e acessos</summary>
@@ -114,7 +111,7 @@
       <label class="accept"><input type="checkbox" name="aceite" value="Domínio e acessos" required> Li e concordo</label>
     </details>
     <details class="clause"><summary>Propriedade e portfólio</summary>
-      <p>Depois do pagamento total, a página pronta é sua: nome, logo, textos e fotos da sua empresa pertencem a você, e você pode levá-la para outro fornecedor se quiser. O que continua da Fábrica de Donos é o nosso método de trabalho — a estrutura, os modelos e as ferramentas que usamos para construir páginas — e podemos reutilizar essa estrutura em outros projetos, sempre com conteúdo diferente. Também podemos mostrar a sua página pronta no nosso portfólio e nas nossas redes sociais como exemplo de trabalho. Se você não quiser que ela seja mostrada, basta pedir sigilo por escrito antes da entrega.</p>
+      <p>Depois do pagamento total, a página pronta é sua: nome, logo, textos e fotos da sua empresa pertencem a você, e você pode levá-la para outro fornecedor se quiser. O que continua da Fábrica de Donos é o nosso método de trabalho — a estrutura, os modelos e as ferramentas que usamos para construir páginas — e podemos reutilizar essa estrutura em outros projetos, sempre com conteúdo diferente. Só mostramos a sua página no nosso portfólio e nas redes sociais se você autorizar abaixo. Recusar não muda preço, prazo nem atendimento.</p>
       <div class="accept-row">
         <label class="accept"><input type="checkbox" name="aceite" value="Propriedade e portfólio" required> Li e concordo</label>
         <label class="accept alt"><input type="radio" name="divulgacao_portfolio" value="Autorizo a divulgação no portfólio" required> Pode divulgar</label>
@@ -122,7 +119,7 @@
       </div>
     </details>
     <details class="clause"><summary>Cancelamento</summary>
-      <p>Antes de começar: devolução descontando custos já assumidos. Durante: retenção proporcional ao executado. Após entrega aceita: sem devolução do serviço executado.</p>
+      <p>Antes de começar: devolução descontando custos já assumidos, que são apenas valores pagos a terceiros a seu pedido, como o registro do domínio, com comprovante. Durante: se a produção já começou, podemos reter até 30% do valor total, conforme o trabalho já feito, que será demonstrado a você; o restante é devolvido. Após entrega aceita: sem devolução do serviço executado. Se você contrata como consumidor e desiste em até 7 dias, devolvemos todo o valor pago, corrigido, sem taxa. Veja o <a href="/termos.html#arrependimento" target="_blank" rel="noopener">direito de arrependimento</a>.</p>
       <label class="accept"><input type="checkbox" name="aceite" value="Cancelamento" required> Li e concordo</label>
     </details>
     <details class="clause"><summary>Escopo e resultado</summary>
@@ -130,7 +127,7 @@
       <label class="accept"><input type="checkbox" name="aceite" value="Escopo e resultado" required> Li e concordo</label>
     </details>
     <details class="clause"><summary>Canais oficiais e foro</summary>
-      <p>O WhatsApp e o e-mail informados aqui serão os canais oficiais para avisos, aprovações e aceite da entrega. Fica acordado entre as partes que qualquer intercorrência, divergência ou disputa relacionada a este serviço será resolvida preferencialmente por conversa direta e, se necessário, no foro de Fortaleza/CE.</p>
+      <p>O WhatsApp e o e-mail informados aqui serão os canais oficiais para avisos, aprovações e aceite da entrega. Fica acordado entre as partes que qualquer intercorrência, divergência ou disputa relacionada a este serviço será resolvida preferencialmente por conversa direta e, se necessário, no foro de Fortaleza/CE, sem afastar os direitos do consumidor.</p>
       <label class="accept"><input type="checkbox" name="aceite" value="Canais oficiais e foro" required> Li e concordo</label>
     </details>
   </section>
@@ -249,18 +246,45 @@
       <p class="hint">A página já sai com formulário curto de contato, medição de visitas e cliques, e política de privacidade com cookies. Se não quiser algum desses, conte nas observações.</p>
     </div>
     <div class="field"><label class="q" for="campo-33">Observações finais</label><textarea id="campo-33" name="obs" rows="2" placeholder="Algo importante que não foi perguntado?"></textarea></div>
-    <label class="accept final"><input type="checkbox" name="declaracao" value="sim" required> Declaro que as informações são verdadeiras, tenho autorização para usar os materiais enviados e concordo com as cláusulas. Sei que a página só vai para o ar após minha aprovação.</label>
+    <label class="accept final"><input type="checkbox" name="declaracao" value="sim" required> Declaro que as informações são verdadeiras, tenho autorização para usar os materiais enviados, concordo com as cláusulas comerciais e estou ciente do uso dos meus dados. Sei que a página só vai para o ar após minha aprovação.</label>
   </section>
 
   <p class="aviso" id="aviso" role="alert" hidden></p>
-  <button class="button primary" type="submit">Enviar formulário</button>
+  <button class="button primary" type="submit">Revisar antes de enviar</button>
   <p class="note">Ao enviar, suas respostas ficam guardadas no Google Drive da Fábrica de Donos e a equipe entra em contato pelo WhatsApp informado.</p>
 </form>
 <section class="card tema-claro" id="recebido" tabindex="-1" hidden>
   <h2>Recebido!</h2>
   <p class="intro">Suas respostas chegaram para a Fábrica de Donos. A equipe entra em contato pelo WhatsApp informado.</p>
+  <p class="intro">Guarde a sua cópia das cláusulas aceitas. Ela é feita aqui no seu aparelho, com CPF ou CNPJ escondido em parte.</p>
+  <div class="recebido-acoes">
+    <button type="button" class="button primary" id="imprimirCopia">Imprimir ou salvar em PDF</button>
+    <button type="button" class="button" id="baixarCopia">Baixar cópia</button>
+  </div>
+  <p><a href="/">Voltar para o site</a></p>
 </section>
+<section id="copia" hidden></section>
 </main>
+
+<dialog class="resumo tema-claro" id="resumo" aria-labelledby="resumoTitulo">
+  <h2 id="resumoTitulo" tabindex="-1">Confira antes de enviar</h2>
+  <dl id="resumoLista"></dl>
+  <div class="resumo-acoes">
+    <button type="button" class="button" id="corrigir">Corrigir</button>
+    <button type="button" class="button primary segurar" id="confirmarEnvio">Confirmar e enviar</button>
+  </div>
+</dialog>
+
+<footer>
+  <div class="container">
+    <nav class="footer-links" aria-label="Links legais">
+      <a href="/privacidade.html" target="_blank" rel="noopener">Privacidade</a>
+      <a href="/termos.html" target="_blank" rel="noopener">Termos</a>
+      <button type="button" class="cookie-prefs-link" data-cookie-settings>Cookies</button>
+    </nav>
+    <p class="dados-empresa">62.142.628 LIVIA MARIA ARCELINO DO REGO · CNPJ 62.142.628/0001-89 · Avenida Historiador Raimundo Girão, 860, Meireles, Fortaleza/CE, CEP 60165-050</p>
+  </div>
+</footer>
 <script>
 // COLE AQUI a URL do Apps Script depois de publicar (termina em /exec).
 // Cole entre as aspas. Enquanto estiver vazia, o envio fica desativado.
@@ -278,6 +302,10 @@ const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbz2a-T0HMWbqrt5
   const botao = form.querySelector("button[type=submit]");
   const aviso = document.getElementById("aviso");
   const camposDeArquivo = form.querySelectorAll("input[type=file]");
+  // Mude a versão sempre que o texto de alguma cláusula mudar.
+  const VERSAO_CLAUSULAS = "2026-12-29-2";
+  const resumo = document.getElementById("resumo");
+  let copia = "";
   let enviando = false;
   let envioId = novoId();
 
@@ -287,10 +315,105 @@ const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbz2a-T0HMWbqrt5
   // Mesmas respostas = mesmo código de envio, para uma nova tentativa não duplicar a pasta.
   form.addEventListener("input", () => { envioId = novoId(); });
 
+  // ---------- CPF e CNPJ: conferidos só aqui no navegador ----------
+  const limparDoc = valor => valor.toUpperCase().replace(/[^0-9A-Z]/g, "");
+  function cpfValido(doc) {
+    if (!/^\d{11}$/.test(doc) || /^(\d)\1+$/.test(doc)) return false;
+    return [9, 10].every(n => {
+      let soma = 0;
+      for (let i = 0; i < n; i++) soma += Number(doc[i]) * (n + 1 - i);
+      return (soma * 10 % 11) % 10 === Number(doc[n]);
+    });
+  }
+  // Serve para o CNPJ só com números e para o novo, com letras.
+  function cnpjValido(doc) {
+    if (!/^[0-9A-Z]{12}\d{2}$/.test(doc) || /^(\d)\1+$/.test(doc)) return false;
+    return [12, 13].every(n => {
+      let soma = 0;
+      for (let i = 0; i < n; i++) soma += (doc.charCodeAt(i) - 48) * ((n - 1 - i) % 8 + 2);
+      const resto = soma % 11;
+      return (resto < 2 ? 0 : 11 - resto) === Number(doc[n]);
+    });
+  }
+  const campoDoc = form.elements.cnpj;
+  const erroDoc = document.getElementById("erro-doc");
+  function conferirDoc(mostrar) {
+    const doc = limparDoc(campoDoc.value);
+    const erro = !doc || cpfValido(doc) || cnpjValido(doc) ? "" : "Confira o CPF ou CNPJ. Algum número ou letra não bate.";
+    campoDoc.setCustomValidity(erro);
+    if (mostrar || !erro) {
+      erroDoc.textContent = erro;
+      erroDoc.hidden = !erro;
+      campoDoc.setAttribute("aria-invalid", String(!!erro));
+    }
+  }
+  campoDoc.addEventListener("input", () => conferirDoc(false));
+  campoDoc.addEventListener("blur", () => conferirDoc(true));
+  campoDoc.addEventListener("invalid", () => conferirDoc(true));
+
+  // Esconde parte de qualquer CPF ou CNPJ que apareça no texto.
+  function esconderDocs(texto) {
+    return String(texto)
+      .replace(/[0-9A-Z]{2}\.?[0-9A-Z]{3}\.?[0-9A-Z]{3}\/?[0-9A-Z]{4}-?\d{2}/gi, achado => {
+        const doc = limparDoc(achado);
+        return cnpjValido(doc) ? "**.***." + doc.slice(5, 8) + "/" + doc.slice(8, 12) + "-**" : achado;
+      })
+      .replace(/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/g, achado => {
+        const doc = limparDoc(achado);
+        return cpfValido(doc) ? "***." + doc.slice(3, 6) + "." + doc.slice(6, 9) + "-**" : achado;
+      });
+  }
+  const escapar = texto => String(texto).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  // ---------- Resumo e cópia: usam o texto das próprias cláusulas ----------
+  const clausulas = Array.from(form.querySelectorAll(".clause"), item => ({
+    nome: item.querySelector("summary").textContent.trim(),
+    texto: item.querySelector("p").textContent.trim(),
+    aceite: item.querySelector("input[name=aceite]").parentElement.textContent.trim()
+  }));
+  const textoDa = nome => clausulas.find(c => c.nome === nome).texto;
+  const linhas = itens => itens.map(([titulo, valor]) => "<div><dt>" + escapar(titulo) + "</dt><dd>" + escapar(valor || "Não informado") + "</dd></div>").join("");
+
+  function abrirResumo() {
+    document.getElementById("resumoLista").innerHTML = linhas([
+      ["Serviço", form.elements.servico.value],
+      ["Valor aprovado", form.elements.valor.value],
+      ["Prazo", textoDa("Entrega")],
+      ["Pagamento", textoDa("Pagamento")],
+      ["Cancelamento", textoDa("Cancelamento")],
+      ["Portfólio", form.elements.divulgacao_portfolio.value]
+    ]);
+    resumo.showModal();
+    resumo.scrollTop = 0;
+    document.getElementById("resumoTitulo").focus();
+  }
+  function montarCopia(quando) {
+    const e = form.elements;
+    return "<h1>Fábrica de Donos: cópia das cláusulas aceitas</h1><dl>" + linhas([
+      ["Aceite em", quando.toLocaleString("pt-BR", { timeZone: "America/Fortaleza" }) + " (horário de Fortaleza)"],
+      ["Versão das cláusulas", VERSAO_CLAUSULAS],
+      ["Contratante", esconderDocs(e.razao_social.value)],
+      ["CPF ou CNPJ", esconderDocs(e.cnpj.value)],
+      ["Responsável", esconderDocs(e.rep_nome.value)],
+      ["Serviço", e.servico.value],
+      ["Valor aprovado", esconderDocs(e.valor.value)],
+      ["Divulgação no portfólio", e.divulgacao_portfolio.value]
+    ]) + "</dl><h2>Cláusulas</h2>" + clausulas.map(c => "<h3>" + escapar(c.nome) + "</h3><p>" + escapar(c.texto) + "</p><p><strong>" + escapar(c.aceite) + "</strong></p>").join("");
+  }
+  document.getElementById("imprimirCopia").addEventListener("click", () => window.print());
+  document.getElementById("baixarCopia").addEventListener("click", () => {
+    const pagina = '<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Cópia das cláusulas aceitas</title><style>body{max-width:720px;margin:32px auto;padding:0 16px;font:16px/1.6 Arial,sans-serif;color:#0f172a}dt{font-weight:700}dd{margin:0 0 10px}</style>' + copia + "</html>";
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([pagina], { type: "text/html" }));
+    link.download = "clausulas-aceitas-fabrica-de-donos.html";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  });
+
   function mostrarAviso(texto, comWhatsapp) {
     aviso.textContent = texto;
     if (comWhatsapp) {
-      const nome = form.elements.nome_pagina.value.trim();
+      const nome = esconderDocs(form.elements.nome_pagina.value.trim());
       const servico = form.elements.servico.value;
       // Sem CPF nem CNPJ nesta mensagem.
       const mensagem = "Olá! Tentei enviar o formulário de contratação pelo site e não consegui." +
@@ -340,7 +463,8 @@ const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbz2a-T0HMWbqrt5
     });
   }
 
-  form.addEventListener("submit", async evento => {
+  // Primeiro o resumo; o envio só acontece depois da confirmação.
+  form.addEventListener("submit", evento => {
     evento.preventDefault();
     if (enviando) return;
     aviso.hidden = true;
@@ -352,7 +476,20 @@ const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbz2a-T0HMWbqrt5
     const lista = listarArquivos();
     const problema = problemaNosArquivos(lista);
     if (problema) { mostrarAviso(problema); return; }
+    abrirResumo();
+  });
+  document.getElementById("corrigir").addEventListener("click", () => resumo.close());
+  const confirmar = document.getElementById("confirmarEnvio");
+  function confirmado() {
+    resumo.close();
+    enviar(listarArquivos());
+  }
+  confirmar.addEventListener("fd:confirmado", confirmado);
+  // Se o segurar.js não carregar, um clique normal confirma.
+  confirmar.addEventListener("click", () => { if (!confirmar.dataset.segurar) confirmado(); });
 
+  async function enviar(lista) {
+    if (enviando) return;
     enviando = true;
     const textoDoBotao = botao.textContent;
     botao.disabled = true;
@@ -363,6 +500,13 @@ const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbz2a-T0HMWbqrt5
       for (const [nome, valor] of new FormData(form)) {
         if (typeof valor === "string" && nome !== "_honey") (campos[nome] = campos[nome] || []).push(valor);
       }
+      const quando = new Date();
+      campos.versao_clausulas = [VERSAO_CLAUSULAS];
+      campos.aceite_em = [quando.toISOString()];
+      // O site não pede mais o CPF do responsável. O texto abaixo só evita que o
+      // Apps Script antigo recuse o envio; a versão nova ignora este campo.
+      campos.rep_cpf = ["Não solicitado"];
+      copia = montarCopia(quando);
       const honeypot = form.elements._honey.value;
       const id = envioId;
       const arquivos = [];
@@ -382,6 +526,7 @@ const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbz2a-T0HMWbqrt5
         if (resultado.mensagem) mensagemDeErro = resultado.mensagem + " Suas respostas continuam aqui.";
         throw new Error("recusado");
       }
+      document.getElementById("copia").innerHTML = copia;
       form.reset();
       form.hidden = true;
       document.querySelector("header").hidden = true;
@@ -396,10 +541,11 @@ const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbz2a-T0HMWbqrt5
       botao.disabled = false;
       botao.textContent = textoDoBotao;
     }
-  });
+  }
 })();
 </script>
 <script src="assets/segurar.js" defer></script>
 <script src="/assets/formulario-servico.js" defer></script>
+<script src="/assets/cookies.js" defer></script>
 </body>
 </html>

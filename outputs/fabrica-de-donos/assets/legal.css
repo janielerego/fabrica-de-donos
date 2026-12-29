@@ -1,0 +1,33 @@
+/* Privacidade e Termos */
+.legal { padding: 116px 0 72px; }
+.legal .container { max-width: 880px; }
+.legal h1 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); }
+.legal h2 { margin: 48px 0 14px; padding-top: 28px; border-top: 1px solid var(--linha); font-size: 1.5rem; line-height: 1.25; }
+.legal h3 { margin: 26px 0 8px; font-size: 1.12rem; }
+.legal p, .legal li { max-width: 72ch; }
+.legal main ul, .legal ul { display: grid; gap: 8px; margin: 0 0 18px; }
+.legal p a, .legal li a, .legal td a { color: var(--cor-destaque); font-weight: 600; text-underline-offset: 4px; }
+.legal-data { font-size: var(--t-nota); color: var(--cor-texto-2); }
+.legal .indice { margin: 28px 0 0; padding: 22px 26px; background: #fff; border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: 0 2px 6px rgba(30, 58, 95, .08), 0 28px 52px -28px rgba(30, 58, 95, .4); }
+.legal .indice strong { display: block; margin-bottom: 6px; color: var(--cor-titulo); font-family: var(--titulo); }
+.legal .indice ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding-left: 24px; }
+.legal .indice a { display: flex; align-items: center; min-height: 44px; line-height: 1.35; }
+.tabela { margin: 0 0 20px; overflow-x: auto; background: #fff; border: 1px solid var(--linha); border-radius: 18px; }
+.tabela table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.5; }
+.tabela th, .tabela td { padding: 14px 16px; text-align: left; vertical-align: top; }
+.tabela th { color: var(--cor-titulo); font-weight: 600; }
+.tabela thead th { background: var(--azul-1); color: #fff; }
+.tabela tbody tr + tr > * { border-top: 1px solid var(--linha); }
+.preencher { padding: 1px 6px; color: #101930; background: #ffd84d; border-radius: 5px; font-weight: 700; }
+@media (max-width: 700px) {
+  .legal { margin-top: -72px; padding: 100px 0 48px; }
+  .legal .indice { padding: 18px; }
+  .legal .indice ol { grid-template-columns: minmax(0, 1fr); }
+  .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tabela, .tabela table, .tabela tbody, .tabela tr, .tabela th, .tabela td { display: block; }
+  .tabela tr { padding: 14px 16px; }
+  .tabela tbody tr + tr > * { border-top: 0; }
+  .tabela tbody tr + tr { border-top: 1px solid var(--linha); }
+  .tabela th, .tabela td { padding: 3px 0; }
+  .tabela td::before { content: attr(data-t) ": "; color: var(--cor-titulo); font-weight: 600; }
+}

@@ -23,9 +23,6 @@
   <meta property="og:url" content="https://fabricadedonos.pages.dev/">
   <meta property="og:image" content="https://fabricadedonos.pages.dev/assets/logo-og.png">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap">
 
   <script type="application/ld+json">
   {
@@ -63,6 +60,8 @@
   <link rel="stylesheet" href="assets/movimento.css">
   <script src="/assets/inicio.js" defer></script>
   <link rel="stylesheet" href="/assets/menu.css">
+  <link rel="stylesheet" href="/assets/estilo-inicio.css">
+  <script src="/assets/estilo-novo.js" defer></script>
 </head>
 
 <body>
@@ -410,11 +409,11 @@
           </div>
           <label class="privacy-check full">
             <input id="consent" name="consent" type="checkbox" required>
-            <span>Autorizo o uso dos dados informados para que a Fábrica de Donos responda ao meu contato, conforme a <a href="#politica">Política de Privacidade</a>. *</span>
+            <span>Li a <a href="/privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e quero receber resposta ao meu contato. *</span>
           </label>
           <p class="form-status full" id="formStatus" role="status" aria-live="polite"></p>
           <div class="full"><button class="button primary" type="submit">Enviar pelo WhatsApp</button></div>
-          <p class="form-note full">O envio não fecha negócio. Proposta, prazo e condições serão apresentados antes da contratação.</p>
+          <p class="form-note full">O botão abre o WhatsApp com a sua mensagem pronta. Ela só é enviada quando você tocar em enviar por lá. O envio não fecha negócio. Proposta, prazo e condições serão apresentados antes da contratação.</p>
         </form>
         </div>
       </div>
@@ -423,10 +422,9 @@
     <section class="policy tema-escuro" id="politica">
       <div class="container">
         <h2>Privacidade e condições comerciais</h2>
-        <p>Os dados enviados pelo formulário são utilizados para responder ao contato, entender o projeto e preparar uma proposta quando necessário. Não vendemos nem alugamos informações pessoais. Para solicitar correção ou exclusão dos dados, escreva para <a href="mailto:fabricadedonos.oficial@gmail.com">fabricadedonos.oficial@gmail.com</a>.</p>
-        <p><strong>Formulário de contratação:</strong> os dados e arquivos enviados pelo formulário de contratação, como CPF ou CNPJ, contatos, logomarca e fotos, ficam guardados no Google Drive da empresa e são usados só para contratação, execução e entrega do serviço.</p>
-        <p><strong>Cookies:</strong> utilizamos cookies essenciais (como <code>fd_cookie_consent</code>) para registrar sua escolha de privacidade e manter o bom funcionamento do site. Cookies opcionais de medição ou marketing só serão ativados com a sua autorização. Você pode alterar sua escolha a qualquer momento clicando em <button type="button" class="cookie-prefs-link" data-cookie-settings>Preferências de cookies</button>.</p>
-        <p>Esta página apresenta informações gerais. O escopo definitivo, prazos, valores, responsabilidades e condições serão definidos na proposta e no contrato de cada projeto.</p>
+        <p>Usamos seus dados para responder ao contato, preparar a proposta e entregar o serviço contratado. Não vendemos nem alugamos dados pessoais. Hoje o site não usa cookies de medição nem de marketing.</p>
+        <p>As informações desta página são gerais. Escopo, prazo e valor de cada projeto ficam na proposta e no contrato.</p>
+        <p>Leia a <a href="/privacidade.html">Política de Privacidade</a> e os <a href="/termos.html">Termos de Uso e Condições Comerciais</a>.</p>
       </div>
     </section>
 
@@ -447,10 +445,12 @@
           <a href="#como-funciona">Como funciona</a>
           <a href="#duvidas">Dúvidas</a>
           <a href="#contato">Contato</a>
-          <a href="#politica">Privacidade</a>
+          <a href="/privacidade.html">Privacidade</a>
+          <a href="/termos.html">Termos</a>
           <button type="button" class="cookie-prefs-link" data-cookie-settings>Cookies</button>
         </nav>
       </div>
+      <p class="dados-empresa">62.142.628 LIVIA MARIA ARCELINO DO REGO · CNPJ 62.142.628/0001-89 · Avenida Historiador Raimundo Girão, 860, Meireles, Fortaleza/CE, CEP 60165-050</p>
       <p class="copyright">© <span id="year">2026</span> Fábrica de Donos — Sites, mídia OOH e negociação comercial · Fortaleza/CE · Atendimento on-line para todo o Brasil · WhatsApp: (85) 98107-2080 · E-mail: fabricadedonos.oficial@gmail.com</p>
     </div>
   </footer>
@@ -615,7 +615,7 @@
           return;
         }
         if (!form.elements.consent.checked) {
-          showStatus("error", "Marque a autorização de uso dos dados para continuar.");
+          showStatus("error", "Marque a caixa da Política de Privacidade para continuar.");
           form.elements.consent.focus();
           return;
         }
