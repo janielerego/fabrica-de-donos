@@ -1,9 +1,11 @@
-/* Frase grande: as palavras acendem conforme a página rola e, no fim, o traço cresce.
-   Sem este arquivo, ou com "reduzir movimento" ligado, a frase aparece pronta. */
 (function () {
   "use strict";
   var titulo = document.querySelector(".frase-titulo");
-  if (!titulo || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!titulo || titulo.querySelector(".palavra")) return;
+
+  /* Ajustes: em que altura da tela começa e quanto de rolagem leva (0 a 1) */
+  var INICIO = .88;
+  var PERCURSO = .5;
 
   /* Separa o texto em palavras, sem mudar o que é lido */
   (function dividir(no) {
@@ -30,21 +32,15 @@
   function pintar() {
     pedido = false;
     var tela = window.innerHeight;
-    /* Começa quando a frase entra na tela e termina antes do meio */
-    var caixa = titulo.getBoundingClientRect();
-    var centro = caixa.top + caixa.height / 2;
-    var inicio = tela + caixa.height / 2;
-    var fim = tela * .56;
-    var passo = entre((inicio - centro) / (inicio - fim)) * (palavras.length + 2);
+    var avanco = entre((tela * INICIO - titulo.getBoundingClientRect().top) / (tela * PERCURSO));
     palavras.forEach(function (palavra, i) {
-      palavra.style.setProperty("--luz", entre((passo - i) / 1.6).toFixed(3));
+      palavra.style.setProperty("--luz", entre(avanco * (palavras.length + 1) - i).toFixed(3));
     });
-    if (destaque) destaque.style.setProperty("--traco", entre(passo - palavras.length - .8).toFixed(3));
+    if (destaque) destaque.style.setProperty("--traco", entre((avanco - .55) / .45).toFixed(3));
   }
   function pedir() {
     if (!pedido) { pedido = true; requestAnimationFrame(pintar); }
   }
-
   window.addEventListener("scroll", pedir, { passive: true });
   window.addEventListener("resize", pedir);
   pintar();
