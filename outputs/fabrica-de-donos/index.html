@@ -393,7 +393,11 @@
     .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .hero-badges { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; padding:0; list-style:none; }
     .hero-badges li { padding:7px 12px; border:1px solid rgba(228,197,120,.55); border-radius:999px; color:#f3dca0; font-size:.86rem; font-weight:700; }
-    .hero-note { margin:12px 0 0; color:rgba(255,255,255,.78); font-size:.85rem; }
+    .terms { margin:0 0 26px; }
+    .terms ul { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 10px; padding:0; list-style:none; }
+    .terms li { padding:7px 12px; border:1px solid rgba(228,197,120,.55); border-radius:999px; color:#f3dca0; font-size:.88rem; font-weight:700; }
+    .service-body .terms p { margin:0; color:rgba(255,255,255,.8); font-size:.9rem; }
+    .form-hint { color:rgba(255,255,255,.82); font-size:.92rem; }
     .offer-note { margin:0 0 34px; padding:18px 22px; border:1.5px solid var(--gold); border-radius:18px; background:rgba(228,197,120,.18); color:var(--dark); font-weight:700; }
     .why-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
     @media (max-width:700px){ .why-grid{grid-template-columns:1fr;} }
@@ -452,6 +456,7 @@
       white-space: nowrap;
     }
     .price-box > p:not(.price) { color: #e6ecf3; font-weight: 600; margin-bottom: 16px; }
+    .price-box > p.price-offer { padding: 10px 14px; border: 1px solid var(--gold); border-radius: 12px; background: rgba(228, 197, 120, .14); color: var(--gold-soft); font-size: .94rem; }
     .price-box ul { margin: 0 0 24px; padding-left: 18px; }
     .price-box li { color: rgba(255, 255, 255, .86); font-size: .95rem; margin-bottom: 8px; }
     .price-box .button { width: 100%; }
@@ -948,7 +953,7 @@
       form { grid-template-columns: 1fr; }
     }
 
-    /* ===== Tema vidro flutuante (referência da Janiele) =====
+    /* ===== Tema vidro flutuante =====
        Cards translúcidos sobre fundo escuro, títulos dourados,
        fonte moderna arredondada (Poppins + Inter). */
     :root { color-scheme: dark; }
@@ -1111,11 +1116,10 @@
               <a class="button white-outline" href="https://docs.google.com/forms/d/e/1FAIpQLScmfSJ2cVmwHOlhwlA5t1tB_fNEpqVIYJ-orARgcfTruMc4nQ/viewform" target="_blank" rel="noopener">Preencher formulário</a>
             </div>
             <ul class="hero-badges">
-              <li>Entrega em até 10 dias úteis*</li>
-              <li>Ajustes simples por 3 meses</li>
+              <li>Digital e rua juntos</li>
               <li>Atendimento em Fortaleza e on-line</li>
+              <li>Proposta por escrito</li>
             </ul>
-            <p class="hero-note">*Após pagamento confirmado e envio completo das informações.</p>
           </div>
           <figure class="portrait brand-panel">
             <div class="portrait-frame brand-frame">
@@ -1131,7 +1135,7 @@
           <div><dt>6 serviços</dt><dd>landing page, site, manutenção, mídia OOH, shoppings e correspondente</dd></div>
           <div><dt>+800 ônibus</dt><dd>com busdoor e back bus em Fortaleza</dd></div>
           <div><dt>15 pontos</dt><dd>de totens digitais Breeze em academias, praias e arenas</dd></div>
-          <div><dt>10 dias úteis</dt><dd>prazo de entrega após pagamento e informações completas</dd></div>
+          <div><dt>1 canal só</dt><dd>o WhatsApp da empresa, sem ficar perdido entre fornecedores</dd></div>
         </dl>
       </div>
     </section>
@@ -1154,7 +1158,7 @@
         <div class="section-header">
           <h2>O que a Fábrica de Donos faz por você</h2>
         </div>
-        <p class="offer-note">Oferta de fim de ano — Fechando até 31/12/2026: domínio de 1 ano incluído, Análise Performance 360 gratuita e entrega até 10/01/2027.</p>
+        <p class="offer-note">Oferta de fim de ano, fechando até 31/12/2026 — Site e landing page: domínio de 1 ano incluído e entrega até 10/01/2027. Análise Performance 360: de R$ 200 por gratuita.</p>
         <div class="service-list">
           <article class="service-card" data-grupo="sites">
             <div class="service-head">
@@ -1163,7 +1167,14 @@
             </div>
             <div class="service-body">
               <p>Página única, feita para uma oferta e um botão principal: chamar no WhatsApp, pedir orçamento, agendar ou comprar. Oferta clara, benefícios, prova de confiança, dúvidas frequentes e contato visível no celular.</p>
-              <ul><li>Página única focada em conversão</li><li>Botão de WhatsApp com mensagem pronta</li><li>Ajustes simples incluídos por 3 meses</li></ul>
+              <ul><li>Página única focada em conversão</li><li>Botão de WhatsApp com mensagem pronta</li></ul>
+              <div class="terms">
+                <ul>
+                  <li>Entrega em até 10 dias úteis*</li>
+                  <li>Ajustes simples por 3 meses</li>
+                </ul>
+                <p>*Após pagamento confirmado e envio completo das informações. Condições só para landing page e site completo.</p>
+              </div>
               <div class="button-row">
                 <a class="button" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20uma%20landing%20page%20para%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Quero minha landing page</a>
                 <a class="service-more" href="sites-e-sistemas.html">Saiba mais</a>
@@ -1178,6 +1189,13 @@
             <div class="service-body">
               <p>Site com abas para apresentar sua empresa por inteiro: início, sobre, serviços, portfólio e contatos. Loja digital quando fizer parte do projeto aprovado.</p>
               <ul><li>Páginas internas organizadas</li><li>Estrutura preparada para celular e Google</li><li>Formulário e canais de contato testados</li></ul>
+              <div class="terms">
+                <ul>
+                  <li>Entrega em até 10 dias úteis*</li>
+                  <li>Ajustes simples por 3 meses</li>
+                </ul>
+                <p>*Após pagamento confirmado e envio completo das informações. Condições só para landing page e site completo.</p>
+              </div>
               <div class="button-row">
                 <a class="button" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20um%20site%20completo%20para%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Quero meu site</a>
                 <a class="service-more" href="sites-e-sistemas.html">Saiba mais</a>
@@ -1190,7 +1208,7 @@
               <h3>Manutenção da página</h3>
             </div>
             <div class="service-body">
-              <p>Depois dos 3 meses de ajustes incluídos, sua página continua cuidada: no ar, monitorada, com backup e alterações simples todo mês, sem fidelidade.</p>
+              <p>Para quem tem site ou landing page: depois dos 3 meses de ajustes incluídos, sua página continua cuidada: no ar, monitorada, com backup e alterações simples todo mês, sem fidelidade.</p>
               <ul><li>Essencial e Completo, conforme a necessidade</li><li>Alterações de texto, foto, preço e links</li><li>Cancele quando quiser</li></ul>
               <div class="button-row">
                 <a class="button" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20saber%20sobre%20a%20manuten%C3%A7%C3%A3o%20mensal%20da%20minha%20p%C3%A1gina." target="_blank" rel="noopener">Quero manter minha página cuidada</a>
@@ -1261,12 +1279,13 @@
               <div><strong>Estratégia de vendas</strong><span>Atração, atendimento e conversão de clientes.</span></div>
               <div><strong>Inteligência comercial</strong><span>Leitura do cenário e recomendações práticas.</span></div>
             </div>
-            <p class="scope-note">Serviço de análise e orientação; não inclui execução das alterações. Na oferta de fim de ano, fechando até 31/12/2026, a Análise Performance 360 é gratuita.</p>
+            <p class="scope-note">Serviço digital de análise e orientação, separado de mídia OOH, shoppings e correspondente; não inclui execução das alterações. Na oferta de fim de ano, fechando até 31/12/2026, a Análise Performance 360 é gratuita.</p>
           </div>
 
           <div class="price-box">
             <p class="price">R$ 200</p>
             <p>Investimento na análise completa</p>
+            <p class="price-offer">Oferta de fim de ano: gratuita, fechando até 31/12/2026</p>
             <ul>
               <li>Entrega em texto, com áudios explicativos nos assuntos mais complexos</li>
               <li>Prazo de até 5 dias úteis após o recebimento das informações</li>
@@ -1304,10 +1323,11 @@
           <article class="step"><span class="step-number">1</span><h3>Você conta o que precisa</h3><p>Preenche o formulário ou chama no WhatsApp. Quase tudo é só clicar nas caixinhas; você escreve apenas o essencial.</p></article>
           <article class="step"><span class="step-number">2</span><h3>Você recebe a proposta</h3><p>Indicamos o serviço mais adequado, com escopo, valor e condições claras, sem surpresa depois.</p></article>
           <article class="step"><span class="step-number">3</span><h3>Você aprova e paga</h3><p>Pagamento antecipado via Pix. O projeto entra na fila após o pagamento e o envio completo das informações.</p></article>
-          <article class="step"><span class="step-number">4</span><h3>Entregamos e ajustamos</h3><p>Entrega em até 10 dias úteis e ajustes simples incluídos por até 3 meses: texto, foto, preço, link, WhatsApp e horário.</p></article>
+          <article class="step"><span class="step-number">4</span><h3>Entregamos o combinado</h3><p>Cada serviço segue o prazo da proposta. Em sites e landing pages: entrega em até 10 dias úteis e ajustes simples incluídos por até 3 meses: texto, foto, preço, link, WhatsApp e horário.</p></article>
         </div>
         <div class="button-row" style="margin-top:28px">
           <a class="button primary" href="/formulario">Preencher formulário de contratação</a>
+          <span class="form-hint">Só para quem já aprovou a proposta de site ou landing page.</span>
         </div>
       </div>
     </section>
@@ -1322,7 +1342,7 @@
           <article class="card"><h3>Um canal só</h3><p>WhatsApp da empresa, sem ficar perdido entre fornecedores.</p></article>
           <article class="card"><h3>Escopo por escrito</h3><p>O que entra, o que não entra e quanto custa, antes do pagamento.</p></article>
           <article class="card"><h3>Página pronta para o celular</h3><p>Botão visível, oferta clara e contato em um toque.</p></article>
-          <article class="card"><h3>Ajustes por 3 meses</h3><p>Sua página não nasce abandonada.</p></article>
+          <article class="card"><h3>Ajustes por 3 meses no site</h3><p>Em sites e landing pages, sua página não nasce abandonada.</p></article>
         </div>
       </div>
     </section>
@@ -1331,11 +1351,11 @@
       <div class="container faq-layout">
         <div><h2>Dúvidas frequentes</h2></div>
         <div class="faq-list">
-          <details><summary>Qual é o prazo para criar minha página?</summary><p>Até 10 dias úteis, contados após a confirmação do pagamento e o envio completo das informações e materiais. Se faltar material, o prazo começa quando estiver completo. Na oferta de fim de ano, fechando até 31/12/2026, a entrega é até 10/01/2027.</p></details>
-          <details><summary>O que preciso enviar?</summary><p>Logomarca, serviços, contatos, redes sociais e fotos, se tiver. No formulário, quase tudo é só clicar; você escreve apenas o essencial.</p></details>
-          <details><summary>Os ajustes estão incluídos?</summary><p>Sim. Ajustes simples por até 3 meses após a entrega: texto, foto, preço, link, WhatsApp e horário. Página nova, seção nova, mudança completa de layout ou função nova são orçados à parte.</p></details>
-          <details><summary>E depois dos 3 meses?</summary><p>Você pode contratar a manutenção mensal, sem fidelidade, e cancelar quando quiser. Também pode contratar a qualquer tempo, mesmo depois.</p></details>
-          <details><summary>O domínio está incluído?</summary><p>O domínio é opcional e registrado no seu nome, por R$ 60/ano. A renovação anual fica por sua conta, para o endereço ser sempre seu. Na oferta de fim de ano, fechando até 31/12/2026, o domínio de 1 ano está incluído.</p></details>
+          <details><summary>Qual é o prazo para criar meu site ou landing page?</summary><p>Até 10 dias úteis, contados após a confirmação do pagamento e o envio completo das informações e materiais. Se faltar material, o prazo começa quando estiver completo. Na oferta de fim de ano, fechando até 31/12/2026, a entrega é até 10/01/2027.</p></details>
+          <details><summary>O que preciso enviar para criar minha página?</summary><p>Logomarca, serviços, contatos, redes sociais e fotos, se tiver. No formulário, quase tudo é só clicar; você escreve apenas o essencial.</p></details>
+          <details><summary>Os ajustes do site estão incluídos?</summary><p>Sim, em sites e landing pages. Ajustes simples por até 3 meses após a entrega: texto, foto, preço, link, WhatsApp e horário. Página nova, seção nova, mudança completa de layout ou função nova são orçados à parte.</p></details>
+          <details><summary>E depois dos 3 meses de ajustes do site?</summary><p>Você pode contratar a manutenção mensal da página, sem fidelidade, e cancelar quando quiser. Também pode contratar a qualquer tempo, mesmo depois.</p></details>
+          <details><summary>O domínio do site está incluído?</summary><p>Em sites e landing pages, o domínio é opcional e registrado no seu nome, por R$ 60/ano. A renovação anual fica por sua conta, para o endereço ser sempre seu. Na oferta de fim de ano, fechando até 31/12/2026, o domínio de 1 ano está incluído.</p></details>
           <details><summary>Como é o pagamento?</summary><p>Antecipado, via Pix, no valor aprovado em proposta. Emitimos nota quando solicitado, com o valor já considerando os impostos.</p></details>
           <details><summary>Vocês atendem fora de Fortaleza?</summary><p>Sim. Sites, landing pages, manutenção e análise atendem on-line. Mídia OOH, shoppings e correspondente são focados em Fortaleza e região.</p></details>
           <details><summary>Preencher o formulário fecha negócio?</summary><p>Não. O formulário organiza suas informações e registra as condições. O serviço começa após proposta aprovada e pagamento confirmado.</p></details>

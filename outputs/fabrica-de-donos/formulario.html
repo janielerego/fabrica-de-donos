@@ -34,6 +34,12 @@ input[type=file]{width:100%;padding:13px;border-radius:10px;background:#f4f6fa;c
 .accept.alt{background:#eef3fa}
 button{width:100%;padding:17px;border:0;border-radius:12px;background:#c9a227;color:#071a33;font-size:18px;font-weight:900;cursor:pointer}
 .note{font-size:13px;color:#d8e2ef;text-align:center;line-height:1.55}
+.aviso{background:#fff3cf;color:#0a2242;border:1px solid #c9a227;border-radius:12px;padding:14px 16px;margin:0 0 16px;font-weight:700;line-height:1.5}
+.aviso a{color:#0a2242;display:inline-block;margin-top:8px}
+button:disabled{opacity:.7;cursor:wait}
+[hidden]{display:none!important}
+#recebido{text-align:center;padding:48px 22px;margin-top:12vh;outline:0}
+#recebido h2{font-size:32px}
 </style>
 </head>
 <body>
@@ -45,14 +51,10 @@ button{width:100%;padding:17px;border:0;border-radius:12px;background:#c9a227;co
   <p>Site e landing page com estrutura de contrato.<br>Quase tudo é só clicar nas caixinhas. Escreva apenas o essencial.</p>
 </header>
 
-<!-- Envio para o Gmail da empresa via FormSubmit.
-     No primeiro envio, chega um e-mail de ativação em fabricadedonos.oficial@gmail.com:
-     é preciso clicar no link uma única vez para liberar os próximos envios. -->
-<form action="https://formsubmit.co/fabricadedonos.oficial@gmail.com" method="POST" enctype="multipart/form-data">
-  <input type="hidden" name="_subject" value="Novo formulário de contratação — Fábrica de Donos">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="true">
-  <input type="hidden" name="_next" value="https://fabricadedonos.pages.dev/?enviado=1">
+<!-- As respostas vão para o Google Drive da empresa, pelo Apps Script.
+     A URL fica na constante URL_APPS_SCRIPT, no script do fim desta página. -->
+<noscript><p class="note">Para enviar este formulário, ative o JavaScript do navegador ou chame no WhatsApp (85) 98107-2080.</p></noscript>
+<form method="post">
   <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
   <section class="card">
@@ -278,10 +280,153 @@ button{width:100%;padding:17px;border:0;border-radius:12px;background:#c9a227;co
     <label class="accept final"><input type="checkbox" name="declaracao" value="sim" required> Declaro que as informações são verdadeiras, tenho autorização para usar os materiais enviados e concordo com as cláusulas. Sei que a página só vai para o ar após minha aprovação.</label>
   </section>
 
+  <p class="aviso" id="aviso" role="alert" hidden></p>
   <button type="submit">Enviar formulário</button>
-  <p class="note">Ao enviar, suas respostas chegam no e-mail da Fábrica de Donos e a equipe entra em contato pelo WhatsApp informado.</p>
+  <p class="note">Ao enviar, suas respostas ficam guardadas no Google Drive da Fábrica de Donos e a equipe entra em contato pelo WhatsApp informado.</p>
 </form>
+<section class="card" id="recebido" tabindex="-1" hidden>
+  <h2>Recebido!</h2>
+  <p class="intro">Suas respostas chegaram para a Fábrica de Donos. A equipe entra em contato pelo WhatsApp informado.</p>
+</section>
 </main>
+<script>
+// COLE AQUI a URL do Apps Script depois de publicar (termina em /exec).
+// Cole entre as aspas. Enquanto estiver vazia, o envio fica desativado.
+const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbz2a-T0HMWbqrt5ODc85F1J7Hbfe9uBaMCY0dAJBX8Hzp3X3Ei_-ZssRvH2kradaS76/exec";
+
+(function () {
+  "use strict";
+  const abertura = Date.now();
+  const WHATSAPP = "5585981072080";
+  const MB = 1024 * 1024;
+  const TEMPO_MINIMO = 21000; // o servidor descarta envios feitos em menos de 20 segundos
+  const IMAGEM_PDF = /\.(jpe?g|png|webp|gif|heic|heif|pdf)$/i;
+  const VIDEO = /\.(mp4|m4v|mov|webm)$/i;
+  const form = document.querySelector("form");
+  const botao = form.querySelector("button[type=submit]");
+  const aviso = document.getElementById("aviso");
+  const camposDeArquivo = form.querySelectorAll("input[type=file]");
+  let enviando = false;
+  let envioId = novoId();
+
+  function novoId() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+  }
+  // Mesmas respostas = mesmo código de envio, para uma nova tentativa não duplicar a pasta.
+  form.addEventListener("input", () => { envioId = novoId(); });
+
+  function mostrarAviso(texto, comWhatsapp) {
+    aviso.textContent = texto;
+    if (comWhatsapp) {
+      const nome = form.elements.nome_pagina.value.trim();
+      const servico = form.elements.servico.value;
+      // Sem CPF nem CNPJ nesta mensagem.
+      const mensagem = "Olá! Tentei enviar o formulário de contratação pelo site e não consegui." +
+        (nome ? "\nEmpresa: " + nome : "") + (servico ? "\nServiço: " + servico : "");
+      const link = document.createElement("a");
+      link.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem);
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Avisar pelo WhatsApp";
+      aviso.append(document.createElement("br"), link);
+    }
+    aviso.hidden = false;
+    aviso.scrollIntoView({ block: "nearest" });
+  }
+
+  function listarArquivos() {
+    const lista = [];
+    camposDeArquivo.forEach((campo, i) => {
+      for (const arquivo of campo.files) lista.push({ campo: i === 0 ? "logo" : "midia", arquivo });
+    });
+    return lista;
+  }
+  function problemaNosArquivos(lista) {
+    if (lista.length > 15) return "Envie no máximo 15 arquivos.";
+    let total = 0;
+    for (const { arquivo } of lista) {
+      const video = VIDEO.test(arquivo.name);
+      if (!video && !IMAGEM_PDF.test(arquivo.name)) return "O arquivo “" + arquivo.name + "” não é aceito. Envie imagem (JPG, PNG, WebP, GIF, HEIC), PDF ou vídeo (MP4, MOV, WebM).";
+      const limite = video ? 25 : 10;
+      if (arquivo.size > limite * MB) return "O arquivo “" + arquivo.name + "” passa de " + limite + " MB. Retire-o daqui e envie pelo WhatsApp depois.";
+      if (!arquivo.size) return "O arquivo “" + arquivo.name + "” está vazio.";
+      total += arquivo.size;
+    }
+    return total > 30 * MB ? "Os arquivos somam mais de 30 MB. Retire alguns e envie pelo WhatsApp depois." : "";
+  }
+  camposDeArquivo.forEach(campo => campo.addEventListener("change", () => {
+    const problema = problemaNosArquivos(listarArquivos());
+    if (problema) mostrarAviso(problema); else aviso.hidden = true;
+  }));
+
+  function lerBase64(arquivo) {
+    return new Promise((resolve, reject) => {
+      const leitor = new FileReader();
+      leitor.onload = () => resolve(String(leitor.result).split(",")[1] || "");
+      leitor.onerror = () => reject(new Error("leitura"));
+      leitor.readAsDataURL(arquivo);
+    });
+  }
+
+  form.addEventListener("submit", async evento => {
+    evento.preventDefault();
+    if (enviando) return;
+    aviso.hidden = true;
+
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(URL_APPS_SCRIPT)) {
+      mostrarAviso("O envio por esta página ainda não está ativo. Suas respostas continuam aqui; não feche a página.", true);
+      return;
+    }
+    const lista = listarArquivos();
+    const problema = problemaNosArquivos(lista);
+    if (problema) { mostrarAviso(problema); return; }
+
+    enviando = true;
+    const textoDoBotao = botao.textContent;
+    botao.disabled = true;
+    botao.textContent = "Enviando...";
+    let mensagemDeErro = "Não conseguimos enviar agora. Confira sua internet e tente de novo. Suas respostas continuam aqui.";
+    try {
+      const campos = {};
+      for (const [nome, valor] of new FormData(form)) {
+        if (typeof valor === "string" && nome !== "_honey") (campos[nome] = campos[nome] || []).push(valor);
+      }
+      const honeypot = form.elements._honey.value;
+      const id = envioId;
+      const arquivos = [];
+      for (const { campo, arquivo } of lista) arquivos.push({ campo, nome: arquivo.name, base64: await lerBase64(arquivo) });
+
+      const falta = TEMPO_MINIMO - (Date.now() - abertura);
+      if (falta > 0) await new Promise(r => setTimeout(r, falta));
+
+      // text/plain evita uma consulta prévia do navegador que o Apps Script não responde.
+      const resposta = await fetch(URL_APPS_SCRIPT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ envioId: id, tempoMs: Date.now() - abertura, honeypot, campos, arquivos })
+      });
+      const resultado = await resposta.json();
+      if (!resultado.ok) {
+        if (resultado.mensagem) mensagemDeErro = resultado.mensagem + " Suas respostas continuam aqui.";
+        throw new Error("recusado");
+      }
+      form.reset();
+      form.hidden = true;
+      document.querySelector("header").hidden = true;
+      const recebido = document.getElementById("recebido");
+      recebido.hidden = false;
+      window.scrollTo(0, 0);
+      recebido.focus();
+    } catch (erro) {
+      mostrarAviso(mensagemDeErro, true);
+    } finally {
+      enviando = false;
+      botao.disabled = false;
+      botao.textContent = textoDoBotao;
+    }
+  });
+})();
+</script>
 <script src="assets/segurar.js" defer></script>
 </body>
 </html>
