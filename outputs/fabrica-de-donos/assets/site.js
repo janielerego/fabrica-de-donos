@@ -241,7 +241,7 @@
           '',
           'Enviado pelo formulário do site Fábrica de Donos.'
         ].join(String.fromCharCode(10));
-        const emailHref = `mailto:fabricadedonos.oficial@gmail.com?cc=${encodeURIComponent('liviarego.publiciade@gmail.com')}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const emailHref = `mailto:fabricadedonos.oficial@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         form.reset();
         captchaSlot.replaceChildren();
         status.replaceChildren(

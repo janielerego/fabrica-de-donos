@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Fábrica de Donos | Sites, Mídia OOH e Shoppings em Fortaleza</title>
-  <meta name="description" content="Sites, mídia exterior e negociação com shoppings para sua marca vender mais em Fortaleza e no Brasil. Estratégia comercial com Lívia Rêgo, 18 anos de vendas consultivas.">
+  <meta name="description" content="Sites, mídia e shoppings para sua empresa vender melhor em Fortaleza. Página profissional, mídia exterior e negociação comercial em um só lugar.">
   <meta name="author" content="Fábrica de Donos">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#101923">
@@ -291,6 +291,8 @@
     }
     .hero .portrait-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; }
     .hero .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 42% 20%; }
+    .hero .brand-frame { display: grid; place-items: center; background: radial-gradient(60% 60% at 50% 38%, rgba(228, 197, 120, .22), transparent 70%), #101923; }
+    .hero .brand-frame img { width: min(62%, 340px); height: auto; object-fit: contain; }
     .hero figcaption {
       position: absolute;
       inset: auto 0 0;
@@ -339,7 +341,7 @@
     }
 
     /* Seções claras com luz suave em CSS */
-    #servicos, #atuacao, #processo, #contato {
+    #servicos, #para-quem, #como-funciona, #por-que, #contato {
       background:
         radial-gradient(42% 38% at 88% 50%, rgba(228, 197, 120, .36), transparent 100%),
         radial-gradient(42% 38% at 10% 55%, rgba(120, 160, 210, .34), transparent 100%),
@@ -387,7 +389,14 @@
     .service-body li { color: var(--dark); font-size: .96rem; line-height: 1.5; }
 
     /* Para quem trabalhamos e Como funciona */
-    .card-grid, .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .hero-badges { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; padding:0; list-style:none; }
+    .hero-badges li { padding:7px 12px; border:1px solid rgba(228,197,120,.55); border-radius:999px; color:#f3dca0; font-size:.86rem; font-weight:700; }
+    .hero-note { margin:12px 0 0; color:rgba(255,255,255,.78); font-size:.85rem; }
+    .offer-note { margin:0 0 34px; padding:18px 22px; border:1.5px solid var(--gold); border-radius:18px; background:rgba(228,197,120,.18); color:var(--dark); font-weight:700; }
+    .why-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+    @media (max-width:700px){ .why-grid{grid-template-columns:1fr;} }
     .card { display: flex; flex-direction: column; }
     .card h3 { font-size: 1.35rem; margin-bottom: 10px; }
     .card p { color: var(--muted); font-size: 1rem; margin-bottom: 20px; }
@@ -447,26 +456,7 @@
     .price-box li { color: rgba(255, 255, 255, .86); font-size: .95rem; margin-bottom: 8px; }
     .price-box .button { width: 100%; }
 
-    /* Sobre Lívia Rêgo */
-    .about-grid { display: grid; grid-template-columns: .62fr 1.38fr; gap: 56px; align-items: start; }
-    .about-grid .portrait { position: sticky; top: 112px; margin: 0; }
-    .about-photo {
-      width: min(100%, 300px);
-      aspect-ratio: 1;
-      overflow: hidden;
-      border-radius: 22px;
-      background: var(--dark-2);
-      box-shadow: 0 18px 44px rgba(4, 9, 15, .35);
-    }
-    .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-    .about-grid figcaption { margin-top: 16px; text-align: left; }
-    .about-grid figcaption strong { display: block; color: var(--white); font-size: 1.1rem; }
-    .about-grid figcaption span { display: block; color: rgba(255, 255, 255, .78); font-size: .92rem; margin-bottom: 6px; }
-    .timeline { list-style: none; margin: 28px 0 24px; padding: 0; }
-    .timeline li { padding: 18px 0; border-top: 1px solid var(--line-dark); color: rgba(255, 255, 255, .84); font-size: 1rem; }
-    .timeline li:last-child { border-bottom: 1px solid var(--line-dark); }
-    .timeline strong { display: block; margin-bottom: 4px; color: var(--white); font-size: 1.05rem; }
-    .about-note { color: rgba(255, 255, 255, .74); font-size: .9rem; margin-bottom: 0; }
+    /* Painel da marca na capa */
 
     /* Dúvidas */
     .faq-section { background: var(--white); }
@@ -815,10 +805,10 @@
 
       <nav class="navigation" id="navigation" aria-label="Navegação principal">
         <a href="#servicos">Serviços</a>
-        <a href="#performance-360">Performance 360</a>
-        <a href="#sobre">Quem é Lívia</a>
+        <a href="#como-funciona">Como funciona</a>
         <a href="#duvidas">Dúvidas</a>
-        <a href="#contato" class="nav-cta">Pedir um orçamento</a>
+        <a href="#contato">Contato</a>
+        <a href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20pedir%20uma%20proposta." class="nav-cta" target="_blank" rel="noopener">Pedir proposta</a>
       </nav>
     </div>
   </header>
@@ -829,184 +819,143 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <h1>Sites, mídia exterior e shoppings para sua marca vender mais.</h1>
-            <p class="lead">
-              A Fábrica de Donos une presença digital, mídia nas ruas e negociação comercial para empresários, agências e marcas que querem crescer em Fortaleza e no Brasil.
-            </p>
+            <h1>Sites, mídia e shoppings para sua empresa vender melhor em Fortaleza.</h1>
+            <p class="lead">Sua empresa encontrada no Google, lembrada nas ruas e pronta para receber cliente no WhatsApp. A Fábrica de Donos reúne página profissional, mídia exterior e negociação comercial em um só lugar, para empresários, agências e marcas que querem crescer em Fortaleza e no Brasil.</p>
             <div class="button-row">
-              <a class="button primary" href="https://wa.me/5585981072080?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir um orçamento no WhatsApp</a>
-              <a class="button white-outline" href="#servicos">Ver serviços</a>
+              <a class="button primary" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20pedir%20uma%20proposta." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+              <a class="button white-outline" href="https://docs.google.com/forms/d/e/1FAIpQLScmfSJ2cVmwHOlhwlA5t1tB_fNEpqVIYJ-orARgcfTruMc4nQ/viewform" target="_blank" rel="noopener">Preencher formulário</a>
             </div>
+            <ul class="hero-badges">
+              <li>Entrega em até 10 dias úteis*</li>
+              <li>Ajustes simples por 3 meses</li>
+              <li>Atendimento em Fortaleza e on-line</li>
+            </ul>
+            <p class="hero-note">*Após pagamento confirmado e envio completo das informações.</p>
           </div>
-
-          <figure class="portrait">
-            <div class="portrait-frame">
-              <img src="assets/livia-rego.jpg" alt="Lívia Rêgo, de blazer azul-marinho e blusa clara, sorrindo" width="800" height="800">
+          <figure class="portrait brand-panel">
+            <div class="portrait-frame brand-frame">
+              <img src="assets/logo.png" alt="Logotipo da Fábrica de Donos" width="800" height="800">
             </div>
             <figcaption>
-              <strong>Lívia Rêgo</strong>
-              <span>Vendas consultivas e negociação</span>
+              <strong>Fábrica de Donos</strong>
+              <span>Digital e rua juntos, vender mais</span>
             </figcaption>
           </figure>
         </div>
-
         <dl class="numbers">
-          <div>
-            <dt>18 anos</dt>
-            <dd>de vendas consultivas B2B e B2C</dd>
-          </div>
-          <div>
-            <dt>84%</dt>
-            <dd>dos quiosques locados na inauguração do RioMar Fortaleza</dd>
-          </div>
-          <div>
-            <dt>121% a 122%</dt>
-            <dd>da meta entregue na área de mídia em shopping</dd>
-          </div>
-          <div>
-            <dt>1º lugar</dt>
-            <dd>no ranking nacional de um projeto do Laboratório Aché</dd>
-          </div>
+          <div><dt>6 serviços</dt><dd>landing page, site, manutenção, mídia OOH, shoppings e correspondente</dd></div>
+          <div><dt>+800 ônibus</dt><dd>com busdoor e back bus em Fortaleza</dd></div>
+          <div><dt>15 pontos</dt><dd>de totens digitais Breeze em academias, praias e arenas</dd></div>
+          <div><dt>10 dias úteis</dt><dd>prazo de entrega após pagamento e informações completas</dd></div>
         </dl>
-        <p class="numbers-note">Resultados da trajetória profissional de Lívia Rêgo, em equipes e empresas onde atuou.</p>
+      </div>
+    </section>
+
+    <section class="section" id="para-quem">
+      <div class="container">
+        <div class="section-header">
+          <h2>Feito para quem precisa ser encontrado, lembrado e procurado.</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card"><h3>Empresários</h3><p>Você tem um bom serviço, mas o cliente não encontra sua empresa, não entende sua oferta ou não sabe como chamar. Nós organizamos sua página e sua divulgação para transformar visita em conversa.</p></article>
+          <article class="card"><h3>Agências</h3><p>Você precisa de mídia OOH, apoio local e acompanhamento de campanha em Fortaleza, com registro do que foi executado e retorno organizado.</p></article>
+          <article class="card"><h3>Marcas de fora</h3><p>Você quer entrar em Fortaleza, negociar com shoppings, encontrar pontos de mídia e parceiros locais sem precisar montar equipe na cidade.</p></article>
+        </div>
       </div>
     </section>
 
     <section class="section" id="servicos">
       <div class="container">
         <div class="section-header">
-          <h2>Escolha por onde sua empresa quer crescer.</h2>
-          <p class="lead">Contrate uma frente só ou combine o digital com a rua no mesmo plano.</p>
+          <h2>O que a Fábrica de Donos faz por você</h2>
         </div>
-
+        <p class="offer-note">Oferta de fim de ano — Fechando até 31/12/2026: domínio de 1 ano incluído, Análise Performance 360 gratuita e entrega até 10/01/2027.</p>
         <div class="service-list">
           <article class="service-card">
             <div class="service-head">
-              <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="4" y="8" width="40" height="32" rx="4"/>
-                <line x1="4" y1="17" x2="44" y2="17"/>
-                <line x1="11" y1="12.5" x2="11.01" y2="12.5"/>
-                <line x1="16" y1="12.5" x2="16.01" y2="12.5"/>
-                <line x1="12" y1="25" x2="28" y2="25"/>
-                <line x1="12" y1="31" x2="36" y2="31"/>
-              </svg>
-              <h3>Sites e sistemas</h3>
+              <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="4"/><line x1="4" y1="17" x2="44" y2="17"/><line x1="12" y1="25" x2="28" y2="25"/><line x1="12" y1="31" x2="36" y2="31"/></svg>
+              <h3>Landing Page</h3>
             </div>
             <div class="service-body">
-              <p>Sites claros e rápidos, feitos para transformar visitas em conversas no WhatsApp.</p>
-              <ul>
-                <li>Sites institucionais e landing pages</li>
-                <li>Sistemas e automações</li>
-                <li>Estrutura preparada para celular e Google</li>
-                <li>Prazo previsto de até 15 dias corridos após contrato e materiais</li>
-              </ul>
+              <p>Página única, feita para uma oferta e um botão principal: chamar no WhatsApp, pedir orçamento, agendar ou comprar. Oferta clara, benefícios, prova de confiança, dúvidas frequentes e contato visível no celular.</p>
+              <ul><li>Página única focada em conversão</li><li>Botão de WhatsApp com mensagem pronta</li><li>Ajustes simples incluídos por 3 meses</li></ul>
               <div class="button-row">
-                <a class="button" href="#contato" data-interest="Sites e sistemas">Pedir um orçamento de site</a>
+                <a class="button" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20uma%20landing%20page%20para%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Quero minha landing page</a>
                 <a class="service-more" href="sites-e-sistemas.html">Saiba mais</a>
               </div>
             </div>
           </article>
-
           <article class="service-card">
             <div class="service-head">
-              <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="4" y="13" width="40" height="21" rx="4"/>
-                <line x1="4" y1="22" x2="44" y2="22"/>
-                <rect x="13" y="25" width="16" height="6" rx="1"/>
-                <circle cx="13" cy="36" r="3"/>
-                <circle cx="35" cy="36" r="3"/>
-                <line x1="36" y1="13" x2="36" y2="22"/>
-              </svg>
+              <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="4"/><line x1="4" y1="17" x2="44" y2="17"/><line x1="12" y1="25" x2="36" y2="25"/><line x1="12" y1="31" x2="28" y2="31"/></svg>
+              <h3>Site Completo</h3>
+            </div>
+            <div class="service-body">
+              <p>Site com abas para apresentar sua empresa por inteiro: início, sobre, serviços, portfólio e contatos. Loja digital quando fizer parte do projeto aprovado.</p>
+              <ul><li>Páginas internas organizadas</li><li>Estrutura preparada para celular e Google</li><li>Formulário e canais de contato testados</li></ul>
+              <div class="button-row">
+                <a class="button" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20um%20site%20completo%20para%20minha%20empresa.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Quero meu site</a>
+                <a class="service-more" href="sites-e-sistemas.html">Saiba mais</a>
+              </div>
+            </div>
+          </article>
+          <article class="service-card">
+            <div class="service-head">
+              <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 24a16 16 0 1 1-4.7-11.3"/><polyline points="40 4 40 14 30 14"/></svg>
+              <h3>Manutenção da página</h3>
+            </div>
+            <div class="service-body">
+              <p>Depois dos 3 meses de ajustes incluídos, sua página continua cuidada: no ar, monitorada, com backup e alterações simples todo mês, sem fidelidade.</p>
+              <ul><li>Essencial e Completo, conforme a necessidade</li><li>Alterações de texto, foto, preço e links</li><li>Cancele quando quiser</li></ul>
+              <div class="button-row">
+                <a class="button" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20saber%20sobre%20a%20manuten%C3%A7%C3%A3o%20mensal%20da%20minha%20p%C3%A1gina." target="_blank" rel="noopener">Quero manter minha página cuidada</a>
+                <a class="service-more" href="sites-e-sistemas.html">Saiba mais</a>
+              </div>
+            </div>
+          </article>
+          <article class="service-card">
+            <div class="service-head">
+              <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="40" height="21" rx="4"/><line x1="4" y1="22" x2="44" y2="22"/><circle cx="13" cy="36" r="3"/><circle cx="35" cy="36" r="3"/></svg>
               <h3>Mídia OOH</h3>
             </div>
             <div class="service-body">
-              <p>Sua marca em circulação em ônibus, outdoors, painéis de LED, Breeze e shoppings.</p>
-              <ul>
-                <li>Busdoor e back bus</li>
-                <li>Outdoor e front light</li>
-                <li>Painéis digitais e LED</li>
-                <li>Mídia em espaços comerciais</li>
-              </ul>
+              <p>Sua marca em circulação onde o cliente passa: ônibus, outdoors, painéis de LED, totens e espaços comerciais.</p>
+              <ul><li>Busdoor e back bus</li><li>Outdoor e front light</li><li>Painéis digitais e LED</li><li>Mídia em shoppings e espaços comerciais</li></ul>
               <div class="button-row">
-                <a class="button" href="#contato" data-interest="Mídia OOH">Planejar campanha</a>
+                <a class="button" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20divulgar%20minha%20marca%20com%20m%C3%ADdia%20OOH.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Quero divulgar minha marca</a>
                 <a class="service-more" href="midia-ooh.html">Saiba mais</a>
               </div>
             </div>
           </article>
-
           <article class="service-card">
             <div class="service-head">
-              <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 19L9 9h30l3 10"/>
-                <path d="M6 19a4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0 9 0 4.5 4.5 0 0 0 9 0"/>
-                <path d="M9 23v17h30V23"/>
-                <path d="M19 40V29h10v11"/>
-              </svg>
+              <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L9 9h30l3 10"/><path d="M9 23v17h30V23"/><path d="M19 40V29h10v11"/></svg>
               <h3>Negociação com shoppings</h3>
             </div>
             <div class="service-body">
-              <p>Apoio para marcas que querem lojas, quiosques, operações temporárias e eventos.</p>
-              <ul>
-                <li>Negociação com empreendimentos</li>
-                <li>Quiosques e lojas temporárias</li>
-                <li>Eventos e feirões</li>
-                <li>Expansão de franquias</li>
-              </ul>
+              <p>Apoio para marcas que querem lojas, quiosques, operações temporárias e eventos em empreendimentos comerciais.</p>
+              <ul><li>Negociação com empreendimentos</li><li>Quiosques e lojas temporárias</li><li>Eventos e feirões</li><li>Expansão de franquias</li></ul>
               <div class="button-row">
-                <a class="button" href="#contato" data-interest="Negociação com shoppings">Falar sobre expansão</a>
+                <a class="button" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20falar%20sobre%20negocia%C3%A7%C3%A3o%20com%20shoppings%20para%20minha%20marca." target="_blank" rel="noopener">Quero negociar meu ponto</a>
                 <a class="service-more" href="negociacao-shoppings.html">Saiba mais</a>
               </div>
             </div>
           </article>
-
           <article class="service-card">
             <div class="service-head">
-              <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M24 43s13-11.5 13-22a13 13 0 1 0-26 0c0 10.5 13 22 13 22z"/>
-                <circle cx="24" cy="21" r="4.5"/>
-              </svg>
+              <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 43s13-11.5 13-22a13 13 0 1 0-26 0c0 10.5 13 22 13 22z"/><circle cx="24" cy="21" r="4.5"/></svg>
               <h3>Correspondente em Fortaleza</h3>
             </div>
             <div class="service-body">
-              <p>Representação local para agências e empresas de fora, com registro do que foi executado.</p>
-              <ul>
-                <li>Coordenação de campanhas</li>
-                <li>Check-in e acompanhamento</li>
-                <li>Cliente oculto e relatórios</li>
-                <li>Cobertura de eventos</li>
-              </ul>
+              <p>Representação local para agências e empresas de fora, com acompanhamento e registro do que foi executado.</p>
+              <ul><li>Coordenação de campanhas</li><li>Check-in e acompanhamento</li><li>Cliente oculto e relatórios</li><li>Cobertura de eventos</li></ul>
               <div class="button-row">
-                <a class="button" href="#contato" data-interest="Correspondente em Fortaleza">Solicitar apoio local</a>
+                <a class="button" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Preciso%20de%20apoio%20de%20correspondente%20em%20Fortaleza.%20Pode%20me%20passar%20uma%20proposta%3F" target="_blank" rel="noopener">Preciso de apoio em Fortaleza</a>
                 <a class="service-more" href="correspondente-fortaleza.html">Saiba mais</a>
               </div>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="atuacao">
-      <div class="container">
-        <div class="section-header">
-          <h2>Para quem trabalhamos</h2>
-        </div>
-        <div class="card-grid">
-          <article class="card">
-            <h3>Empresários</h3>
-            <p>Você precisa de um site profissional, de mais clientes ou de divulgação para a sua empresa.</p>
-            <a class="card-link" href="sites-e-sistemas.html">Ver sites e sistemas</a>
-          </article>
-          <article class="card">
-            <h3>Agências</h3>
-            <p>Você precisa de mídia OOH, apoio local e acompanhamento de campanhas em Fortaleza.</p>
-            <a class="card-link" href="correspondente-fortaleza.html">Ver apoio local</a>
-          </article>
-          <article class="card">
-            <h3>Marcas de fora</h3>
-            <p>Você quer entrar em Fortaleza, negociar com shoppings e encontrar parceiros.</p>
-            <a class="card-link" href="negociacao-shoppings.html">Ver expansão</a>
-          </article>
-        </div>
+          </div>
       </div>
     </section>
 
@@ -1014,7 +963,7 @@
       <div class="container">
         <div class="section-header">
           <h2>Não sabe por onde começar? Comece pela análise.</h2>
-          <p class="lead">Descubra o que está travando a presença digital e as vendas da sua empresa, com recomendações organizadas por escrito.</p>
+          <p class="lead">Analisamos Google Meu Negócio, site ou página, banners e promoções, redes sociais, estratégia de vendas e inteligência comercial, e entregamos um plano prático do que corrigir primeiro.</p>
         </div>
 
         <div class="performance-grid">
@@ -1027,54 +976,22 @@
               <div><strong>Estratégia de vendas</strong><span>Atração, atendimento e conversão de clientes.</span></div>
               <div><strong>Inteligência comercial</strong><span>Leitura do cenário e recomendações práticas.</span></div>
             </div>
-            <p class="scope-note">A Performance 360 é um serviço de análise e orientação. Não inclui execução das alterações, criação de banners, gestão de redes sociais, implementação técnica, produção de peças ou visita presencial.</p>
+            <p class="scope-note">Serviço de análise e orientação; não inclui execução das alterações. Na oferta de fim de ano, fechando até 31/12/2026, a Análise Performance 360 é gratuita.</p>
           </div>
 
           <div class="price-box">
-            <p class="price">R$ 200,00</p>
-            <p>Análise completa</p>
+            <p class="price">R$ 200</p>
+            <p>Investimento na análise completa</p>
             <ul>
               <li>Entrega em texto, com áudios explicativos nos assuntos mais complexos</li>
-              <li>Prazo de até 5 dias corridos após o recebimento das informações</li>
+              <li>Prazo de até 5 dias úteis após o recebimento das informações</li>
             </ul>
-            <a class="button primary" href="#contato" data-interest="Performance 360">Quero minha análise</a>
+            <a class="button primary" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Quero%20a%20An%C3%A1lise%20Performance%20360%20da%20minha%20empresa." target="_blank" rel="noopener">Quero minha análise</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section navy" id="sobre">
-      <div class="container about-grid">
-        <figure class="portrait">
-          <div class="about-photo">
-            <!-- Para usar outra foto apenas na seção Sobre, troque o arquivo abaixo (ex.: assets/livia-sobre.jpg) -->
-            <img src="assets/livia-rego.jpg" alt="Retrato de Lívia Rêgo" width="800" height="800" loading="lazy">
-          </div>
-          <figcaption>
-            <strong>Lívia Rêgo</strong>
-            <span>Vendas consultivas e negociação · Fortaleza, CE</span>
-            <a class="text-link" href="https://www.linkedin.com/in/liviarego-kam/" target="_blank" rel="noopener">Ver perfil no LinkedIn</a>
-          </figcaption>
-        </figure>
-
-        <div>
-          <h2>Lívia Rêgo: 18 anos negociando com marcas, shoppings e agências.</h2>
-          <p class="lead">
-            À frente da frente comercial da Fábrica de Donos, Lívia Rêgo soma 18 anos em vendas consultivas em shopping centers, varejo, mídia e indústria farmacêutica — ao lado de uma equipe de estratégia digital, sistemas e inteligência artificial.
-          </p>
-
-          <ul class="timeline">
-            <li><strong>Shopping centers</strong>Implantação de departamento de mídia, reposicionamento do book comercial e negociação de quiosques, eventos e lojas temporárias, com 121% a 122% da meta.</li>
-            <li><strong>RioMar Fortaleza</strong>Participação na inauguração do empreendimento, com 84% dos pontos de quiosques locados.</li>
-            <li><strong>Galerias do Assaí Atacadista</strong>Gestão operacional e comercial em todo o Nordeste: captação, retenção, vistorias e negociação com lojistas.</li>
-            <li><strong>Laboratório Aché</strong>Atendimento 100% remoto a médicos no Ceará, com o primeiro lugar no ranking nacional do projeto.</li>
-          </ul>
-
-          <p>Ao longo da carreira, Lívia negociou com marcas como Bob's, O Boticário, Café Benévolo, Stanley, Stellantis e Casas Freitas.</p>
-          <p class="about-note">Resultados e marcas citados fazem parte da trajetória profissional de Lívia Rêgo e não são, necessariamente, clientes da Fábrica de Donos.</p>
-        </div>
-      </div>
-    </section>
 
     <!-- PORTFÓLIO: desativado até haver cases reais. Para publicar, preencha os textos,
          coloque a foto em assets/case-1.jpg e apague a linha <template> e a linha </template>. -->
@@ -1093,61 +1010,48 @@
     </section>
     </template>
 
-    <section class="section" id="processo">
+    <section class="section" id="como-funciona">
       <div class="container">
         <div class="section-header">
-          <h2>Da primeira conversa à execução.</h2>
+          <h2>Simples, com escopo e prazo por escrito.</h2>
         </div>
         <div class="steps">
-          <article class="step">
-            <span class="step-number">1</span>
-            <h3>Você conta o que precisa</h3>
-            <p>Sua empresa, seu objetivo, seu público e o resultado que deseja alcançar.</p>
-          </article>
-          <article class="step">
-            <span class="step-number">2</span>
-            <h3>Você recebe a proposta</h3>
-            <p>Indicamos a frente mais adequada, com escopo, prazo e condições por escrito.</p>
-          </article>
-          <article class="step">
-            <span class="step-number">3</span>
-            <h3>Colocamos em prática</h3>
-            <p>Depois da aprovação e do contrato, realizamos a entrega ou apresentamos a análise.</p>
-          </article>
+          <article class="step"><span class="step-number">1</span><h3>Você conta o que precisa</h3><p>Preenche o formulário ou chama no WhatsApp. Quase tudo é só clicar nas caixinhas; você escreve apenas o essencial.</p></article>
+          <article class="step"><span class="step-number">2</span><h3>Você recebe a proposta</h3><p>Indicamos o serviço mais adequado, com escopo, valor e condições claras, sem surpresa depois.</p></article>
+          <article class="step"><span class="step-number">3</span><h3>Você aprova e paga</h3><p>Pagamento antecipado via Pix. O projeto entra na fila após o pagamento e o envio completo das informações.</p></article>
+          <article class="step"><span class="step-number">4</span><h3>Entregamos e ajustamos</h3><p>Entrega em até 10 dias úteis e ajustes simples incluídos por até 3 meses: texto, foto, preço, link, WhatsApp e horário.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="por-que">
+      <div class="container">
+        <div class="section-header">
+          <h2>Comercial e tecnologia trabalhando juntos.</h2>
+          <p class="lead">De um lado, estratégia comercial, mídia e negociação. Do outro, sites, sistemas e inteligência artificial aplicados à entrega. Você fala com um canal só e recebe escopo, prazo e condições por escrito antes de começar.</p>
+        </div>
+        <div class="why-grid">
+          <article class="card"><h3>Um canal só</h3><p>WhatsApp da empresa, sem ficar perdido entre fornecedores.</p></article>
+          <article class="card"><h3>Escopo por escrito</h3><p>O que entra, o que não entra e quanto custa, antes do pagamento.</p></article>
+          <article class="card"><h3>Página pronta para o celular</h3><p>Botão visível, oferta clara e contato em um toque.</p></article>
+          <article class="card"><h3>Ajustes por 3 meses</h3><p>Sua página não nasce abandonada.</p></article>
         </div>
       </div>
     </section>
 
     <section class="section faq-section" id="duvidas">
       <div class="container faq-layout">
-        <div>
-          <h2>Dúvidas frequentes</h2>
-        </div>
+        <div><h2>Dúvidas frequentes</h2></div>
         <div class="faq-list">
-          <details>
-            <summary>Qual é o prazo para criação do site?</summary>
-            <p>O prazo previsto é de até 15 dias corridos após a assinatura do contrato e o recebimento de todas as informações e materiais necessários.</p>
-          </details>
-          <details>
-            <summary>O que preciso enviar para criar o site?</summary>
-            <p>Normalmente são necessários logotipo, textos, informações dos serviços, fotos, contatos, links de redes sociais e referências visuais. O material exato depende do projeto.</p>
-          </details>
-          <details>
-            <summary>A Performance 360 inclui a execução das mudanças?</summary>
-            <p>Não. O serviço aponta correções e oportunidades. Não inclui execução técnica, criação de banners, alterações no site, gestão de redes sociais, produção de peças ou visita presencial.</p>
-          </details>
-          <details>
-            <summary>Quanto custa e como recebo a Performance 360?</summary>
-            <p>O investimento é de R$ 200,00. A entrega é feita em texto e, para assuntos mais complexos, podem ser gravados áudios explicativos. O prazo é de até 5 dias corridos após o recebimento das informações necessárias.</p>
-          </details>
-          <details>
-            <summary>Vocês atendem empresas fora de Fortaleza?</summary>
-            <p>Sim. Sites, sistemas, análise digital, negociação comercial e algumas frentes de mídia podem atender outras cidades e estados. O correspondente comercial é direcionado principalmente à atuação local em Fortaleza.</p>
-          </details>
-          <details>
-            <summary>Enviar o formulário fecha negócio?</summary>
-            <p>Não. O formulário serve para iniciar a conversa e entender sua necessidade. O serviço só começa após proposta, aprovação, contrato e alinhamento das condições.</p>
-          </details>
+          <details><summary>Qual é o prazo para criar minha página?</summary><p>Até 10 dias úteis, contados após a confirmação do pagamento e o envio completo das informações e materiais. Se faltar material, o prazo começa quando estiver completo. Na oferta de fim de ano, fechando até 31/12/2026, a entrega é até 10/01/2027.</p></details>
+          <details><summary>O que preciso enviar?</summary><p>Logomarca, serviços, contatos, redes sociais e fotos, se tiver. No formulário, quase tudo é só clicar; você escreve apenas o essencial.</p></details>
+          <details><summary>Os ajustes estão incluídos?</summary><p>Sim. Ajustes simples por até 3 meses após a entrega: texto, foto, preço, link, WhatsApp e horário. Página nova, seção nova, mudança completa de layout ou função nova são orçados à parte.</p></details>
+          <details><summary>E depois dos 3 meses?</summary><p>Você pode contratar a manutenção mensal, sem fidelidade, e cancelar quando quiser. Também pode contratar a qualquer tempo, mesmo depois.</p></details>
+          <details><summary>O domínio está incluído?</summary><p>O domínio é opcional e registrado no seu nome, por R$ 60/ano. A renovação anual fica por sua conta, para o endereço ser sempre seu. Na oferta de fim de ano, fechando até 31/12/2026, o domínio de 1 ano está incluído.</p></details>
+          <details><summary>Como é o pagamento?</summary><p>Antecipado, via Pix, no valor aprovado em proposta. Emitimos nota quando solicitado, com o valor já considerando os impostos.</p></details>
+          <details><summary>Vocês atendem fora de Fortaleza?</summary><p>Sim. Sites, landing pages, manutenção e análise atendem on-line. Mídia OOH, shoppings e correspondente são focados em Fortaleza e região.</p></details>
+          <details><summary>Preencher o formulário fecha negócio?</summary><p>Não. O formulário organiza suas informações e registra as condições. O serviço começa após proposta aprovada e pagamento confirmado.</p></details>
+          <details><summary>Vocês garantem vendas?</summary><p>Nenhuma empresa séria garante venda. Nós entregamos estrutura profissional para sua empresa ser encontrada, entendida e procurada com facilidade. O resultado também depende da sua oferta, do atendimento e da divulgação.</p></details>
         </div>
       </div>
     </section>
@@ -1155,8 +1059,12 @@
     <section class="section" id="contato">
       <div class="container contact-grid">
         <div>
-          <h2>Conte o que sua empresa precisa.</h2>
-          <p class="lead">Vamos entender o cenário e indicar o caminho mais adequado, sem compromisso.</p>
+          <h2>Pronto para sua empresa ser encontrada e procurada?</h2>
+          <p class="lead">Conte o que você precisa. Respondemos com o caminho mais adequado, escopo e valor por escrito.</p>
+          <div class="button-row" style="margin-top:24px">
+            <a class="button primary" href="https://wa.me/5585981072080?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20quero%20pedir%20uma%20proposta." target="_blank" rel="noopener">Pedir proposta no WhatsApp</a>
+            <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLScmfSJ2cVmwHOlhwlA5t1tB_fNEpqVIYJ-orARgcfTruMc4nQ/viewform" target="_blank" rel="noopener">Preencher formulário</a>
+          </div>
           <div class="contact-links">
             <a href="https://wa.me/5585981072080?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">
               <small>WhatsApp</small><strong>(85) 98107-2080</strong>
@@ -1187,10 +1095,12 @@
             <label for="interest">Serviço de interesse *</label>
             <select id="interest" name="interest" required>
               <option value="">Selecione uma opção</option>
-              <option>Sites e sistemas</option>
+              <option>Landing Page</option>
+              <option>Site Completo</option>
+              <option>Manutenção da página</option>
               <option>Mídia OOH</option>
-              <option>Correspondente em Fortaleza</option>
               <option>Negociação com shoppings</option>
+              <option>Correspondente em Fortaleza</option>
               <option>Performance 360</option>
               <option>Mais de um serviço</option>
               <option>Ainda não sei</option>
@@ -1237,14 +1147,14 @@
         </a>
         <nav class="footer-links" aria-label="Links do rodapé">
           <a href="#servicos">Serviços</a>
-          <a href="#performance-360">Performance 360</a>
-          <a href="#sobre">Quem é Lívia</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#duvidas">Dúvidas</a>
           <a href="#contato">Contato</a>
           <a href="#politica">Privacidade</a>
           <button type="button" class="cookie-prefs-link" data-cookie-settings>Cookies</button>
         </nav>
       </div>
-      <p class="copyright">© <span id="year">2026</span> Fábrica de Donos · Fortaleza, Ceará · fabricadedonos.oficial@gmail.com · (85) 98107-2080</p>
+      <p class="copyright">© <span id="year">2026</span> Fábrica de Donos — Sites, mídia OOH e negociação comercial · Fortaleza/CE · Atendimento on-line para todo o Brasil · WhatsApp: (85) 98107-2080 · E-mail: fabricadedonos.oficial@gmail.com</p>
     </div>
   </footer>
 
